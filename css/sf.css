@@ -178,7 +178,7 @@
   font-weight: 400;
   font-display: swap;
   src: local('SF Pro Display Regular'), local('SFProDisplay-Regular'),
-       url('../assets/fonts/SF-Pro-Display-Regular.otf') format('opentype');
+       url('../assets/fonts/SF-Pro-Display-Regular.woff2') format('woff2'), url('../assets/fonts/SF-Pro-Display-Regular.otf') format('opentype');
 }
 .hero__sub, .hero__sub *,
 .founder__story, .founder__story *,
@@ -202,11 +202,11 @@
    ========================================================== */
 @font-face {
   font-family: 'SF Pro Display Web'; font-style: normal; font-weight: 500; font-display: swap;
-  src: local('SF Pro Display Medium'), local('SFProDisplay-Medium'), url('../assets/fonts/SF-Pro-Display-Medium.otf') format('opentype');
+  src: local('SF Pro Display Medium'), local('SFProDisplay-Medium'), url('../assets/fonts/SF-Pro-Display-Medium.woff2') format('woff2'), url('../assets/fonts/SF-Pro-Display-Medium.otf') format('opentype');
 }
 @font-face {
   font-family: 'SF Pro Display Web'; font-style: normal; font-weight: 700; font-display: swap;
-  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold'), url('../assets/fonts/SF-Pro-Display-Bold.otf') format('opentype');
+  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold'), url('../assets/fonts/SF-Pro-Display-Bold.woff2') format('woff2'), url('../assets/fonts/SF-Pro-Display-Bold.otf') format('opentype');
 }
 :root {
   --font-sf: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
