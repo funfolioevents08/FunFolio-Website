@@ -78,7 +78,9 @@ export async function render(main, { params }) {
     $$('[data-status]', list).forEach((sel) => (sel.onchange = async () => {
       const lead = leads.find((x) => x.id === sel.dataset.status);
       const prev = lead.status;
-      const updated = await act(sel, () => db.update('leads', lead.id, { status: sel.value }), `Marked as ${STATUS[sel.value].label}.`).catch(() => null);
+      const change = { status: sel.value };
+      if (sel.value === 'won' && lead.final_amount == null && lead.quoted_amount != null) change.final_amount = lead.quoted_amount; // confirmed at the quoted price
+      const updated = await act(sel, () => db.update('leads', lead.id, change), `Marked as ${STATUS[sel.value].label}.`).catch(() => null);
       if (!updated) { sel.value = prev; return; }
       Object.assign(lead, updated);
       if (prev === 'won' || sel.value === 'won') syncCalendar(lead);
@@ -96,6 +98,7 @@ export async function render(main, { params }) {
 export async function openLead(id, { onChange } = {}) {
   const lead = id ? (await db.list('leads', { eq: { id } }))[0] : { status: 'new', source: 'manual', services: [], name: '' };
   if (!lead) { toast('That enquiry no longer exists.', 'error'); return; }
+  if (['contacted', 'quoted'].includes(lead.status)) lead.status = 'new'; // old statuses show as New
   const isNew = !id;
   const payments = id ? await db.list('payments', { eq: { lead_id: id }, order: 'paid_on.asc' }) : [];
   const priceList = await db.list('price_list', { order: 'sort.asc' }).catch(() => []);
@@ -257,12 +260,21 @@ export async function openLead(id, { onChange } = {}) {
     paintPays(); onChange?.();
   });
 
+  // Enter inside "Record a payment" or "Assign artist" presses that row's button, not "Save changes"
+  [['[data-pay-form]', '[data-add-pay]'], ['.add-job', '[data-add-job]']].forEach(([box, btn]) => {
+    $(box, body)?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+      e.preventDefault(); $(btn, body).click();
+    });
+  });
+
   form.onsubmit = async (e) => {
     e.preventDefault();
     const v = formData(form);
     if (!v.name) { toast('Add the customer name.', 'error'); form.name.focus(); return; }
     v.services = v.services || [];
     if (v.status !== 'lost') v.lost_reason = null;
+    if (v.status === 'won' && v.final_amount == null && v.quoted_amount != null) v.final_amount = v.quoted_amount; // confirmed at the quoted price
     const btn = form.querySelector('[type="submit"]');
     let saved;
     try {
@@ -275,7 +287,8 @@ export async function openLead(id, { onChange } = {}) {
   };
 
   $('[data-delete]', body)?.addEventListener('click', async (e) => {
-    if (!(await confirmDialog(`Delete the enquiry from ${lead.name}? Its payments are deleted too.`))) return;
+    if (jobs.some((j) => j.paid)) { toast('An artist on this event is marked as paid, so it cannot be deleted. Mark it Lost instead.', 'error'); return; }
+    if (!(await confirmDialog(`Delete the enquiry from ${lead.name}? Its payments and artist bookings are deleted too.`))) return;
     await act(e.currentTarget, () => db.remove('leads', lead.id), 'Enquiry deleted.');
     if (lead.calendar_event_id) calendar.sync(lead, { deleted: true });
     closeDrawer(); onChange?.();

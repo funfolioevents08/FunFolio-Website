@@ -63,8 +63,9 @@ export async function loadSiteContent(ms = 2500) {
  * Fire-and-forget with keepalive: it still completes while WhatsApp opens in another tab.
  * The database only accepts new website enquiries from the public (no prices, notes or status).
  */
-export function saveEnquiry(v) {
-  if (!LIVE) return;
+/** Saves the enquiry. Resolves true when saved (or not connected), false when it could not be saved. */
+export async function saveEnquiry(v) {
+  if (!LIVE) return true;
   const body = {
     source: 'website', status: 'new',
     name: v.name.slice(0, 120), phone: v.phone.slice(0, 30) || null,
@@ -73,10 +74,11 @@ export function saveEnquiry(v) {
     state: v.state || null, guests: v.guests ? Number(v.guests) : null, notes: v.notes.slice(0, 1000) || null,
   };
   try {
-    fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
       method: 'POST', keepalive: true,
       headers: { ...headers(), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(body),
-    }).catch(() => {});
-  } catch { /* never block the WhatsApp hand-off */ }
+    });
+    return r.ok;
+  } catch { return false; } // never block the WhatsApp hand-off
 }

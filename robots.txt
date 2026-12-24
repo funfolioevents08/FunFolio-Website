@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /review/
-# TODO: add "Sitemap: https://YOUR-DOMAIN/sitemap.xml" once the domain exists.
+Disallow: /artist/
+# TODO: change the domain when a custom domain is live.
+Sitemap: https://funfolio-website.vercel.app/sitemap.xml

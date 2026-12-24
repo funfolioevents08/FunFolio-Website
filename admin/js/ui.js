@@ -132,7 +132,9 @@ export function confirmDialog(message, { ok = 'Delete', danger = true } = {}) {
   return new Promise((resolve) => {
     const dlg = document.createElement('dialog');
     dlg.className = 'confirm';
-    dlg.innerHTML = `<p>${esc(message)}</p><div class="confirm__row"><button class="btn btn--ghost" value="no">Cancel</button><button class="btn ${danger ? 'btn--danger' : 'btn--primary'}" value="yes">${esc(ok)}</button></div>`;
+    const id = `dlg-${Date.now()}`;
+    dlg.setAttribute('aria-labelledby', id); // screen readers announce the question when it opens
+    dlg.innerHTML = `<p id="${id}">${esc(message)}</p><div class="confirm__row"><button class="btn btn--ghost" value="no">Cancel</button><button class="btn ${danger ? 'btn--danger' : 'btn--primary'}" value="yes">${esc(ok)}</button></div>`;
     document.body.append(dlg);
     dlg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => dlg.close(b.value)));
     dlg.addEventListener('close', () => { resolve(dlg.returnValue === 'yes'); dlg.remove(); });
@@ -148,6 +150,7 @@ export function formData(form) {
     if (!el.name || el.type === 'submit' || el.type === 'button') continue;
     if (el.type === 'checkbox' && el.dataset.multi !== undefined) { (o[el.name] ||= []); if (el.checked) o[el.name].push(el.value); continue; }
     if (el.type === 'checkbox') { o[el.name] = el.checked; continue; }
+    if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; continue; } // only the picked option counts
     const v = el.value.trim();
     o[el.name] = v === '' ? null : el.type === 'number' ? Number(v) : v;
   }
@@ -196,7 +199,10 @@ export async function resizeImage(file, maxW) {
 export function downloadCSV(name, rows) {
   if (!rows.length) { toast('Nothing to export yet.'); return; }
   const cols = Object.keys(rows[0]);
-  const cell = (v) => { const s = Array.isArray(v) ? v.join(' + ') : String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const cell = (v) => {
+    let s = Array.isArray(v) ? v.join(' + ') : String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = `'${s}`; // stop Excel/Sheets reading customer text as a formula
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));

@@ -17,6 +17,8 @@ export async function render(main) {
   const artists = isOwner ? await db.list('artists', { order: 'name.asc' }).catch(() => []) : [];
   const artistOf = (uid) => artists.find((a) => a.user_id === uid);
   const unlinked = artists.filter((a) => !a.user_id && a.active !== false);
+  const me = auth.session();
+  const isMe = (m) => (me?.user_id ? m.user_id === me.user_id : (m.email || '').toLowerCase() === (me?.email || '').toLowerCase()); // by id: emails can differ in case
   main.innerHTML = `
     <header class="page-head"><div><h1>Settings</h1><p class="muted">Signed in as ${esc(auth.session()?.email || '')} · ${esc(ROLE_LABEL[role] || role)}</p></div></header>
 
@@ -25,9 +27,9 @@ export async function render(main) {
       <p class="muted">Give each person only what they need. The database enforces these roles, not just this screen.</p>
       <ul class="role-help">${Object.entries(ROLE_HELP).map(([k, v]) => `<li><b>${ROLE_LABEL[k]}</b> ${v}</li>`).join('')}</ul>
       <table class="table table--compact"><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
-        ${members.map((m) => `<tr data-uid="${esc(m.user_id)}"><td>${esc(m.email || m.user_id)}<span class="sub">Added ${fmtDate(m.created_at)}</span></td>
-          <td>${isOwner && m.role !== 'artist' && m.email !== auth.session()?.email ? `<label class="visually-hidden" for="r-${esc(m.user_id)}">Role for ${esc(m.email)}</label><select id="r-${esc(m.user_id)}" data-role>${STAFF_ROLES.map((k) => `<option value="${k}"${k === m.role ? ' selected' : ''}>${ROLE_LABEL[k]}</option>`).join('')}</select>` : esc(ROLE_LABEL[m.role] || m.role)}${m.role === 'artist' ? `<span class="sub">${artistOf(m.user_id) ? `Artist record: ${esc(artistOf(m.user_id).name)}` : 'Not linked to an artist record'}</span>` : ''}</td>
-          <td>${isOwner && m.email !== auth.session()?.email ? `<button class="icon-btn" type="button" data-remove aria-label="Remove ${esc(m.email)}">${icon('trash')}</button>` : ''}</td></tr>`).join('')}
+        ${members.map((m) => `<tr data-uid="${esc(m.user_id)}"><td data-label="Person">${esc(m.email || m.user_id)}<span class="sub">Added ${fmtDate(m.created_at)}</span></td>
+          <td data-label="Role">${isOwner && m.role !== 'artist' && !isMe(m) ? `<label class="visually-hidden" for="r-${esc(m.user_id)}">Role for ${esc(m.email)}</label><select id="r-${esc(m.user_id)}" data-role>${STAFF_ROLES.map((k) => `<option value="${k}"${k === m.role ? ' selected' : ''}>${ROLE_LABEL[k]}</option>`).join('')}</select>` : esc(ROLE_LABEL[m.role] || m.role)}${m.role === 'artist' ? `<span class="sub">${artistOf(m.user_id) ? `Artist record: ${esc(artistOf(m.user_id).name)}` : 'Not linked to an artist record'}</span>` : ''}</td>
+          <td>${isOwner && !isMe(m) ? `<button class="icon-btn" type="button" data-remove aria-label="Remove ${esc(m.email)}">${icon('trash')}</button>` : ''}</td></tr>`).join('')}
       </tbody></table>
       ${isOwner && MODE === 'live' ? `<form class="grid4 add-member" data-add-member novalidate>
         <label class="field field--wide"><span>Email of the person</span><input name="email" type="email" required placeholder="artist@example.com" autocomplete="off"></label>
@@ -45,7 +47,7 @@ export async function render(main) {
         </details>
         <button class="btn btn--primary btn--sm" type="submit">${icon('plus')}<span>Give access</span></button>
       </form>
-      <p class="small muted">Type the email and pick a role. They get an email with a link to choose their own password. Artists see only their own events and pay. Nothing to set up in Supabase.</p>` : ''}
+      <p class="small muted">Type the email and pick a role. They get an email with a link to choose their own password. Artists see only their own events and pay. Adding someone again who never set a password sends them a fresh link. (This uses the invite function in Supabase, see SETUP-ADMIN.md.)</p>` : ''}
     </section>
 
     ${MODE === 'live' ? `<section class="panel">
@@ -76,7 +78,14 @@ export async function render(main) {
     </section>` : ''}`;
 
   $$('[data-uid]', main).forEach((tr) => {
-    $('[data-role]', tr)?.addEventListener('change', (e) => act(null, () => team.setRole(tr.dataset.uid, e.target.value), 'Role updated.'));
+    $('[data-role]', tr)?.addEventListener('change', async (e) => {
+      const sel = e.target, prev = members.find((m) => m.user_id === tr.dataset.uid)?.role;
+      try {
+        const rows = await act(null, () => team.setRole(tr.dataset.uid, sel.value), 'Role updated.');
+        if (Array.isArray(rows) && !rows.length) throw new Error('not saved');
+        const m = members.find((x) => x.user_id === tr.dataset.uid); if (m) m.role = sel.value;
+      } catch { sel.value = prev; } // put the dropdown back so it shows what is really saved
+    });
     $('[data-remove]', tr)?.addEventListener('click', async (e) => {
       if (!(await confirmDialog('Remove this person’s access? Their login stays, but they can no longer open the console.', { ok: 'Remove access' }))) return;
       await act(e.currentTarget, () => team.remove(tr.dataset.uid), 'Access removed.');

@@ -22,7 +22,7 @@ export async function render(main) {
     const exps = [...expenses, ...payouts()].filter((e) => inM(e.spent_on)).sort((a, b) => (b.spent_on || '').localeCompare(a.spent_on || ''));
     const booked = leads.filter((l) => l.status === 'won' && inM(l.event_date));
     const collected = sum(pays, 'amount'), spent = sum(exps, 'amount');
-    const dues = leads.filter((l) => l.status === 'won').map((l) => ({ l, due: (Number(l.final_amount) || 0) - sum(payments.filter((p) => p.lead_id === l.id), 'amount') }))
+    const dues = leads.filter((l) => l.status === 'won').map((l) => ({ l, due: (Number(l.final_amount ?? l.quoted_amount) || 0) - sum(payments.filter((p) => p.lead_id === l.id), 'amount') }))
       .filter((x) => x.due > 0).sort((a, b) => (a.l.event_date || '').localeCompare(b.l.event_date || ''));
 
     // last 6 months: collected vs spent (bars scaled to the largest value)
@@ -42,7 +42,7 @@ export async function render(main) {
       </header>
 
       <section class="kpis" aria-label="${esc(label)} summary">
-        <div class="kpi"><span>Booked (events this month)</span><b>${fmtMoney(sum(booked, 'final_amount'))}</b><small>${booked.length} event${booked.length === 1 ? '' : 's'}</small></div>
+        <div class="kpi"><span>Booked (events this month)</span><b>${fmtMoney(sum(booked.map((l) => ({ v: l.final_amount ?? l.quoted_amount })), 'v'))}</b><small>${booked.length} event${booked.length === 1 ? '' : 's'}</small></div>
         <div class="kpi"><span>Collected</span><b>${fmtMoney(collected)}</b><small>${pays.length} payment${pays.length === 1 ? '' : 's'}</small></div>
         <div class="kpi"><span>Spent</span><b>${fmtMoney(spent)}</b><small>incl. ${fmtMoney(sum(exps.filter((e) => e.auto), 'amount'))} artist fees</small></div>
         <div class="kpi kpi--accent"><span>Net (collected − spent)</span><b>${fmtMoney(collected - spent)}</b><small>Cash basis</small></div>
@@ -61,7 +61,7 @@ export async function render(main) {
         <section class="panel">
           <header class="panel__head"><h2>Payments received</h2></header>
           ${pays.length ? `<table class="table table--compact"><thead><tr><th scope="col">Date</th><th scope="col">From</th><th scope="col">Method</th><th scope="col" class="num">Amount</th></tr></thead><tbody>
-            ${pays.map((p) => `<tr><td>${fmtDate(p.paid_on)}</td><td>${p.lead_id && byId[p.lead_id] ? `<button type="button" class="link-btn" data-open="${p.lead_id}">${esc(byId[p.lead_id].name)}</button>` : '—'}${p.note ? `<span class="sub">${esc(p.note)}</span>` : ''}</td><td>${esc(METHODS[p.method] || p.method)}</td><td class="num">${fmtMoney(p.amount)}</td></tr>`).join('')}
+            ${pays.map((p) => `<tr><td data-label="Date">${fmtDate(p.paid_on)}</td><td data-label="From">${p.lead_id && byId[p.lead_id] ? `<button type="button" class="link-btn" data-open="${p.lead_id}">${esc(byId[p.lead_id].name)}</button>` : '—'}${p.note ? `<span class="sub">${esc(p.note)}</span>` : ''}</td><td data-label="Method">${esc(METHODS[p.method] || p.method)}</td><td data-label="Amount" class="num">${fmtMoney(p.amount)}</td></tr>`).join('')}
           </tbody></table>` : '<p class="empty-line">No payments this month. Record them from an enquiry.</p>'}
         </section>
 
@@ -76,7 +76,7 @@ export async function render(main) {
             <button class="btn btn--primary" type="submit">${icon('plus')}<span>Add expense</span></button>
           </form>
           ${exps.length ? `<table class="table table--compact"><thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col" class="num">Amount</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
-            ${exps.map((e) => `<tr><td>${fmtDate(e.spent_on)}</td><td>${esc(CATS[e.category] || e.category)}${e.note ? `<span class="sub">${esc(e.note)}</span>` : ''}${e.lead_id && byId[e.lead_id] ? `<span class="sub">for ${esc(byId[e.lead_id].name)}</span>` : ''}</td><td class="num">${fmtMoney(e.amount)}</td>
+            ${exps.map((e) => `<tr><td data-label="Date">${fmtDate(e.spent_on)}</td><td data-label="What">${esc(CATS[e.category] || e.category)}${e.note ? `<span class="sub">${esc(e.note)}</span>` : ''}${e.lead_id && byId[e.lead_id] ? `<span class="sub">for ${esc(byId[e.lead_id].name)}</span>` : ''}</td><td data-label="Amount" class="num">${fmtMoney(e.amount)}</td>
               <td>${e.auto ? '<a class="small" href="#/artists">Artists</a>' : `<button class="icon-btn" type="button" data-del-exp="${e.id}" aria-label="Delete expense of ${fmtMoney(e.amount)}">${icon('trash')}</button>`}</td></tr>`).join('')}
           </tbody></table>` : '<p class="empty-line">No expenses this month.</p>'}
         </section>
@@ -84,7 +84,7 @@ export async function render(main) {
         <section class="panel panel--span">
           <header class="panel__head"><h2>Still to collect</h2><span class="small muted">All confirmed deals with money due</span></header>
           ${dues.length ? `<table class="table table--compact"><thead><tr><th scope="col">Customer</th><th scope="col">Event</th><th scope="col" class="num">Deal</th><th scope="col" class="num">Due</th></tr></thead><tbody>
-            ${dues.map(({ l, due }) => `<tr><td><button type="button" class="link-btn" data-open="${l.id}">${esc(l.name)}</button></td><td>${fmtDate(l.event_date)}${l.event_date && l.event_date < today() ? ' <span class="pill pill--lost">Event done</span>' : ''}</td><td class="num">${fmtMoney(l.final_amount)}</td><td class="num due">${fmtMoney(due)}</td></tr>`).join('')}
+            ${dues.map(({ l, due }) => `<tr><td data-label="Customer"><button type="button" class="link-btn" data-open="${l.id}">${esc(l.name)}</button></td><td data-label="Event">${fmtDate(l.event_date)}${l.event_date && l.event_date < today() ? ' <span class="pill pill--lost">Event done</span>' : ''}</td><td data-label="Deal" class="num">${fmtMoney(l.final_amount ?? l.quoted_amount)}</td><td data-label="Due" class="num due">${fmtMoney(due)}</td></tr>`).join('')}
           </tbody></table>` : '<p class="empty-line">Everyone has paid in full.</p>'}
         </section>
       </div>`;

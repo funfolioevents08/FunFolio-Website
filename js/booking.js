@@ -90,15 +90,17 @@ export function initBooking({ gsap, reducedMotion }) {
   function clearError(key) {
     const f = fieldOf(key); if (!f) return;
     f.classList.remove('has-error');
-    f.querySelector('.field__err').textContent = '';
+    const err = f.querySelector('.field__err'); if (err) err.textContent = ''; // some fields (notes) have no error line
     f.querySelectorAll('input, select, textarea').forEach((i) => i.removeAttribute('aria-invalid'));
   }
   form.addEventListener('input', (e) => { const f = e.target.closest('[data-field]'); if (f) clearError(f.dataset.field); });
   form.addEventListener('change', (e) => { const f = e.target.closest('[data-field]'); if (f) clearError(f.dataset.field); });
 
   /* ---------- submit ---------- */
+  let busy = false; // a double tap must not open two chats or save two enquiries
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
+    if (busy || form.classList.contains('is-sent')) return;
     const v = val(), errs = validate(v);
     ['name', 'phone', 'services', 'date', 'timing', 'venue', 'maps', 'state', 'guests'].forEach(clearError);
     const keys = Object.keys(errs);
@@ -109,12 +111,22 @@ export function initBooking({ gsap, reducedMotion }) {
       (first.querySelector('input, select, textarea'))?.focus({ preventScroll: true });
       return;
     }
+    busy = true; setTimeout(() => { busy = false; }, 2000);
     const link = bookingLink(v);
     fallback.href = link;
     const w = window.open(link, '_blank');   // user gesture: allowed. If blocked, the fallback link is right below.
     if (w) w.opener = null;
     // Save for the admin console (no-op when not connected). Skipped when the hidden spam-trap field was filled.
-    if (!form.elements.company?.value) saveEnquiry(v);
+    let warn = $('[data-save-warn]', thanks);
+    if (!warn) { warn = document.createElement('p'); warn.className = 'book__warn'; warn.dataset.saveWarn = ''; warn.setAttribute('role', 'status'); thanks.append(warn); }
+    warn.hidden = true; warn.textContent = '';
+    if (!form.elements.company?.value) {
+      saveEnquiry(v).then((ok) => {
+        if (ok) return;
+        warn.textContent = 'We could not save your details on our side. Please tap Send in WhatsApp so we get your enquiry.';
+        warn.hidden = false;
+      });
+    }
     form.classList.add('is-sent');
     thanks.hidden = false;
     if (!reducedMotion) gsap.fromTo(thanks, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });

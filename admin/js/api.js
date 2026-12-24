@@ -48,7 +48,9 @@ async function rest(path, init = {}) {
   return r.status === 204 ? null : r.json();
 }
 function friendlyDbError(status, text) {
-  if (status === 403 || /row-level security/i.test(text)) return 'This account is not an admin yet. Add it to the admins table (see SETUP-ADMIN.md).';
+  if (status === 401 || /JWT expired/i.test(text)) return 'Your sign-in has expired. Reload the page and sign in again.';
+  if (/row-level security|permission denied/i.test(text)) return 'Your role cannot change this. Ask the owner.';
+  if (status === 403) return 'This account is not an admin yet. Add it to the admins table (see SETUP-ADMIN.md).';
   try { return JSON.parse(text).message || text; } catch { return text || `Request failed (${status}).`; }
 }
 const qs = ({ order, eq } = {}) => {
@@ -75,7 +77,8 @@ const live = {
         body: JSON.stringify({ password }),
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.msg || d.message || 'This link has expired. Ask the owner to send a new invite.');
+      if (r.status === 401 || r.status === 403) throw new Error('This link has expired or was already used. Ask the owner to send a new invite.');
+      if (!r.ok) throw new Error(d.msg || d.message || 'Could not save the password. Try again.');
       await live.auth.signIn(d.email, password);
     },
     async signOut() {

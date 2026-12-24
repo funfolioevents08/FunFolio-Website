@@ -1,5 +1,5 @@
 // main.js – boot: GSAP + ScrollTrigger + Lenis, then each feature module.
-import { WHATSAPP_DISPLAY, WHATSAPP_GREETING, SOCIAL, waLink } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_GREETING, SOCIAL, waLink } from './config.js';
 import { runLoader, afterIntroDraw } from './loader.js';
 import './perf.js';
 import { initNav } from './nav.js';
@@ -90,6 +90,7 @@ function loadLater(app) {
 function fillContactLinks() {
   document.querySelectorAll('[data-wa-link]').forEach((a) => { a.href = waLink(WHATSAPP_GREETING); });
   document.querySelectorAll('[data-wa-display]').forEach((el) => { el.textContent = WHATSAPP_DISPLAY; });
+  document.querySelectorAll('[data-tel-link]').forEach((a) => { a.href = `tel:+${WHATSAPP_NUMBER}`; }); // same number as WhatsApp (js/config.js)
 
   const list = document.querySelector('[data-social]');
   if (!list) return;

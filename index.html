@@ -9,12 +9,14 @@
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <meta name="robots" content="index, follow">
-  <!-- TODO (after the domain exists): add <link rel="canonical" href="https://YOUR-DOMAIN/"> and make og:image / og:url absolute. -->
+  <!-- TODO: when a custom domain is live, replace https://funfolio-website.vercel.app/ here, in sitemap.xml and in robots.txt. -->
+  <link rel="canonical" href="https://funfolio-website.vercel.app/">
+  <meta property="og:url" content="https://funfolio-website.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Funfolio Events">
   <meta property="og:title" content="Funfolio Events – Live art stalls for weddings, parties and corporate events">
   <meta property="og:description" content="Live caricatures, doodle art, calligraphy, glitter and gem bars and live wedding paintings at events across India.">
-  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image" content="https://funfolio-website.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Funfolio Events logo on a purple background">
@@ -22,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Funfolio Events – Live art stalls across India">
   <meta name="twitter:description" content="Live caricatures, doodles, calligraphy, glitter and gem bars and wedding paintings made in front of your guests.">
-  <meta name="twitter:image" content="assets/og-image.png">
+  <meta name="twitter:image" content="https://funfolio-website.vercel.app/assets/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,6 +32,8 @@
     "name": "Funfolio Events",
     "description": "Live art stalls for weddings, birthdays, corporate events and kids' parties: live caricatures, live doodle art, copper plate calligraphy, live calligraphy, glitter and gem bar, and live wedding paintings.",
     "telephone": "+918860136503",
+    "url": "https://funfolio-website.vercel.app/",
+    "image": "https://funfolio-website.vercel.app/assets/og-image.png",
     "areaServed": { "@type": "Country", "name": "India" },
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Caricature Art" } },
@@ -724,6 +728,7 @@
 
           <button class="btn btn--primary form__submit" type="submit">Open WhatsApp with my details</button>
           <p class="form__fine">We only use what you type to build the WhatsApp message in your browser. Nothing is stored or sent until you tap Send in WhatsApp.</p>
+          <p class="form__fine"><a href="/privacy">How we use your details</a></p>
 
           <div class="form__thanks" data-book-thanks hidden tabindex="-1" role="status">
             <p class="form__thanks-title">Almost there!</p>
@@ -786,7 +791,7 @@
           <p class="site-footer__heading">Say hello</p>
           <ul data-social>
             <li><a data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener">WhatsApp · <span data-wa-display>+91 88601 36503</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a href="tel:+918860136503">Call · +91 88601 36503</a></li>
+            <li><a data-tel-link href="tel:+918860136503">Call · <span data-wa-display>+91 88601 36503</span></a></li>
             <!-- Instagram, Facebook and Email are filled from js/config.js (TODO: client to supply). -->
           </ul>
         </div>
@@ -812,7 +817,7 @@
       </div>
 
       <div class="site-footer__base">
-        <p>© 2026 Funfolio Events</p>
+        <p>© 2026 Funfolio Events · <a href="/privacy">Privacy</a></p>
         <a href="#top" class="site-footer__top">Back to top ↑</a>
       </div>
     </div>

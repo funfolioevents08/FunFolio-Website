@@ -10,11 +10,11 @@ export async function render(main) {
   const inMonth = (d) => (d || '').slice(0, 7) === month;
   const won = leads.filter((l) => l.status === 'won');
 
-  const newOnes = leads.filter((l) => l.status === 'new');
+  const newOnes = leads.filter((l) => ['new', 'contacted', 'quoted'].includes(l.status)); // old statuses count as New
   const bookedThisMonth = won.filter((l) => inMonth(l.event_date));
   const collected = sum(payments.filter((p) => inMonth(p.paid_on)), 'amount');
   const spent = sum(expenses.filter((e) => inMonth(e.spent_on)), 'amount');
-  const dues = won.map((l) => ({ l, due: (Number(l.final_amount) || 0) - sum(payments.filter((p) => p.lead_id === l.id), 'amount') })).filter((x) => x.due > 0)
+  const dues = won.map((l) => ({ l, due: (Number(l.final_amount ?? l.quoted_amount) || 0) - sum(payments.filter((p) => p.lead_id === l.id), 'amount') })).filter((x) => x.due > 0)
     .sort((a, b) => (a.l.event_date || '').localeCompare(b.l.event_date || ''));
   const upcoming = won.filter((l) => l.event_date && l.event_date >= t).sort((a, b) => a.event_date.localeCompare(b.event_date)).slice(0, 6);
   const decided = leads.filter((l) => ['won', 'lost'].includes(l.status));
@@ -26,8 +26,8 @@ export async function render(main) {
 
     <section class="kpis" aria-label="This month at a glance">
       <a class="kpi kpi--accent" href="#/leads"><span>New enquiries waiting</span><b>${newOnes.length}</b><small>${newOnes.length ? 'Reply to these first' : 'All caught up'}</small></a>
-      <a class="kpi" href="#/leads"><span>Confirmed deals</span><b>${won.length}</b><small>${fmtMoney(sum(won, 'final_amount'))} booked</small></a>
-      <a class="kpi" href="#/calendar"><span>Events in ${monthName}</span><b>${bookedThisMonth.length}</b><small>${fmtMoney(sum(bookedThisMonth, 'final_amount'))} booked</small></a>
+      <a class="kpi" href="#/leads"><span>Confirmed deals</span><b>${won.length}</b><small>${fmtMoney(sum(won.map((l) => ({ v: l.final_amount ?? l.quoted_amount })), 'v'))} booked</small></a>
+      <a class="kpi" href="#/calendar"><span>Events in ${monthName}</span><b>${bookedThisMonth.length}</b><small>${fmtMoney(sum(bookedThisMonth.map((l) => ({ v: l.final_amount ?? l.quoted_amount })), 'v'))} booked</small></a>
       <a class="kpi" href="#/money"><span>Collected in ${monthName}</span><b>${fmtMoney(collected)}</b><small>${spent ? `${fmtMoney(spent)} spent` : 'No expenses logged'}</small></a>
     </section>
 

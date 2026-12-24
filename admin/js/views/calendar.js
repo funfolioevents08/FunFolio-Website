@@ -32,13 +32,13 @@ export async function render(main) {
           <button class="btn btn--ghost btn--sm" type="button" data-today>Today</button>
         </div>
       </header>
-      <div class="cal" role="grid" aria-label="Events this month">
+      <div class="cal" role="table" aria-label="Events this month">
         <div class="cal__row cal__row--head" role="row">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span role="columnheader">${d}</span>`).join('')}</div>
         ${Array.from({ length: cells.length / 7 }, (_, r) => `<div class="cal__row" role="row">${cells.slice(r * 7, r * 7 + 7).map((d) => d ? `
-          <div class="cal__day${d === t ? ' is-today' : ''}${d < t ? ' is-past' : ''}" role="gridcell" aria-label="${new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}">
+          <div class="cal__day${d === t ? ' is-today' : ''}${d < t ? ' is-past' : ''}" role="cell" aria-label="${new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}">
             <span class="cal__num">${Number(d.slice(8))}</span>
             ${(byDay[d] || []).map((l) => `<button type="button" class="ev ev--${l.status}" data-open="${l.id}" title="${esc(l.name)}">${esc(l.name)}<span class="visually-hidden">, ${l.status === 'won' ? 'confirmed' : 'not confirmed yet'}</span></button>`).join('')}
-          </div>` : '<div class="cal__day is-blank" role="gridcell"></div>').join('')}</div>`).join('')}
+          </div>` : '<div class="cal__day is-blank" role="cell"></div>').join('')}</div>`).join('')}
       </div>
       <section class="panel cal-list">
         <header class="panel__head"><h2>This month</h2></header>

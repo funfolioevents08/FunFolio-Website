@@ -63,8 +63,16 @@ What changes on the public website once it is connected:
 
 ### Adding team members (artists, managers)
 
-1. Create their login in **Authentication** → **Users** → **Add user** (as in step 3), or let them choose their own password by sending an invite.
-2. In the console, open **Settings** → **Team and access**. Enter their email, choose a role, and click **Give access**.
+In the console, open **Settings** → **Team and access**. Enter their email, choose a role, and click **Give access**. They get an email with a link to choose their own password. You can also type a password yourself and share it with them privately.
+
+This button uses a small server function. Set it up once:
+
+1. In Supabase, open **Edge Functions** → **Deploy a new function** → **Via editor**.
+2. Name it `clever-handler`. The console calls this exact name.
+3. Paste the whole of `supabase/functions/invite-user/index.ts` and click **Deploy**.
+4. After any change to that file, open the function, paste the new version, and deploy again.
+
+If someone never used their invite link, add them again with the same email. They get a fresh link.
 
 | Role | Can see and change |
 |---|---|
@@ -90,6 +98,14 @@ Rules the database enforces:
 - Artist ratings are visible only to the owner and managers, in **Artists** → **Client rating**. They are never on the website.
 
 To see the form without a real link, open `/review/?demo`. Nothing is saved in preview.
+
+### Security fixes (run once)
+
+Run `supabase/audit-fixes.sql` once, after `schema.sql`, `artist-portal.sql`, `chat.sql` and `reviews.sql`: **SQL Editor** → **New query** → paste the whole file → **Run**. Running it again is safe. It:
+- stops artists changing their own profile or job rows through the API;
+- limits website enquiries to 5 an hour from one connection;
+- keeps at least one owner;
+- caps photo uploads at 5 MB.
 
 ## 6. Google Calendar sync (optional)
 

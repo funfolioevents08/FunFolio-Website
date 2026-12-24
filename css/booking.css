@@ -67,8 +67,8 @@
 .faq__icon::after { transform: rotate(90deg); }
 .faq__item.is-open .faq__icon { transform: rotate(180deg); }
 .faq__item.is-open .faq__icon::after { transform: rotate(0); }
-.faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
-.faq__item.is-open .faq__panel { grid-template-rows: 1fr; }
+.faq__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s ease, visibility 0s linear .4s; } /* hidden after closing, so screen readers skip closed answers */
+.faq__item.is-open .faq__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .faq__inner { overflow: hidden; }
 .faq__inner p { margin: 0; padding: 0 1.4rem 1.3rem; max-width: 44rem; line-height: 1.55; opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .3s ease; }
 .faq__item.is-open .faq__inner p { opacity: 1; transform: none; transition-delay: .08s; }
@@ -163,3 +163,5 @@
 .form input[type="url"]:focus-visible { outline: 3px solid var(--purple); outline-offset: 1px; background: #fff; }
 .field.has-error input[type="url"] { border-color: #C62F1F; background: #FFF3F0; }
 .field__hint { margin: 0; font-size: 0.85rem; line-height: 1.4; opacity: 0.7; font-family: var(--font-sf, var(--font-body)); }
+
+.book__warn { margin-top: 0.75rem; padding: 0.6rem 0.9rem; border: 2px solid var(--ink); border-radius: 12px; background: #fff3d6; font-weight: 600; font-size: 0.95rem; }

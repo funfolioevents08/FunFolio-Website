@@ -1,13 +1,17 @@
 // website.js – edit what the public site shows: gallery photos, clients, testimonials, contact links,
 // plus the internal price list. In live mode changes appear on the website on the next page load.
-import { db, storage, MODE } from '../api.js';
+import { db, storage, MODE, myRole } from '../api.js';
 import { $, $$, esc, icon, fmtMoney, act, toast, confirmDialog, resizeImage, SERVICES } from '../ui.js';
 
-const TABS = { gallery: 'Gallery photos', clients: 'Clients', testimonials: 'Testimonials', contact: 'Contact & social', prices: 'Price list' };
+const ALL_TABS = { gallery: 'Gallery photos', clients: 'Clients', testimonials: 'Testimonials', contact: 'Contact & social', prices: 'Price list' };
 let tab = 'gallery';
 let service = 'caricature';
 
 export async function render(main) {
+  // the price list is internal: only owner and manager can read it (the database enforces this too)
+  const TABS = { ...ALL_TABS };
+  if (!['owner', 'manager'].includes(myRole())) delete TABS.prices;
+  if (!TABS[tab]) tab = 'gallery';
   main.innerHTML = `
     <header class="page-head"><div><h1>Website</h1>
       <p class="muted">${MODE === 'live' ? 'Changes show on the website the next time a page loads.' : 'Demo mode: changes stay in this browser and do not reach the website.'}</p></div></header>
@@ -121,7 +125,8 @@ async function listEditor(panel, { table, intro, fields, title, empty, render: r
     for (const f of fields) {
       const val = form[f.name].value.trim();
       if (f.required && !val) { toast(`Fill in “${f.label}”.`, 'error'); form[f.name].focus(); return; }
-      v[f.name] = f.type === 'number' ? (val === '' ? null : Number(val)) : val || (f.required ? val : null);
+      if (val === '') continue; // left blank: let the database default apply (e.g. testimonial event '', price unit 'per event')
+      v[f.name] = f.type === 'number' ? Number(val) : val;
     }
     v.sort = rows.length;
     await act(form.querySelector('[type=submit]'), () => db.insert(table, v), 'Added.');

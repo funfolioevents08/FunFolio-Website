@@ -42,13 +42,14 @@ async function callerOwner(authHeader: string | null) {
   return Array.isArray(rows) && rows.length ? (id as string) : null;
 }
 
-async function findUserByEmail(email: string) {
+type AuthUser = { id: string; email: string; last_sign_in_at?: string | null };
+async function findUserByEmail(email: string): Promise<AuthUser | null> {
   for (let page = 1; page <= 20; page++) {
     const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?page=${page}&per_page=200`, { headers: svcHeaders });
     if (!r.ok) throw new Error(`auth ${r.status}: ${await r.text()}`);
     const { users = [] } = await r.json();
     const hit = users.find((u: { email?: string }) => (u.email || '').toLowerCase() === email);
-    if (hit) return hit as { id: string; email: string };
+    if (hit) return hit as AuthUser;
     if (users.length < 200) return null;
   }
   return null;
@@ -65,7 +66,7 @@ Deno.serve(async (req: Request) => {
     const email = String(b.email || '').trim().toLowerCase();
     const role = String(b.role || '');
     const password = b.password ? String(b.password) : '';
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Fail('Enter a valid email address.');
+    if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Fail('Enter a valid email address.');
     if (!['owner', 'manager', 'editor', 'artist'].includes(role)) throw new Fail('Unknown role.');
     if (password && password.length < 10) throw new Fail('A password must be at least 10 characters.');
 
@@ -83,16 +84,35 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    // Find or create the login.
+    // Check everything that can fail BEFORE creating a login or sending an email,
+    // so a refused request leaves no half-made account behind.
     const existing = await findUserByEmail(email);
+    if (existing) {
+      const prev = await rest(`admins?select=role&user_id=eq.${existing.id}`);
+      const prevRole = prev[0]?.role as string | undefined;
+      if (existing.id === callerId && role !== 'owner') throw new Fail('You cannot change your own role.', 409);
+      if (role === 'artist' && prevRole && prevRole !== 'artist') throw new Fail(`${email} is already on the team as ${prevRole}. Change their role in the list instead.`, 409);
+    }
+    if (artistId) {
+      const a = (await rest(`artists?select=user_id&id=eq.${artistId}`))[0];
+      if (a?.user_id && a.user_id !== existing?.id) throw new Fail('That artist already has a different login.', 409);
+      if (existing) {
+        const own = await rest(`artists?select=id,name&user_id=eq.${existing.id}`);
+        if (own.length && own[0].id !== artistId) throw new Fail(`${email} is already linked to the artist "${own[0].name}".`, 409);
+      }
+    }
+
+    // Find or create the login.
     let userId: string;
-    let status: 'invited' | 'created' | 'existing';
+    let status: 'invited' | 'created' | 'existing' | 'resent';
     if (existing) {
       userId = existing.id; status = 'existing';
-      const prev = await rest(`admins?select=role&user_id=eq.${userId}`);
-      const prevRole = prev[0]?.role as string | undefined;
-      if (userId === callerId && role !== 'owner') throw new Fail('You cannot change your own role.');
-      if (role === 'artist' && prevRole && prevRole !== 'artist') throw new Fail(`${email} is already on the team as ${prevRole}. Change their role in the list instead.`);
+      // never signed in (invite not used yet) and no password typed: send them a fresh link to set a password
+      if (!existing.last_sign_in_at && !password) {
+        const redirect = typeof b.redirect_to === 'string' && /^https?:\/\//.test(b.redirect_to) ? `?redirect_to=${encodeURIComponent(b.redirect_to)}` : '';
+        const r = await fetch(`${SUPABASE_URL}/auth/v1/recover${redirect}`, { method: 'POST', headers: svcHeaders, body: JSON.stringify({ email }) });
+        if (r.ok) status = 'resent';
+      }
     } else if (password) {
       const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, { method: 'POST', headers: svcHeaders, body: JSON.stringify({ email, password, email_confirm: true }) });
       const d = await r.json().catch(() => ({}));
@@ -109,8 +129,6 @@ Deno.serve(async (req: Request) => {
     // Link to an artist record (one login per artist).
     if (role === 'artist') {
       if (artistId) {
-        const a = (await rest(`artists?select=user_id&id=eq.${artistId}`))[0];
-        if (a?.user_id && a.user_id !== userId) throw new Fail('That artist already has a different login.');
         await rest(`artists?id=eq.${artistId}`, { method: 'PATCH', body: JSON.stringify({ user_id: userId, email }) });
       } else {
         // already linked (e.g. an earlier attempt got this far)? keep that record instead of creating a second one
@@ -126,6 +144,7 @@ Deno.serve(async (req: Request) => {
 
     const message = status === 'invited' ? `Invite email sent to ${email}. They open the link and choose a password.`
       : status === 'created' ? `Login created for ${email}. Share the password you typed with them privately.`
+      : status === 'resent' ? `${email} had not set a password yet. A fresh link was emailed and their access is updated.`
       : `${email} already had a login. Access updated.`;
     return json({ ok: true, status, message });
   } catch (e) {

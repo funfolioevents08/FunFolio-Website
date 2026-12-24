@@ -75,10 +75,10 @@ export function mountChat(root, contacts) {
     list.innerHTML = contacts.map((c) => {
       const last = messages.filter((m) => m.sender_id === c.user_id || m.recipient_id === c.user_id).at(-1);
       const n = unread[c.user_id];
-      return `<button type="button" class="chat__contact${c.user_id === current ? ' is-on' : ''}" data-open="${esc(c.user_id)}">
+      return `<button type="button" class="chat__contact${c.user_id === current ? ' is-on' : ''}"${c.user_id === current ? ' aria-current="true"' : ''} data-open="${esc(c.user_id)}">
         <span class="chat__avatar" aria-hidden="true">${esc((c.label || '?')[0].toUpperCase())}</span>
         <span class="chat__who"><b>${esc(c.label)}</b><small>${last ? esc(last.body.slice(0, 48)) : (c.role === 'artist' ? 'Artist' : c.role === 'owner' ? 'Owner' : 'Manager')}</small></span>
-        ${n ? `<span class="chat__dot" aria-label="${n} unread">${n}</span>` : ''}</button>`;
+        ${n ? `<span class="chat__dot"><span aria-hidden="true">${n}</span><span class="visually-hidden">, ${n} unread</span></span>` : ''}</button>`;
     }).join('');
     list.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => { current = b.dataset.open; paintList(); paintPane(true); }));
   }
@@ -92,7 +92,7 @@ export function mountChat(root, contacts) {
       const d = dayLabel(m.created_at);
       const head = d !== day ? `<p class="chat__day">${esc(d)}</p>` : '';
       day = d;
-      return `${head}<div class="chat__msg ${m.sender_id === mine ? 'is-me' : 'is-them'}"><p>${esc(m.body)}</p><time datetime="${esc(m.created_at)}">${time(m.created_at)}</time></div>`;
+      return `${head}<div class="chat__msg ${m.sender_id === mine ? 'is-me' : 'is-them'}"><p><span class="visually-hidden">${m.sender_id === mine ? 'You' : esc(nameOf(m.sender_id))}: </span>${esc(m.body)}</p><time datetime="${esc(m.created_at)}">${time(m.created_at)}</time></div>`;
     }).join('');
   }
 
@@ -102,7 +102,8 @@ export function mountChat(root, contacts) {
     if (fresh || !pane.querySelector('[data-msgs]')) {
       pane.innerHTML = `<header class="chat__head">${contacts.length > 1 ? '<button type="button" class="icon-btn chat__back" data-back aria-label="Back to the list">‹</button>' : ''}<b>${esc(nameOf(current))}</b></header>
         <p class="chat__note">Messages are private and are deleted after 24 hours.</p>
-        <div class="chat__msgs" data-msgs aria-live="polite"></div>
+        <div class="chat__msgs" data-msgs role="log" aria-label="Messages with ${esc(nameOf(current))}" tabindex="0"></div>
+        <p class="visually-hidden" aria-live="polite" data-announce></p>
         <form class="chat__form" data-send novalidate>
           <label class="visually-hidden" for="chat-input">Message</label>
           <textarea id="chat-input" name="body" rows="1" maxlength="1000" placeholder="Write a message" required></textarea>
@@ -142,7 +143,13 @@ export function mountChat(root, contacts) {
       const fresh = await loadMessages();
       const changed = fresh.length !== messages.length || fresh.at(-1)?.id !== messages.at(-1)?.id;
       messages = fresh;
-      if (changed) { paintList(); if (current) { paintMsgs(false); markSeen(current, messages); } }
+      if (changed) {
+        paintList();
+        if (current) { paintMsgs(false); markSeen(current, messages); }
+        // announce only the newest incoming message, not the whole thread again
+        const last = fresh.at(-1), say = pane.querySelector('[data-announce]');
+        if (say && last && last.sender_id !== me()) say.textContent = `New message from ${nameOf(last.sender_id)}: ${last.body}`;
+      }
     } catch { /* keep the screen as it is; next tick tries again */ }
   }
 

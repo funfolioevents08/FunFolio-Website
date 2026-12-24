@@ -34,6 +34,9 @@ const sumFee = (rows) => rows.reduce((t, j) => t + (Number(j.fee) || 0), 0);
 const when = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const awaiting = () => jobs.filter((j) => j.pay_status === 'awaiting_verification');
 
+// an event saved without a date would break the lists and calendar: keep it, sorted to the end as "date to be fixed"
+const withDates = (rows) => rows.map((j) => (j.event_date ? j : { ...j, event_date: '9999-12-31', no_date: true }));
+
 /* ---------------------------------------------------------------- one event */
 function jobCard(j) {
   const st = STATE[j.pay_status] || STATE.due;
@@ -54,7 +57,7 @@ function jobCard(j) {
     : '';
   return `<article class="job">
     <div class="job__head">
-      <span class="datebox"><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small></span>
+      <span class="datebox">${j.no_date ? '<b>?</b><small>Date TBC</small>' : `<b>${d.getDate()}</b><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small>`}</span>
       <div><h3>${esc(SERVICES[j.service] || 'Event')}</h3>${meta ? `<p class="job__meta">${esc(meta)}</p>` : ''}</div>
       <b class="job__fee">${fmtMoney(j.fee)}</b>
     </div>
@@ -90,7 +93,10 @@ const SCREENS = {
       + '<span class="cal__day cal__day--pad"></span>'.repeat(lead)
       + Array.from({ length: days }, (_, i) => {
         const day = i + 1, iso = `${calMonth}-${pad(day)}`;
-        return `<span class="cal__day${byDay[day] ? ' has' : ''}${iso === t ? ' is-today' : ''}"${byDay[day] ? ` title="${byDay[day].length} event${byDay[day].length === 1 ? '' : 's'}"` : ''}>${day}</span>`;
+        const n = byDay[day]?.length || 0;
+        // the purple fill is backed by words for screen readers and a dot for colour-blind users
+        const sr = [n ? `${n} event${n === 1 ? '' : 's'}` : '', iso === t ? 'today' : ''].filter(Boolean).join(', ');
+        return `<span class="cal__day${n ? ' has' : ''}${iso === t ? ' is-today' : ''}"${n ? ` title="${n} event${n === 1 ? '' : 's'}"` : ''}>${day}${sr ? `<span class="vh">, ${sr}</span>` : ''}</span>`;
       }).join('');
     const month = jobs.filter((j) => j.event_date.startsWith(calMonth)).sort((a, b) => a.event_date.localeCompare(b.event_date));
     return `<h1>Calendar</h1><p class="portal__sub">Your booked dates.</p>
@@ -141,7 +147,8 @@ function askNote() {
   return new Promise((resolve) => {
     const dlg = document.createElement('dialog');
     dlg.className = 'note-dialog';
-    dlg.innerHTML = `<p>Tell Funfolio what happened (optional)</p><textarea maxlength="500" placeholder="For example: I have not seen the money in my account yet."></textarea>
+    dlg.setAttribute('aria-labelledby', 'note-dlg-title');
+    dlg.innerHTML = `<p id="note-dlg-title">Tell Funfolio what happened (optional)</p><textarea aria-labelledby="note-dlg-title" maxlength="500" placeholder="For example: I have not seen the money in my account yet."></textarea>
       <div class="row"><button class="btn btn--ghost" value="no">Cancel</button><button class="btn btn--danger" value="yes">Send: not received</button></div>`;
     document.body.append(dlg);
     dlg.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => dlg.close(b.value)));
@@ -151,7 +158,7 @@ function askNote() {
   });
 }
 
-async function reload() { jobs = await db.list('my_jobs', { order: 'event_date.asc' }); paintNav(); route(); }
+async function reload() { jobs = withDates(await db.list('my_jobs', { order: 'event_date.asc' })); paintNav(); route(); }
 
 main.addEventListener('click', async (e) => {
   const v = e.target.closest('[data-verify]');
@@ -204,7 +211,7 @@ function message(html) { main.innerHTML = `<div class="portal-msg">${html}</div>
 
 async function boot() {
   try {
-    [jobs, profile] = await Promise.all([db.list('my_jobs', { order: 'event_date.asc' }), db.list('my_profile').then((r) => r[0] || null)]);
+    [jobs, profile] = await Promise.all([db.list('my_jobs', { order: 'event_date.asc' }).then(withDates), db.list('my_profile').then((r) => r[0] || null)]);
   } catch (e) {
     message(`<h1>Something went wrong</h1><p>${esc(e.message || e)}</p><button class="btn btn--primary" type="button" onclick="location.reload()">Reload</button> <button class="btn btn--ghost" type="button" data-signout>Sign out</button>`);
     return;

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: change the domain when a custom domain is live. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://funfolio-website.vercel.app/</loc></url>
+  <url><loc>https://funfolio-website.vercel.app/privacy</loc></url>
+</urlset>

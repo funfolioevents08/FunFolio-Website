@@ -5,3 +5,6 @@ node_modules/
 .env
 *.key.json
 .claude/
+
+# SF Pro is not licensed for web use: keep local copies out of the deployed site
+assets/fonts/SF-Pro-*

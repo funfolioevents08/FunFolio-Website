@@ -74,3 +74,6 @@
 .note-dialog p { font-weight: 700; margin-bottom: 0.6rem; }
 .note-dialog textarea { width: 100%; min-height: 80px; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.6rem; font: inherit; margin-bottom: 0.8rem; }
 .note-dialog .row { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.vh, .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cal__day.has::after { content: ''; position: absolute; bottom: 4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--lime, #C1FF72); } /* not colour-only */

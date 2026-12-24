@@ -381,7 +381,8 @@ tr.is-hidden, li.is-hidden { opacity: 0.55; }
   .table tr.is-new { box-shadow: inset 3px 0 0 var(--purple); }
   .table tr.is-new td:first-child { box-shadow: none; }
   .cal__day { min-height: 64px; padding: 0.25rem; }
-  .ev { font-size: 0; height: 6px; padding: 0; border-radius: 3px; }
+  .ev { position: relative; font-size: 0; height: 8px; padding: 0; border-radius: 4px; }
+  .ev::before { content: ''; position: absolute; inset: -6px 0; } /* bigger tap area than the thin bar */
   .pay-list li { grid-template-columns: 1fr auto auto; }
   .pay-list li > span:first-child { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); }
   .job-list li { grid-template-columns: 1fr auto; }
