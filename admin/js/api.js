@@ -96,6 +96,7 @@ const live = {
     insert: async (t, row) => (await rest(t, { method: 'POST', body: JSON.stringify(row) }))[0],
     update: async (t, id, patch) => (await rest(`${t}?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(patch) }))[0],
     remove: (t, id) => rest(`${t}?id=eq.${id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }),
+    rpc: (fn, args = {}) => rest(`rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) }),
     async getSetting(key) { const r = await rest(`settings?select=value&key=eq.${encodeURIComponent(key)}`); return r[0]?.value ?? null; },
     setSetting: (key, value) => rest('settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ key, value }) }),
   },
@@ -182,6 +183,7 @@ const demo = {
       if (t === 'leads') { d.payments = d.payments.filter((p) => p.lead_id !== id); d.assignments = (d.assignments || []).filter((j) => j.lead_id !== id); d.expenses.forEach((e) => { if (e.lead_id === id) e.lead_id = null; }); }
       demoSave(d);
     },
+    async rpc() { throw new Error('Not available in demo mode.'); },
     async getSetting(key) { return demoData().settings?.[key] ?? null; },
     async setSetting(key, value) { const d = demoData(); (d.settings ||= {})[key] = value; demoSave(d); },
   },

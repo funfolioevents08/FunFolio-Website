@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FBF7F0">
+  <title>Funfolio artist portal</title>
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- admin.css gives the shared look (fonts, buttons, pills, toasts); artist.css is the portal layout -->
+  <link rel="stylesheet" href="../admin/admin.css">
+  <link rel="stylesheet" href="artist.css">
+</head>
+<body class="portal">
+  <header class="portal__top">
+    <a class="portal__brand" href="#/events"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Funfolio</span></a>
+    <nav class="portal__nav" id="nav" aria-label="Artist portal"></nav>
+  </header>
+  <main class="portal__main" id="main" tabindex="-1">
+    <div class="skeleton" aria-hidden="true"></div>
+  </main>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:1rem">This page needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

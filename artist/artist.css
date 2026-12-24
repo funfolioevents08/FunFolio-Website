@@ -1,0 +1,76 @@
+/* artist.css – Funfolio artist portal. Mobile first: a bottom tab bar on phones, a top bar on wider screens.
+   Shared look (fonts, buttons, pills, toasts, confirm dialog) comes from ../admin/admin.css. */
+
+.portal { min-height: 100vh; padding-bottom: 5.5rem; }
+.portal__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; max-width: 880px; margin: 0 auto; }
+.portal__brand { display: inline-flex; align-items: center; gap: 0.55rem; font: 400 1.5rem/1 var(--display); text-decoration: none; color: var(--ink); text-transform: uppercase; }
+.portal__nav { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border-top: 2px solid var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+.portal__nav a { display: grid; justify-items: center; gap: 0.15rem; padding: 0.6rem 0.25rem; font-size: 0.74rem; font-weight: 700; color: var(--muted); text-decoration: none; }
+.portal__nav a .ic { width: 22px; height: 22px; }
+.portal__nav a.is-active { color: var(--purple); background: var(--purple-tint); }
+.portal__main { max-width: 880px; margin: 0 auto; padding: 0.5rem 1rem 2rem; outline: none; }
+.portal h1 { font: 400 clamp(2rem, 1.4rem + 2.4vw, 2.8rem)/1 var(--display); text-transform: uppercase; margin: 0.4rem 0 0.2rem; }
+.portal__sub { color: var(--muted); margin-bottom: 1.1rem; }
+
+@media (min-width: 720px) {
+  .portal { padding-bottom: 2rem; }
+  .portal__nav { position: static; display: flex; gap: 0.3rem; border: 0; background: none; padding: 0; }
+  .portal__nav a { grid-auto-flow: column; align-items: center; padding: 0.5rem 0.9rem; border-radius: 999px; font-size: 0.92rem; }
+  .portal__nav a .ic { width: 18px; height: 18px; }
+}
+
+/* ---- section titles ---- */
+.sec { margin: 1.4rem 0 0.6rem; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* ---- job card ---- */
+.job { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 1rem; margin-bottom: 0.8rem; display: grid; gap: 0.7rem; }
+.job__head { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem; align-items: center; }
+.datebox { display: grid; justify-items: center; width: 54px; padding: 0.35rem 0; border-radius: 12px; background: var(--purple-tint); color: var(--purple-deep); }
+.datebox b { font-size: 1.35rem; line-height: 1; }
+.datebox small { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+.job h3 { font-size: 1.02rem; line-height: 1.25; }
+.job__meta { color: var(--muted); font-size: 0.88rem; }
+.job__fee { font-size: 1.15rem; font-weight: 800; white-space: nowrap; }
+.job__client { font-size: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+.job__pay { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+.job__hint { flex: 1 1 100%; font-size: 0.84rem; color: var(--muted); }
+.job__btns { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 1 100%; }
+
+.pill--p-due { background: #EDE8E1; color: var(--muted); }
+.pill--p-awaiting { background: var(--amber); color: var(--amber-ink); }
+.pill--p-done { background: var(--lime); color: #284500; }
+.pill--p-disputed { background: #FBE3E0; color: var(--red); }
+
+/* ---- money ---- */
+.pkpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+.pkpi { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 0.9rem 1rem; display: grid; gap: 0.1rem; }
+.pkpi span { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.pkpi b { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.7rem); font-weight: 800; letter-spacing: -0.02em; }
+.pkpi small { font-size: 0.78rem; color: var(--muted); }
+.pkpi--accent { background: var(--lime); border-color: var(--lime-deep); }
+.pkpi--accent span, .pkpi--accent small { color: #284500; }
+.note { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--purple); border-radius: var(--r-sm); padding: 0.8rem 1rem; font-size: 0.9rem; margin-bottom: 1rem; }
+
+/* ---- calendar ---- */
+.cal__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.cal__bar h2 { font-size: 1.1rem; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 1rem; }
+.cal__dow { text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0.2rem 0; }
+.cal__day { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: var(--white); border: 1px solid var(--line); font-size: 0.9rem; position: relative; }
+.cal__day--pad { background: none; border: 0; }
+.cal__day.has { background: var(--purple); border-color: var(--purple); color: var(--white); font-weight: 800; }
+.cal__day.is-today { outline: 2px solid var(--lime-deep); outline-offset: 1px; }
+
+/* ---- profile ---- */
+.prof { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.1rem; display: grid; gap: 0.7rem; margin-bottom: 1rem; }
+.prof dl { display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem 1rem; }
+.prof dt { color: var(--muted); font-weight: 600; }
+.prof dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---- not-a-portal-user screen ---- */
+.portal-msg { max-width: 460px; margin: 18vh auto 0; text-align: center; display: grid; gap: 0.8rem; padding: 1rem; }
+.note-dialog { border: 0; border-radius: 18px; padding: 1.3rem; width: min(420px, calc(100vw - 2rem)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45); }
+.note-dialog::backdrop { background: rgba(46, 46, 46, 0.45); }
+.note-dialog p { font-weight: 700; margin-bottom: 0.6rem; }
+.note-dialog textarea { width: 100%; min-height: 80px; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.6rem; font: inherit; margin-bottom: 0.8rem; }
+.note-dialog .row { display: flex; justify-content: flex-end; gap: 0.5rem; }
