@@ -211,7 +211,9 @@
   overflow: hidden;
   position: relative;
 }
-.marquee__track { display: flex; width: max-content; will-change: transform; }
+.marquee__track { position: relative; display: flex; width: max-content; will-change: transform; }
+/* single letters, placed on the arc by js/reveal.js bendMarquee() */
+.mq-ch { display: inline-block; white-space: pre; font-weight: inherit; }
 .marquee__group { display: flex; align-items: center; flex-shrink: 0; }
 .marquee__group span {
   padding: 0 clamp(1rem, 2vw, 2rem);

@@ -45,7 +45,8 @@
 .gallery__pin {
   position: relative; display: flex; flex-direction: column; gap: clamp(0.9rem, 2.5vh, 1.6rem);
   padding: 0.5rem var(--gutter) 2.5rem;
-  background: var(--cream);               /* keeps the scroll line behind the photos */
+  /* no background: the scroll line stays visible between the photos. The photos still sit on top of it
+     (.gallery is z-index 2, the line is z-index 1). */
 }
 .wash { position: relative; flex: none; height: clamp(30rem, 72vh, 42rem); overflow: hidden; border-radius: 28px; outline-offset: 6px; }
 .wash__scroller { position: absolute; inset: 0; overflow: hidden; }

@@ -11,7 +11,15 @@ export function initReveals(app) {
 
   splitStoryWords();
 
-  if (reducedMotion) return; // everything stays visible and still
+  if (reducedMotion) { // everything stays visible and still; the marquee text still sits on the arc
+    const track = document.querySelector('[data-marquee]'), band = document.querySelector('[data-marquee-band]');
+    if (track && band) {
+      const bend = bendMarquee(track, band);
+      const place = () => { bend.measure(); bend.update(0); };
+      place(); document.fonts?.ready.then(place); addEventListener('resize', place);
+    }
+    return;
+  }
 
   // Hero starts hidden; playHeroIntro() brings it in as the loader lifts away.
   gsap.set('.hero__line-inner', { yPercent: 108 });
@@ -71,8 +79,15 @@ export function playHeroIntro({ gsap, reducedMotion }) {
 function initMarquee({ gsap, ScrollTrigger }) {
   const track = document.querySelector('[data-marquee]');
   if (!track) return;
+  const band = document.querySelector('[data-marquee-band]');
+  const bend = band ? bendMarquee(track, band) : null; // splits the words into letters, so it runs before the clone
   const group = track.querySelector('.marquee__group');
   track.append(group.cloneNode(true)); // two identical groups → shift by −50% loops seamlessly
+  if (bend) {
+    bend.measure();
+    document.fonts?.ready.then(bend.measure);
+    new ResizeObserver(bend.measure).observe(band);
+  }
 
   // Touch devices: one CSS transform animation, no per-frame JS, no velocity lean (it runs on the compositor).
 
@@ -83,7 +98,6 @@ function initMarquee({ gsap, ScrollTrigger }) {
   let boost = 0;
   let vel = 0;      // signed scroll velocity (px/s), smoothed → leans the band
   let rawVel = 0;
-  const band = document.querySelector('[data-marquee-band]');
   let active = false;
   const coarse = matchMedia('(pointer: coarse)').matches;
   let lastK = NaN; // last lean written to the band; skip identical writes (each one restyles + repaints the clipped band)
@@ -104,6 +118,7 @@ function initMarquee({ gsap, ScrollTrigger }) {
     boost *= 0.92; // decay ≈ 0.6 s at 60fps
     const target = dir * (1 + boost);
     loop.timeScale(loop.timeScale() + (target - loop.timeScale()) * 0.1);
+    bend?.update((gsap.getProperty(track, 'xPercent') / 100) * track.offsetWidth);
 
     // Lean: faster scrolling tilts the band up to 4° more and skews it a few degrees.
     rawVel *= 0.9;
@@ -113,6 +128,38 @@ function initMarquee({ gsap, ScrollTrigger }) {
       if (k !== lastK) { lastK = k; gsap.set(band, { rotation: -3 + k * 4, skewX: k * -6 }); }
     }
   });
+}
+
+// ---------------------------------------------------------------------------
+// Marquee arc: the band is clipped to a bow (index.html #marquee-clip: top edge M0 .2 Q.5 -.2 1 .2,
+// bottom edge M0 1 Q.5 .62 1 1). Its centre line is the average of the two edges:
+//   mid(u) = 0.6 − 0.78·u·(1−u)   (u = 0 at the band's left edge, 1 at its right edge; in band heights)
+// Each letter is moved up/down onto that line and turned to its slope, using transforms only.
+// Letters off the band are skipped, and a letter is only written when its rounded value changes.
+// ---------------------------------------------------------------------------
+function bendMarquee(track, band) {
+  for (const span of track.querySelectorAll('.marquee__group span')) {
+    const text = span.textContent;
+    span.textContent = '';
+    for (const ch of text) { const b = document.createElement('b'); b.className = 'mq-ch'; b.textContent = ch; span.append(b); }
+  }
+  let items = [], W = 1, H = 1, x0 = 0, mid0 = 0.5;
+  function measure() {
+    W = band.offsetWidth; H = band.offsetHeight; x0 = track.offsetLeft;
+    mid0 = (track.offsetTop + track.offsetHeight / 2) / H; // where the text sits now (straight)
+    items = [...track.querySelectorAll('.mq-ch, .marquee__group i')].map((el) => ({ el, c: el.offsetLeft + el.offsetWidth / 2, last: '' }));
+  }
+  function update(shift) {
+    for (const it of items) {
+      const u = (x0 + it.c + shift) / W;
+      if (u < -0.06 || u > 1.06) continue; // not on the band: leave it
+      const dy = Math.round((0.6 - 0.78 * u * (1 - u) - mid0) * H * 4) / 4;            // ¼ px steps
+      const deg = Math.round(Math.atan((0.78 * (2 * u - 1) * H) / W) * 57.2958 * 20) / 20; // 0.05° steps
+      const t = `translate3d(0,${dy}px,0) rotate(${deg}deg)`;
+      if (t !== it.last) { it.last = t; it.el.style.transform = t; }
+    }
+  }
+  return { measure, update };
 }
 
 // ---------------------------------------------------------------------------

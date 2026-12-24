@@ -13,27 +13,40 @@
 /* ---------- Testimonials: purple panel, hidden until real quotes exist ---------- */
 .voices[data-live="false"] { display: none; }
 .voices__panel {
-  max-width: var(--max); margin: 0 auto; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem);
-  background: var(--purple); color: #fff; border: 3px solid var(--ink); border-radius: 36px; box-shadow: 8px 8px 0 var(--ink);
-  display: grid; justify-items: center; gap: 2rem; overflow: hidden;
+  max-width: var(--max); margin: 0 auto; padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--purple); color: #fff; border: 3px solid var(--ink); border-radius: 32px; box-shadow: 8px 8px 0 var(--ink);
+  display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); overflow: hidden;
 }
-.voices__head { text-align: center; }
+/* compact head: title left, arrows right (stacks on phones) */
+.voices__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
 .label--light { color: var(--lime); }
-.voices__title { font-size: clamp(2.2rem, 1.4rem + 4vw, 5rem); }
-.voices__stack { position: relative; width: min(100%, 40rem); }
-.quote {
-  position: absolute; inset: 0 0 auto 0; margin: 0; padding: clamp(1.4rem, 3vw, 2.2rem); color: var(--ink);
-  background: #fff; border: 3px solid var(--ink); border-radius: 24px; box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.25); touch-action: pan-y; user-select: none;
+.voices__title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); }
+/* the row: native horizontal scroll + snap, so swipe / trackpad / drag all work; js/voices.js autoplays it */
+.voices__track {
+  display: flex; gap: clamp(0.9rem, 2vw, 1.25rem); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.25rem 0.5rem 0.9rem 0.1rem; margin-right: -0.5rem;
 }
-.quote blockquote { margin: 0; font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem); line-height: 1.45; font-weight: 500; }
-.quote figcaption { display: grid; margin-top: 1rem; }
-.quote figcaption span { opacity: 0.65; font-size: 0.9rem; }
+.voices__track::-webkit-scrollbar { display: none; }
+.voices__track.is-static { justify-content: center; }
+.voices__track:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; border-radius: 20px; }
+.quote {
+  flex: 0 0 min(86%, 24rem); scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.75rem;
+  margin: 0; padding: clamp(1.1rem, 2.2vw, 1.5rem); color: var(--ink);
+  background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.25);
+}
+.quote blockquote { margin: 0; flex: 1; }
+.quote blockquote p { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem); line-height: 1.5; font-weight: 500;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+.quote.is-open blockquote p { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
+.quote__more { align-self: start; padding: 0; border: 0; background: none; color: var(--purple); font: 700 0.9rem/1.4 var(--font-body); text-decoration: underline; cursor: pointer; }
+.quote__more:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+.quote figcaption { display: grid; gap: 0.1rem; }
+.quote figcaption span { color: #5c5c5c; font-size: 0.88rem; }
 .quote--ph { border-style: dashed; }
-.quote__ok { justify-self: start; margin-top: .5rem; padding: .15rem .6rem; border-radius: 999px; background: var(--lime); font-size: .78rem; font-weight: 700; }
+.quote__ok { justify-self: start; margin-top: .4rem; padding: .15rem .6rem; border-radius: 999px; background: var(--lime); font-size: .78rem; font-weight: 700; }
 .voices__controls { display: flex; align-items: center; gap: 1rem; }
 .voices__controls[hidden] { display: none; }
-.voices__count { min-width: 4rem; text-align: center; font-weight: 700; }
-.voices__btn { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); cursor: pointer; transition: transform .2s ease; }
+.voices__btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); cursor: pointer; transition: transform .2s ease; }
 .voices__btn:hover { transform: scale(1.08); }
 .voices__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .voices__btn svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

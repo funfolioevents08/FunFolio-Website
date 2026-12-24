@@ -549,15 +549,17 @@
     <section class="voices" id="voices" data-live="false" aria-labelledby="voices-title" data-voices>
       <div class="voices__panel">
         <div class="voices__head">
-          <p class="label label--light">Kind words</p>
-          <h2 class="voices__title rise" id="voices-title"><span class="rise__in">What our guests say</span></h2>
+          <div>
+            <p class="label label--light">Kind words</p>
+            <h2 class="voices__title rise" id="voices-title"><span class="rise__in">What our guests say</span></h2>
+          </div>
+          <div class="voices__controls">
+            <button type="button" class="voices__btn" data-voices-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+            <button type="button" class="voices__btn" data-voices-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+          </div>
         </div>
-        <div class="voices__stack" data-voices-stack aria-live="polite"></div>
-        <div class="voices__controls">
-          <button type="button" class="voices__btn" data-voices-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-          <span class="voices__count" data-voices-count></span>
-          <button type="button" class="voices__btn" data-voices-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-        </div>
+        <!-- cards are added by js/voices.js; the row slides on its own and can be swiped -->
+        <div class="voices__track" data-voices-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Testimonials. Use the left and right arrow keys to move."></div>
       </div>
     </section>
 
