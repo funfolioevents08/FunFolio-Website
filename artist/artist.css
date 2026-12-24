@@ -49,7 +49,7 @@
 .pkpi small { font-size: 0.78rem; color: var(--muted); }
 .pkpi--accent { background: var(--lime); border-color: var(--lime-deep); }
 .pkpi--accent span, .pkpi--accent small { color: #284500; }
-.note { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--purple); border-radius: var(--r-sm); padding: 0.8rem 1rem; font-size: 0.9rem; margin-bottom: 1rem; }
+.note { background: var(--purple-tint); border: 1px solid #D5C8FA; border-radius: var(--r-sm); padding: 0.8rem 1rem; font-size: 0.9rem; margin-bottom: 1rem; }
 
 /* ---- calendar ---- */
 .cal__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
