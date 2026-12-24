@@ -2,7 +2,7 @@
 // payments and calendar sync. openLead(id) is also used by the dashboard and calendar.
 import { db, calendar, MODE } from '../api.js';
 import {
-  $, $$, esc, icon, fmtMoney, fmtDate, fmtAgo, today, sum, SERVICES, STATUS, SOURCES, statusPill,
+  $, $$, esc, icon, fmtMoney, fmtDate, fmtAgo, today, sum, SERVICES, STATUS, SOURCES, statusPill, payControl,
   waTo, gcalLink, toast, act, openDrawer, closeDrawer, confirmDialog, formData, downloadCSV,
 } from '../ui.js';
 
@@ -215,7 +215,7 @@ export async function openLead(id, { onChange } = {}) {
     ul.innerHTML = jobs.length ? jobs.map((j) => `<li data-job="${j.id}">
       <div><b>${esc(artistById[j.artist_id]?.name || 'Unknown artist')}</b><span class="sub">${esc(SERVICES[j.service] || 'Any service')}</span></div>
       <b>${fmtMoney(j.fee)}</b>
-      <label class="switch"><input type="checkbox" data-jpaid${j.paid ? ' checked' : ''}><span>${j.paid ? 'Paid' : 'Unpaid'}</span></label>
+      ${payControl(j, 'data-jpaid')}
       <button class="icon-btn" type="button" data-jdel aria-label="Remove ${esc(artistById[j.artist_id]?.name || 'artist')} from this event">${icon('trash')}</button></li>`).join('')
       : '<li class="muted">No artists assigned yet.</li>';
     // artists not on this event yet: active ones, best skill match first

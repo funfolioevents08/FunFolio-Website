@@ -27,6 +27,19 @@
     </form>
   </main>
 
+  <!-- Set a password (opened from an invite or reset email) -->
+  <main class="login" id="setpw" hidden>
+    <form class="login__card" id="setpw-form" novalidate>
+      <img class="login__logo" src="../assets/logo.svg" alt="" width="64" height="64">
+      <h1>Choose your password</h1>
+      <p class="login__mode">Welcome to Funfolio. Pick a password to finish setting up your login.</p>
+      <label class="field"><span>New password (min. 10 characters)</span><input name="pw" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label class="field"><span>Repeat the password</span><input name="pw2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <p class="login__err" id="setpw-err" role="alert"></p>
+      <button class="btn btn--primary btn--block" type="submit">Save and continue</button>
+    </form>
+  </main>
+
   <!-- App shell -->
   <div class="shell" id="app" hidden>
     <nav class="side" aria-label="Admin">

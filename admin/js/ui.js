@@ -29,6 +29,26 @@ export const STATUS = {
   won: { label: 'Confirmed', hint: 'Deal won' },
   lost: { label: 'Lost', hint: 'Did not convert' },
 };
+/** Where an artist payment stands. Mirrors the database rules (48 h to verify, then locked): supabase/artist-portal.sql. */
+export const VERIFY_HOURS = 48;
+export function payState(j) {
+  const marked = j.paid_marked_at ? new Date(j.paid_marked_at).getTime() : null;
+  const windowMs = VERIFY_HOURS * 3600e3;
+  if (j.artist_verified_at) return { key: 'verified', label: 'Verified by artist', locked: true, late: marked != null && new Date(j.artist_verified_at).getTime() > marked + windowMs };
+  if (!j.paid) return { key: 'due', label: 'Unpaid', locked: false };
+  if (marked == null) return { key: 'paid', label: 'Paid', locked: false };
+  if (j.artist_disputed_at) return { key: 'disputed', label: 'Artist says not received', locked: false };
+  if (marked + windowMs <= Date.now()) return { key: 'auto', label: 'Auto-verified (48 h)', locked: true };
+  return { key: 'awaiting', label: 'Paid · awaiting artist', locked: false, until: marked + windowMs };
+}
+/** The paid switch plus the payment state, for one artist job. The switch is disabled once the payment is locked. */
+export function payControl(j, attr = 'data-paid') {
+  const s = payState(j);
+  const hint = s.key === 'awaiting' ? `Artist can confirm until ${new Date(s.until).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}`
+    : s.key === 'verified' ? `Locked${s.late ? ' · confirmed late' : ''}` : s.key === 'auto' ? 'Locked · the artist did not reply in time' : s.key === 'disputed' ? 'Un-mark “paid” to fix it' : '';
+  return `<div class="pay"><label class="switch"><input type="checkbox" ${attr}${j.paid ? ' checked' : ''}${s.locked ? ' disabled' : ''}><span>${j.paid ? 'Paid' : 'Unpaid'}</span></label>`
+    + `<span class="pill pill--pay-${s.key}"${hint ? ` title="${esc(hint)}"` : ''}>${esc(s.label)}</span></div>`;
+}
 export const SOURCES = { website: 'Website', manual: 'Added by hand', whatsapp: 'WhatsApp', instagram: 'Instagram', referral: 'Referral', other: 'Other' };
 export const statusPill = (s) => `<span class="pill pill--${esc(s)}">${esc(STATUS[s]?.label || s)}</span>`;
 

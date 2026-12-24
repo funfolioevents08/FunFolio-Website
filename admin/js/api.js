@@ -68,6 +68,16 @@ const live = {
       if (!rows.length) { saveSession(null); throw new Error('Signed in, but this account is not on the team. An owner must add it (SETUP-ADMIN.md, step 4).'); }
       saveSession({ ...session, role: rows[0].role });
     },
+    /** Invite / password-reset links land here with a one-time token: set the password, then sign in normally. */
+    async setPasswordWithToken(accessToken, password) {
+      const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        method: 'PUT', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.msg || d.message || 'This link has expired. Ask the owner to send a new invite.');
+      await live.auth.signIn(d.email, password);
+    },
     async signOut() {
       try { await fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token}` } }); } catch { /* ignore */ }
       saveSession(null);
@@ -94,6 +104,17 @@ const live = {
     add: (email, role) => rest('rpc/add_team_member', { method: 'POST', body: JSON.stringify({ member_email: email, member_role: role }) }),
     setRole: (user_id, role) => rest(`admins?user_id=eq.${user_id}`, { method: 'PATCH', body: JSON.stringify({ role }) }),
     remove: (user_id) => rest(`admins?user_id=eq.${user_id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }),
+    /** Owner only. Creates the login (invite email or typed password), the role, and the artist link. Runs on the server. */
+    async invite(payload) {
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/invite-user`, {
+        method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, redirect_to: `${location.origin}/admin/` }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 404) throw new Error('The invite function is not deployed yet (Supabase → Edge Functions → invite-user).');
+      if (!r.ok || !d.ok) throw new Error(d.error || d.message || 'Could not add this person.');
+      return d;
+    },
   },
   storage: {
     async upload(path, blob) {
@@ -150,6 +171,7 @@ const demo = {
     async signOut() { sessionStorage.removeItem(DEMO_SESSION); },
     session: () => (sessionStorage.getItem(DEMO_SESSION) ? { email: 'demo@funfolio', role: 'owner' } : null),
     async changePassword() { throw new Error('In demo mode the password lives in admin/js/config.js.'); },
+    async setPasswordWithToken() { throw new Error('Not available in demo mode.'); },
   },
   db: {
     async list(t, { order, eq } = {}) { await tick(); let rows = demoData()[t] || []; Object.entries(eq || {}).forEach(([k, v]) => { rows = rows.filter((r) => String(r[k]) === String(v)); }); return sortBy(rows, order); },
@@ -171,6 +193,7 @@ const demo = {
   team: {
     async list() { return [{ user_id: 'demo', email: 'demo@funfolio', role: 'owner', created_at: new Date().toISOString() }]; },
     async add() { throw new Error('Team access needs live mode (Supabase). In demo mode there is one owner.'); },
+    async invite() { throw new Error('Team access needs live mode (Supabase). In demo mode there is one owner.'); },
     async setRole() { throw new Error('Team access needs live mode.'); },
     async remove() { throw new Error('Team access needs live mode.'); },
   },
@@ -185,6 +208,7 @@ export const ROLE_ACCESS = {
   owner: ['dashboard', 'leads', 'calendar', 'artists', 'money', 'website', 'settings'],
   manager: ['dashboard', 'leads', 'calendar', 'artists', 'money', 'website', 'settings'],
   editor: ['website', 'settings'],
+  artist: [], // artists use their own portal at /artist/
 };
-export const ROLE_LABEL = { owner: 'Owner', manager: 'Manager', editor: 'Website editor' };
+export const ROLE_LABEL = { owner: 'Owner', manager: 'Manager', editor: 'Website editor', artist: 'Artist' };
 export const myRole = () => auth.session()?.role || 'owner';

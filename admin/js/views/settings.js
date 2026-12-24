@@ -6,12 +6,17 @@ const ROLE_HELP = {
   owner: 'Everything, including money and who has access.',
   manager: 'Enquiries, calendar, artists, money and website. Cannot change team access.',
   editor: 'Website content only: photos, clients, testimonials and contact links.',
+  artist: 'Opens only the artist portal: their own events, the fee they are owed and whether it was paid. No client money, no other artists.',
 };
+const STAFF_ROLES = ['owner', 'manager', 'editor'];
 
 export async function render(main) {
   const role = myRole();
   const isOwner = role === 'owner';
   const members = await team.list().catch(() => []);
+  const artists = isOwner ? await db.list('artists', { order: 'name.asc' }).catch(() => []) : [];
+  const artistOf = (uid) => artists.find((a) => a.user_id === uid);
+  const unlinked = artists.filter((a) => !a.user_id && a.active !== false);
   main.innerHTML = `
     <header class="page-head"><div><h1>Settings</h1><p class="muted">Signed in as ${esc(auth.session()?.email || '')} · ${esc(ROLE_LABEL[role] || role)}</p></div></header>
 
@@ -21,15 +26,26 @@ export async function render(main) {
       <ul class="role-help">${Object.entries(ROLE_HELP).map(([k, v]) => `<li><b>${ROLE_LABEL[k]}</b> ${v}</li>`).join('')}</ul>
       <table class="table table--compact"><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
         ${members.map((m) => `<tr data-uid="${esc(m.user_id)}"><td>${esc(m.email || m.user_id)}<span class="sub">Added ${fmtDate(m.created_at)}</span></td>
-          <td>${isOwner && m.email !== auth.session()?.email ? `<label class="visually-hidden" for="r-${esc(m.user_id)}">Role for ${esc(m.email)}</label><select id="r-${esc(m.user_id)}" data-role>${Object.entries(ROLE_LABEL).map(([k, v]) => `<option value="${k}"${k === m.role ? ' selected' : ''}>${v}</option>`).join('')}</select>` : esc(ROLE_LABEL[m.role] || m.role)}</td>
+          <td>${isOwner && m.email !== auth.session()?.email ? `<label class="visually-hidden" for="r-${esc(m.user_id)}">Role for ${esc(m.email)}</label><select id="r-${esc(m.user_id)}" data-role>${STAFF_ROLES.map((k) => `<option value="${k}"${k === m.role ? ' selected' : ''}>${ROLE_LABEL[k]}</option>`).join('')}</select>` : esc(ROLE_LABEL[m.role] || m.role)}${m.role === 'artist' ? `<span class="sub">${artistOf(m.user_id) ? `Artist record: ${esc(artistOf(m.user_id).name)}` : 'Not linked to an artist record'}</span>` : ''}</td>
           <td>${isOwner && m.email !== auth.session()?.email ? `<button class="icon-btn" type="button" data-remove aria-label="Remove ${esc(m.email)}">${icon('trash')}</button>` : ''}</td></tr>`).join('')}
       </tbody></table>
-      ${isOwner ? `<form class="grid4 add-member" data-add-member novalidate>
-        <label class="field field--wide"><span>Email of the person</span><input name="email" type="email" required placeholder="artist@example.com"></label>
-        <label class="field"><span>Role</span><select name="role">${Object.entries(ROLE_LABEL).map(([k, v]) => `<option value="${k}"${k === 'editor' ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      ${isOwner && MODE === 'live' ? `<form class="grid4 add-member" data-add-member novalidate>
+        <label class="field field--wide"><span>Email of the person</span><input name="email" type="email" required placeholder="artist@example.com" autocomplete="off"></label>
+        <label class="field"><span>Role</span><select name="role">${Object.entries(ROLE_LABEL).map(([k, v]) => `<option value="${k}"${k === 'artist' ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        <div class="field--wide" data-artist-fields>
+          <label class="field"><span>Which artist is this?</span><select name="artist_id"><option value="">New artist (fill in below)</option>${unlinked.map((a) => `<option value="${esc(a.id)}">${esc(a.name)}${a.city ? ` · ${esc(a.city)}` : ''}</option>`).join('')}</select></label>
+          <div class="grid3" data-new-artist>
+            <label class="field"><span>Name *</span><input name="artist_name" maxlength="120" autocomplete="off"></label>
+            <label class="field"><span>Phone</span><input name="artist_phone" type="tel" autocomplete="off"></label>
+            <label class="field"><span>City</span><input name="artist_city" autocomplete="off"></label>
+          </div>
+        </div>
+        <details class="field--wide"><summary class="small">Set a password myself instead of sending an invite email</summary>
+          <label class="field"><span>Password (min. 10 characters, you share it with them privately)</span><input name="password" type="text" autocomplete="off" minlength="10"></label>
+        </details>
         <button class="btn btn--primary btn--sm" type="submit">${icon('plus')}<span>Give access</span></button>
       </form>
-      <p class="small muted">First create their login in Supabase → Authentication → Users → Add user (they set or receive a password), then add their email here.</p>` : ''}
+      <p class="small muted">Type the email and pick a role. They get an email with a link to choose their own password. Artists see only their own events and pay. Nothing to set up in Supabase.</p>` : ''}
     </section>
 
     ${MODE === 'live' ? `<section class="panel">
@@ -71,9 +87,25 @@ export async function render(main) {
   if (add) add.onsubmit = async (e) => {
     e.preventDefault();
     if (!add.email.checkValidity()) { toast('Enter a valid email.', 'error'); add.email.focus(); return; }
-    await act(add.querySelector('[type=submit]'), () => team.add(add.email.value.trim(), add.role.value), 'Access given.');
+    const payload = { email: add.email.value.trim(), role: add.role.value };
+    if (add.password.value) payload.password = add.password.value;
+    if (payload.role === 'artist') {
+      if (add.artist_id.value) payload.artist_id = add.artist_id.value;
+      else if (!add.artist_name.value.trim()) { toast('Enter the artist’s name, or pick an existing artist.', 'error'); add.artist_name.focus(); return; }
+      else payload.artist = { name: add.artist_name.value.trim(), phone: add.artist_phone.value.trim(), city: add.artist_city.value.trim() };
+    }
+    let res;
+    try { res = await act(add.querySelector('[type=submit]'), () => team.invite(payload)); } catch { return; }
+    toast(res.message, 'info');
     render(main);
   };
+  // the artist fields only matter for the Artist role; the "new artist" boxes only when no existing artist is picked
+  const syncAdd = () => {
+    if (!add) return;
+    $('[data-artist-fields]', add).hidden = add.role.value !== 'artist';
+    $('[data-new-artist]', add).hidden = Boolean(add.artist_id.value);
+  };
+  if (add) { add.role.onchange = syncAdd; add.artist_id.onchange = syncAdd; syncAdd(); }
   const pw = $('[data-pw]', main);
   if (pw) pw.onsubmit = async (e) => {
     e.preventDefault();

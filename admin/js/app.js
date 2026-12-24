@@ -50,6 +50,8 @@ function showLogin() {
 /* ---------------------------------------------------------------- shell + router */
 let booted = false;
 function start() {
+  if (myRole() === 'artist') { location.replace('../artist/'); return; } // artists have their own portal
+  $('#setpw').hidden = true;
   $('#login').hidden = true;
   $('#app').hidden = false;
   if (!booted) {
@@ -100,4 +102,34 @@ export const refresh = () => route();
 // Errors already shown by act() are marked `shown`; anything else still gets a visible message.
 window.addEventListener('unhandledrejection', (e) => { if (e.reason?.message && !e.reason.shown) toast(e.reason.message, 'error'); });
 
-auth.session() ? start() : showLogin();
+/* ---------------------------------------------------------------- invite / reset link */
+// Supabase sends people here as /admin/#access_token=…&type=invite (or recovery). Let them choose a password first.
+function showSetPassword(accessToken) {
+  $('#app').hidden = true; $('#login').hidden = true;
+  const card = $('#setpw'); card.hidden = false;
+  const form = $('#setpw-form'), err = $('#setpw-err');
+  form.pw.focus();
+  form.onsubmit = async (e) => {
+    e.preventDefault(); err.textContent = '';
+    if (form.pw.value.length < 10) { err.textContent = 'Use at least 10 characters.'; form.pw.focus(); return; }
+    if (form.pw.value !== form.pw2.value) { err.textContent = 'The two passwords do not match.'; form.pw2.focus(); return; }
+    const btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      await auth.setPasswordWithToken(accessToken, form.pw.value);
+      history.replaceState(null, '', location.pathname);
+      form.reset(); start();
+    } catch (ex) { err.textContent = ex.message || 'Could not save the password.'; }
+    finally { btn.disabled = false; btn.textContent = 'Save and continue'; }
+  };
+}
+
+const linkParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+if (MODE === 'live' && linkParams.get('access_token') && ['invite', 'recovery'].includes(linkParams.get('type'))) {
+  showSetPassword(linkParams.get('access_token'));
+} else if (MODE === 'live' && linkParams.get('error_description')) {
+  history.replaceState(null, '', location.pathname);
+  showLogin();
+  $('#login-err').textContent = 'That link has expired or was already used. Ask the owner to send a new invite.';
+} else {
+  auth.session() ? start() : showLogin();
+}

@@ -1,13 +1,14 @@
 // artists.js – the artists Funfolio sends to events: who they are, which events they did,
 // what they earned and what is still owed to them. Artists are assigned to events from an enquiry.
 import { db } from '../api.js';
-import { $, $$, esc, icon, fmtMoney, fmtDate, today, sum, SERVICES, act, toast, openDrawer, closeDrawer, confirmDialog, formData, waTo, downloadCSV } from '../ui.js';
+import { $, $$, esc, icon, fmtMoney, fmtDate, today, sum, SERVICES, payState, payControl, act, toast, openDrawer, closeDrawer, confirmDialog, formData, waTo, downloadCSV } from '../ui.js';
 import { openLead } from './leads.js';
 
 let showInactive = false;
 
 export async function render(main) {
-  const [artists, jobs, leads] = await Promise.all([db.list('artists', { order: 'name.asc' }), db.list('assignments'), db.list('leads')]);
+  const [artists, jobs, leads, rels] = await Promise.all([db.list('artists', { order: 'name.asc' }), db.list('assignments'), db.list('leads'), db.list('artist_reliability').catch(() => [])]);
+  const relBy = Object.fromEntries(rels.map((r) => [r.artist_id, r]));
   const leadById = Object.fromEntries(leads.map((l) => [l.id, l]));
   const t = today(), month = t.slice(0, 7);
   const stats = (a) => {
@@ -22,6 +23,7 @@ export async function render(main) {
   };
   const visible = artists.filter((a) => showInactive || a.active !== false);
   const owedTotal = sum(jobs.filter((j) => !j.paid), 'fee');
+  const disputed = jobs.filter((j) => payState(j).key === 'disputed');
 
   main.innerHTML = `
     <header class="page-head">
@@ -37,16 +39,18 @@ export async function render(main) {
       <div class="kpi"><span>Paid to artists</span><b>${fmtMoney(sum(jobs.filter((j) => j.paid), 'fee'))}</b><small>All time</small></div>
       <div class="kpi kpi--accent"><span>Still owed to artists</span><b>${fmtMoney(owedTotal)}</b><small>${jobs.filter((j) => !j.paid).length} unpaid job${jobs.filter((j) => !j.paid).length === 1 ? '' : 's'}</small></div>
     </section>
+    ${disputed.length ? `<div class="alert alert--warn" role="status"><b>Needs your attention.</b> ${disputed.map((j) => { const a = artists.find((x) => x.id === j.artist_id); const n = j.artist_dispute_note ? ` “${esc(j.artist_dispute_note)}”` : ''; return `<button type="button" class="link-btn" data-open="${j.artist_id}">${esc(a?.name || 'An artist')}</button> says they did not receive ${fmtMoney(j.fee)}.${n}`; }).join(' ')} Check, then un-mark “paid” and pay again, or call them.</div>` : ''}
     <div class="toolbar"><label class="switch"><input type="checkbox" data-inactive${showInactive ? ' checked' : ''}><span>Show inactive artists</span></label></div>
     ${visible.length ? `<table class="table table--artists">
-      <thead><tr><th scope="col">Artist</th><th scope="col">Skills</th><th scope="col" class="num">Events done</th><th scope="col" class="num">Coming up</th><th scope="col" class="num">Earned</th><th scope="col" class="num">Owed</th></tr></thead>
+      <thead><tr><th scope="col">Artist</th><th scope="col">Skills</th><th scope="col" class="num">Events done</th><th scope="col" class="num">Coming up</th><th scope="col" class="num">Earned</th><th scope="col" class="num">Owed</th><th scope="col">Payment record</th></tr></thead>
       <tbody>${visible.map((a) => { const s = stats(a); return `<tr class="${a.active === false ? 'is-hidden' : ''}">
         <td data-label="Artist"><button type="button" class="link-btn" data-open="${a.id}">${esc(a.name)}</button><span class="sub">${esc([a.city, a.phone].filter(Boolean).join(' · '))}</span></td>
         <td data-label="Skills">${(a.skills || []).map((k) => `<span class="tagx">${esc(SERVICES[k] || k)}</span>`).join(' ') || '<span class="muted">—</span>'}</td>
         <td data-label="Events done" class="num">${s.done}</td>
         <td data-label="Coming up" class="num">${s.upcoming}</td>
         <td data-label="Earned" class="num">${fmtMoney(s.earned)}</td>
-        <td data-label="Owed" class="num${s.owed ? ' due' : ''}">${fmtMoney(s.owed)}</td></tr>`; }).join('')}</tbody></table>`
+        <td data-label="Owed" class="num${s.owed ? ' due' : ''}">${fmtMoney(s.owed)}</td>
+        <td data-label="Payment record">${reliability(relBy[a.id])}${a.user_id ? '<span class="sub">Portal login active</span>' : ''}</td></tr>`; }).join('')}</tbody></table>`
       : `<div class="empty"><h2>No artists yet</h2><p>Add the artists you work with, then assign them to events.</p></div>`}`;
 
   const reload = () => render(main);
@@ -57,6 +61,19 @@ export async function render(main) {
     const a = artists.find((x) => x.id === j.artist_id), l = leadById[j.lead_id];
     return { artist: a?.name, event_date: l?.event_date, customer: l?.name, venue: l?.venue, service: SERVICES[j.service] || j.service, fee: j.fee, paid: j.paid ? 'yes' : 'no', paid_on: j.paid_on, note: j.note };
   }));
+}
+
+/** How the artist behaves when we pay them: do they confirm "received" within 48 h? Shown only to staff. */
+function reliability(r) {
+  if (!r || !r.paid_jobs) return '<span class="muted">No payments yet</span>';
+  const slow = r.verified_late + r.never_verified;
+  const level = r.open_disputes > 0 ? 'bad' : (slow >= 2 || r.disputes_ever >= 2) ? 'warn' : (slow > 0 || r.disputes_ever > 0) ? 'note' : 'good';
+  const parts = [`${r.verified_on_time} on time`];
+  if (r.verified_late) parts.push(`${r.verified_late} late`);
+  if (r.never_verified) parts.push(`${r.never_verified} no reply`);
+  if (r.disputes_ever) parts.push(`${r.disputes_ever} said “not received”`);
+  const lead = { good: 'Reliable', note: 'Watch', warn: 'Often slow to confirm', bad: 'Open dispute' }[level];
+  return `<span class="rel rel--${level}" title="Out of ${r.paid_jobs} paid job${r.paid_jobs === 1 ? '' : 's'}. “No reply” means they did not confirm within 48 hours.">${lead}</span><span class="sub">${esc(parts.join(' · '))}</span>`;
 }
 
 /* ---------------------------------------------------------------- artist panel */
@@ -82,7 +99,7 @@ export async function openArtist(id, { onChange } = {}) {
         <div><button type="button" class="link-btn" data-lead="${j.lead_id}">${esc(l.name || 'Deleted event')}</button>
           <span class="sub">${fmtDate(l.event_date)} · ${esc(SERVICES[j.service] || j.service || 'Any service')}${l.venue ? ` · ${esc(l.venue)}` : ''}</span></div>
         <b>${fmtMoney(j.fee)}</b>
-        <label class="switch"><input type="checkbox" data-paid${j.paid ? ' checked' : ''}><span>${j.paid ? `Paid ${j.paid_on ? fmtDate(j.paid_on, { day: 'numeric', month: 'short' }) : ''}` : 'Unpaid'}</span></label>
+        ${payControl(j)}
       </li>`; }).join('')}</ul>` : '<p class="empty-line">Not assigned to any event yet. Open a confirmed enquiry and add this artist under “Artists”.</p>'}
     </section>`}
 
@@ -108,14 +125,18 @@ export async function openArtist(id, { onChange } = {}) {
     </form>`, { title: isNew ? 'New artist' : a.name, wide: true });
 
   $$('[data-lead]', body).forEach((b) => (b.onclick = () => { closeDrawer(); setTimeout(() => openLead(b.dataset.lead, { onChange }), 240); }));
-  $$('[data-job]', body).forEach((li) => {
+  const bindPay = (li) => {
+    const j = jobs.find((x) => x.id === li.dataset.job);
     $('[data-paid]', li).onchange = async (e) => {
       const paid = e.target.checked;
-      await act(null, () => db.update('assignments', li.dataset.job, { paid, paid_on: paid ? today() : null }), paid ? 'Marked as paid.' : 'Marked as unpaid.').catch(() => { e.target.checked = !paid; });
-      $('span', e.target.parentElement).textContent = paid ? `Paid ${fmtDate(today(), { day: 'numeric', month: 'short' })}` : 'Unpaid';
+      try { Object.assign(j, await act(null, () => db.update('assignments', j.id, { paid, paid_on: paid ? today() : null }), paid ? 'Marked as paid. The artist has 48 hours to confirm.' : 'Marked as unpaid.')); }
+      catch { e.target.checked = !paid; return; }
+      $('.pay', li).outerHTML = payControl(j);
+      bindPay(li);
       onChange?.();
     };
-  });
+  };
+  $$('[data-job]', body).forEach(bindPay);
 
   const form = $('[data-artist-form]', body);
   form.onsubmit = async (e) => {

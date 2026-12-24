@@ -215,6 +215,20 @@ a.kpi:hover { transform: translateY(-2px); }
 .table tbody tr:last-child td { border-bottom: 0; }
 .table tbody tr:hover { background: #FDFBF7; }
 .table tr.is-new td:first-child { box-shadow: inset 3px 0 0 var(--purple); }
+.pay { display: grid; gap: 0.25rem; justify-items: start; }
+.pill--pay-due { background: #EDE8E1; color: var(--muted); }
+.pill--pay-paid, .pill--pay-awaiting { background: var(--amber); color: var(--amber-ink); }
+.pill--pay-verified, .pill--pay-auto { background: var(--lime); color: #284500; }
+.pill--pay-disputed { background: #FBE3E0; color: var(--red); }
+.switch input:disabled { cursor: not-allowed; opacity: 0.6; }
+.rel { display: inline-block; padding: 0.12rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.rel--good { background: var(--lime); color: #284500; }
+.rel--note { background: var(--hover); color: var(--ink); }
+.rel--warn { background: var(--amber); color: var(--amber-ink); }
+.rel--bad { background: #FBE3E0; color: var(--red); }
+.alert { padding: 0.8rem 1rem; border-radius: var(--r-sm); margin: 0 0 1rem; border: 1px solid var(--line); background: var(--white); }
+.alert--warn { background: #FFF4D6; border-color: #E8C768; color: var(--amber-ink); }
+[data-artist-fields], .add-member details { grid-column: 1 / -1; }
 .table tr.is-lost { opacity: .5; } /* Lost rows fade in the All filter */
 .table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table .sub, .list-rows .sub, .job-list .sub { display: block; font-size: 0.82rem; color: var(--muted); }
