@@ -9,6 +9,8 @@
 //
 // POST { email, role, artist_id?, artist?: { name, phone, city }, password?, redirect_to? }
 
+export {}; // marks this file as a module so its names do not clash with other functions in the editor
+
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
@@ -52,7 +54,7 @@ async function findUserByEmail(email: string) {
   return null;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ ok: false, error: 'POST only.' }, 405);
   try {

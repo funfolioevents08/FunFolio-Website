@@ -3,11 +3,13 @@
 // `my_jobs` / `my_profile` views and call two functions. It never touches leads, client payments or other artists.
 import { MODE, auth, db } from '../../admin/js/api.js';
 import { $, $$, esc, icon, fmtMoney, fmtDate, toast, act, confirmDialog, SERVICES } from '../../admin/js/ui.js';
+import { loadContacts, mountChat, watchUnread } from '../../admin/js/chat.js';
 
 const TABS = {
   events: { label: 'Events', icon: 'brush' },
   calendar: { label: 'Calendar', icon: 'calendar' },
   money: { label: 'My pay', icon: 'wallet' },
+  chat: { label: 'Chat', icon: 'wa' },
   profile: { label: 'Profile', icon: 'cog' },
 };
 
@@ -23,6 +25,7 @@ const STATE = {
 let jobs = [];
 let profile = null;
 let calMonth = '';
+let chatUnread = 0;
 
 const main = $('#main');
 const pad = (n) => String(n).padStart(2, '0');
@@ -114,6 +117,10 @@ const SCREENS = {
       ${cards(list, 'No events yet.')}`;
   },
 
+  chat() {
+    return `<h1>Chat</h1><p class="portal__sub">Message the Funfolio team. Only you and the person you write to can read it, and it is deleted after 24 hours.</p><div data-chat><div class="skeleton" aria-hidden="true"></div></div>`;
+  },
+
   profile() {
     const p = profile || {};
     const skills = (p.skills || []).map((k) => SERVICES[k] || k).join(', ');
@@ -175,7 +182,7 @@ function paintNav() {
   const cur = (location.hash.replace(/^#\/?/, '') || 'events').split('/')[0];
   const n = awaiting().length;
   $('#nav').innerHTML = Object.entries(TABS).map(([k, t]) =>
-    `<a href="#/${k}" class="${k === cur ? 'is-active' : ''}"${k === cur ? ' aria-current="page"' : ''}>${icon(t.icon)}<span>${t.label}${k === 'money' && n ? ` (${n})` : ''}</span></a>`).join('');
+    `<a href="#/${k}" class="${k === cur ? 'is-active' : ''}"${k === cur ? ' aria-current="page"' : ''}>${icon(t.icon)}<span>${t.label}${k === 'money' && n ? ` (${n})` : ''}${k === 'chat' && chatUnread ? ` (${chatUnread})` : ''}</span></a>`).join('');
 }
 
 function route() {
@@ -184,6 +191,13 @@ function route() {
   document.title = `${TABS[screen].label} · Funfolio artist portal`;
   main.innerHTML = SCREENS[screen]();
   paintNav();
+  if (screen === 'chat') {
+    loadContacts().then((contacts) => {
+      const box = main.querySelector('[data-chat]'); if (!box) return;
+      if (contacts.length) mountChat(box, contacts);
+      else box.innerHTML = '<p class="empty-line">There is nobody to chat with yet.</p>';
+    }).catch((e) => { const box = main.querySelector('[data-chat]'); if (box) box.innerHTML = `<p class="empty-line">${esc(e.message || 'Could not load the chat.')}</p>`; });
+  }
 }
 
 function message(html) { main.innerHTML = `<div class="portal-msg">${html}</div>`; $('#nav').innerHTML = ''; }
@@ -200,6 +214,7 @@ async function boot() {
     return;
   }
   window.addEventListener('hashchange', route);
+  watchUnread((n) => { if (n !== chatUnread) { chatUnread = n; paintNav(); } });
   route();
 }
 

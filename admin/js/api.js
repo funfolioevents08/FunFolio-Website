@@ -207,8 +207,8 @@ export const { auth, db, storage, calendar, team } = MODE === 'live' ? live : de
 
 /** What each role may open. Mirrors the database rules in supabase/schema.sql (the real gate). */
 export const ROLE_ACCESS = {
-  owner: ['dashboard', 'leads', 'calendar', 'artists', 'money', 'website', 'settings'],
-  manager: ['dashboard', 'leads', 'calendar', 'artists', 'money', 'website', 'settings'],
+  owner: ['dashboard', 'leads', 'calendar', 'artists', 'chat', 'money', 'website', 'settings'],
+  manager: ['dashboard', 'leads', 'calendar', 'artists', 'chat', 'money', 'website', 'settings'],
   editor: ['website', 'settings'],
   artist: [], // artists use their own portal at /artist/
 };

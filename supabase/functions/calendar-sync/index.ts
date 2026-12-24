@@ -10,6 +10,8 @@
 //   GOOGLE_CALENDAR_ID           e.g. yourname@gmail.com (the calendar shared with the service account)
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
 
+export {}; // marks this file as a module so its names do not clash with other functions in the editor
+
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const CAL_ID = Deno.env.get('GOOGLE_CALENDAR_ID') ?? '';

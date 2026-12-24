@@ -1,12 +1,14 @@
 // app.js – sign-in gate, navigation and hash router for the admin console.
 import { MODE, auth, ROLE_ACCESS, ROLE_LABEL, myRole } from './api.js';
 import { $, esc, icon, closeDrawer, toast } from './ui.js';
+import { watchUnread } from './chat.js';
 
 const ROUTES = {
   dashboard: { label: 'Dashboard', icon: 'home', load: () => import('./views/dashboard.js') },
   leads: { label: 'Enquiries', icon: 'inbox', load: () => import('./views/leads.js') },
   calendar: { label: 'Calendar', icon: 'calendar', load: () => import('./views/calendar.js') },
   artists: { label: 'Artists', icon: 'brush', load: () => import('./views/artists.js') },
+  chat: { label: 'Chat', icon: 'wa', load: () => import('./views/chat.js') },
   money: { label: 'Money', icon: 'wallet', load: () => import('./views/money.js') },
   website: { label: 'Website', icon: 'image', load: () => import('./views/website.js') },
   settings: { label: 'Settings', icon: 'cog', load: () => import('./views/settings.js') },
@@ -59,6 +61,9 @@ function start() {
     const allowed = ROLE_ACCESS[myRole()] || [];
     $('#nav').innerHTML = Object.entries(ROUTES).filter(([k]) => allowed.includes(k)).map(([k, r]) =>
       `<li><a href="#/${k}" data-route="${k}">${icon(r.icon)}<span>${esc(r.label)}</span></a></li>`).join('');
+    if (MODE === 'live' && allowed.includes('chat')) {
+      watchUnread((n) => { const s = document.querySelector('[data-route="chat"] span'); if (s) s.textContent = n ? `Chat (${n})` : 'Chat'; });
+    }
     $('#mode-badge').textContent = MODE === 'live' ? `${auth.session()?.email || 'Signed in'} · ${ROLE_LABEL[myRole()] || ''}` : 'Demo mode';
     $('#mode-badge').classList.toggle('is-demo', MODE === 'demo');
     const out = $('#sign-out');
