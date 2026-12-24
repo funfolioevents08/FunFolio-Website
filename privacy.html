@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
   <meta name="description" content="What Funfolio Events does with the details you share through the booking form and review links.">
   <link rel="canonical" href="https://funfolio-website.vercel.app/privacy">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <script type="module" src="/js/analytics.js"></script>
   <style>
     @font-face { font-family: 'DM Sans'; src: url('/assets/fonts/dm-sans-latin-wght.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
     @font-face { font-family: 'Anton'; src: url('/assets/fonts/anton-latin-400.woff2') format('woff2'); font-display: swap; }
@@ -47,6 +48,7 @@
     <ul>
       <li>We do not sell or share your details with anyone outside our team.</li>
       <li>This website has no advertising or tracking scripts.</li>
+      <!-- TODO: when GA_MEASUREMENT_ID is set in js/config.js, replace the line above with: "This website uses Google Analytics to count visits and see which pages are useful. It does not receive your form details." -->
     </ul>
 
     <h2>Where it is stored</h2>
@@ -58,6 +60,7 @@
     <h2>Contact us</h2>
     <p>To see, correct or delete your details, message us on WhatsApp at <a data-wa-link href="https://wa.me/918860136503">+91 88601 36503</a>.</p>
     <!-- TODO: add the business email address and postal address here once confirmed by the client. -->
+    <p class="muted" style="margin-top:3rem">See also: <a href="/terms">Booking terms</a> · <a href="/">Home</a></p>
   </main>
 </body>
 </html>

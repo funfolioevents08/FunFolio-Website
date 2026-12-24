@@ -116,6 +116,8 @@ export function initBooking({ gsap, reducedMotion }) {
     fallback.href = link;
     const w = window.open(link, '_blank');   // user gesture: allowed. If blocked, the fallback link is right below.
     if (w) w.opener = null;
+    // Google Analytics conversion (only exists when GA_MEASUREMENT_ID is set in config.js). No personal details sent.
+    window.gtag?.('event', 'generate_lead', { method: 'booking_form', services: (v.services || []).join(', ') });
     // Save for the admin console (no-op when not connected). Skipped when the hidden spam-trap field was filled.
     let warn = $('[data-save-warn]', thanks);
     if (!warn) { warn = document.createElement('p'); warn.className = 'book__warn'; warn.dataset.saveWarn = ''; warn.setAttribute('role', 'status'); thanks.append(warn); }

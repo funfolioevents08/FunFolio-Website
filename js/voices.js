@@ -3,7 +3,8 @@
 // the screen and comes back in from the right, so there are NO copies: two approved reviews means
 // exactly two cards going round.
 // Visitors can drag / swipe / scroll it sideways, or use the arrow buttons and arrow keys.
-// The drift pauses while the visitor hovers, focuses or touches it, when it is off screen, and with
+// The drift never stops on its own: it slows down while the mouse is over a card (time to read),
+// and pauses only while the visitor drags it, uses the keyboard on it, when it is off screen, and with
 // prefers-reduced-motion (then it only moves when the visitor moves it).
 // The section is hidden (data-live="false") until there is at least one real quote:
 // js/config.js TESTIMONIALS, or reviews approved in the admin (loaded by site-data.js).
@@ -12,6 +13,7 @@
 import { TESTIMONIALS } from './config.js';
 
 const SPEED = 32;          // drift, px per second: slow enough to read a card as it passes
+const HOVER_SPEED = 10;    // still moving, slower, while the mouse rests on a card
 const RESUME_MS = 2500;    // after the visitor drags or clicks, wait this long before drifting again
 const STEP_MS = 650;       // arrow button / arrow key glide
 
@@ -156,10 +158,11 @@ export function initVoices({ reducedMotion }) {
   /* ---------- drift ---------- */
   let inView = false, hovering = false, focused = false, heldUntil = 0;
   function hold() { heldUntil = performance.now() + RESUME_MS; }
-  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
-  root.addEventListener('pointerleave', () => { hovering = false; });
-  root.addEventListener('focusin', () => { focused = true; });
-  root.addEventListener('focusout', () => { focused = false; });
+  track.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hovering = Boolean(e.target.closest('.quote')); });
+  track.addEventListener('pointerleave', () => { hovering = false; });
+  // keyboard users: hold still while they are reading or pressing Tab inside the row
+  track.addEventListener('focusin', (e) => { focused = e.target.matches(':focus-visible'); }); // a mouse click does not count
+  track.addEventListener('focusout', () => { focused = false; });
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.2 }).observe(track);
 
   let last = performance.now();
@@ -174,8 +177,8 @@ export function initVoices({ reducedMotion }) {
         paint();
       } else if (!down && Math.abs(fling) > 20) {
         offset += fling * dt; fling *= 0.92; paint(); // let a swipe coast to a stop
-      } else if (!reducedMotion && !down && !hovering && !focused && now > heldUntil) {
-        offset += SPEED * dt; paint();
+      } else if (!reducedMotion && !down && !focused && now > heldUntil) {
+        offset += (hovering ? HOVER_SPEED : SPEED) * dt; paint();
       }
     }
     requestAnimationFrame(frame);

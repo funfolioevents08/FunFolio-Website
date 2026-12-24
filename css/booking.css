@@ -14,8 +14,8 @@
 .voices[data-live="false"] { display: none; }
 .voices { overflow-x: clip; }
 .voices__inner { max-width: var(--max); margin: 0 auto; }
-/* compact head: title left, arrows right (stacks on phones) */
-.voices__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
+/* centred head like the other sections: label, title, then the arrows */
+.voices__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
 .label--light { color: var(--lime); }
 .voices__title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); }
 /* the row: edge to edge of the page (cancels the section's side padding), so cards slide in and out

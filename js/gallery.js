@@ -93,7 +93,7 @@ export function initGallery(app) {
           <button class="wp" type="button" data-cursor="view" aria-label="Open photo ${k + 1} of ${items.length}: ${esc(it.alt)}">
             <span class="wp__tilt" style="aspect-ratio:${it.ratio}">
               <span class="wp__layer wp__ink">${mediaHTML(vid ? { ...it, video: null } : it)}</span>
-              <span class="wp__layer wp__color">${mediaHTML(it)}</span>
+              <span class="wp__layer wp__color">${mediaHTML(it, { alt: true })}</span>
             </span>
           </button>
           <span class="peg peg--l" aria-hidden="true"></span><span class="peg peg--r" aria-hidden="true"></span>

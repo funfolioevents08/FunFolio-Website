@@ -341,9 +341,10 @@ html:not(.js) .founder__story .w { opacity: 1; }
 .site-footer__inner { position: relative; z-index: 2; max-width: var(--max); margin: 0 auto; }
 .site-footer__cols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2.5rem;
 }
+@media (max-width: 1023px) { .site-footer__cols { grid-template-columns: 1fr 1fr; } }
 .site-footer__heading {
   margin-bottom: 0.9rem;
   font-weight: 700;
@@ -491,6 +492,9 @@ html:not(.js) .founder__story .w { opacity: 1; }
 }
 .service--right .service__bubble { rotate: 1.5deg; }
 .service__bubble p { font-weight: 500; line-height: 1.45; }
+/* Text link to the service's own page (SEO internal link). Min 24px tap height. */
+.service__more { margin-top: -0.35rem; min-height: 24px; font-size: 0.92rem; font-weight: 600; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
+.service__more:hover { color: var(--ink); }
 /* speech-bubble tail pointing at the sticker */
 .service__bubble::before {
   content: '';

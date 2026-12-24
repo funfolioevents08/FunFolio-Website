@@ -27,11 +27,12 @@ export function itemsFor(cat) {
   }));
 }
 
-/** Inner HTML for a photo, placeholder or video poster. `lazy` adds loading=lazy to <img>. */
-export function mediaHTML(it, { lazy = true } = {}) {
+/** Inner HTML for a photo, placeholder or video poster. `lazy` adds loading=lazy to <img>.
+ *  `alt` writes the real alt text (only one copy of a doubled image gets it, so screen readers and Google Images see it once). */
+export function mediaHTML(it, { lazy = true, alt = false } = {}) {
   if (it.isPlaceholder) return it.placeholder;
   const pos = `object-position:${it.fx ?? 50}% ${it.fy ?? 40}%`;
-  const img = `<img src="${esc(it.thumb || it.src || it.poster || '')}" alt="" width="${it.w || 800}" height="${it.h || 1000}" ${lazy ? 'loading="lazy"' : ''} decoding="async" style="${pos}" draggable="false">`;
+  const img = `<img src="${esc(it.thumb || it.src || it.poster || '')}" alt="${alt ? esc(it.alt || '') : ''}" width="${it.w || 800}" height="${it.h || 1000}" ${lazy ? 'loading="lazy"' : ''} decoding="async" style="${pos}" draggable="false">`;
   if (!it.video) return img;
   return `<video muted loop playsinline preload="none" poster="${esc(it.poster || it.thumb || '')}" data-webm="${esc(it.video.webm || '')}" data-mp4="${esc(it.video.mp4 || '')}" style="${pos}"></video>`;
 }

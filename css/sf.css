@@ -251,6 +251,8 @@
   hyphens: none;
   -webkit-hyphens: none;
 }
+/* Narrow phones: justified lines leave wide gaps between words, so align left. */
+@media (max-width: 600px) { .founder__story { text-align: left; } }
 
 /* Phones: extra side breathing room for the founder text */
 @media (max-width: 899px) {
