@@ -27,7 +27,8 @@ const svcHeaders = { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`
 async function rest(path: string, init: RequestInit = {}) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...init, headers: { ...svcHeaders, Prefer: 'return=representation', ...(init.headers || {}) } });
   if (!r.ok) throw new Error(`db ${r.status}: ${await r.text()}`);
-  return r.status === 204 ? null : r.json();
+  const text = await r.text(); // "return=minimal" answers have no body
+  return text ? JSON.parse(text) : null;
 }
 
 async function callerOwner(authHeader: string | null) {
@@ -110,9 +111,9 @@ Deno.serve(async (req) => {
         if (a?.user_id && a.user_id !== userId) throw new Fail('That artist already has a different login.');
         await rest(`artists?id=eq.${artistId}`, { method: 'PATCH', body: JSON.stringify({ user_id: userId, email }) });
       } else {
+        // already linked (e.g. an earlier attempt got this far)? keep that record instead of creating a second one
         const taken = await rest(`artists?select=id&user_id=eq.${userId}`);
-        if (taken.length) throw new Fail('That login is already linked to an artist.');
-        await rest('artists', { method: 'POST', body: JSON.stringify({ ...newArtist, email, user_id: userId, active: true, skills: [] }) });
+        if (!taken.length) await rest('artists', { method: 'POST', body: JSON.stringify({ ...newArtist, email, user_id: userId, active: true, skills: [] }) });
       }
     }
 
