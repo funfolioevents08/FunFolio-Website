@@ -757,7 +757,18 @@
     <!-- The scroll line ends here: it plugs into the footer. -->
     <div class="site-footer__plug" aria-hidden="true">
       <span class="path-anchor path-anchor--plug" data-path-anchor="footer"></span>
-      <svg viewBox="0 0 90 120"><g stroke="#2E2E2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M45 0v26" fill="none" stroke="#5813F8" stroke-width="16"/><rect x="12" y="24" width="66" height="54" rx="16" fill="#C1FF72"/><path d="M30 78v30M60 78v30" fill="#2E2E2E"/><path d="M33 40c4-4 9-4 12 0" fill="none" stroke-width="4"/></g></svg>
+      <!-- The plug sleeps until the line reaches it, then wakes up (js/plug.js). The line itself is the cable. -->
+      <svg viewBox="0 0 90 120" data-plug>
+        <circle data-plug-ring cx="45" cy="51" r="36" fill="none" stroke="#C1FF72" stroke-width="5" opacity="0"/>
+        <g data-plug-sparks fill="none" stroke="#C1FF72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0"><g transform="translate(45 51) rotate(0)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(45)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(90)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(135)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(180)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(225)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(270)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g><g transform="translate(45 51) rotate(315)"><path d="M0 -38l7 -8-7 -5 8 -11"/></g></g>
+        <g data-plug-body stroke="#2E2E2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M30 78v30M60 78v30" fill="#2E2E2E"/>
+          <rect x="12" y="24" width="66" height="54" rx="16" fill="#C1FF72"/>
+          <g data-plug-sleep fill="none" stroke-width="4"><path d="M28 47q5 5 10 0M52 47q5 5 10 0"/></g>
+          <g data-plug-awake opacity="0" stroke="none"><ellipse cx="33" cy="46" rx="4.5" ry="6.5" fill="#2E2E2E"/><ellipse cx="57" cy="46" rx="4.5" ry="6.5" fill="#2E2E2E"/><circle cx="34.6" cy="43.6" r="1.6" fill="#fff"/><circle cx="58.6" cy="43.6" r="1.6" fill="#fff"/></g>
+          <path data-plug-mouth d="M40 60q5 3 10 0" fill="none" stroke-width="4"/>
+        </g>
+      </svg>
     </div>
     <div class="site-footer__inner">
       <div class="site-footer__cols">

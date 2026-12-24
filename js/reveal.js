@@ -272,4 +272,5 @@ function initFooterMascot({ gsap, ScrollTrigger }) {
     onEnter: () => { blink.play(); wave.restart(); },
     onLeaveBack: () => { blink.pause(); },
   });
+  m.addEventListener('plug:wake', () => wave.restart()); // js/plug.js: the line just plugged in
 }

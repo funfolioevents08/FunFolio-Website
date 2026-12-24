@@ -270,7 +270,8 @@ export function initScrollLine({ gsap, ScrollTrigger, reducedMotion }) {
     reach.forEach((r, name) => {
       const target = lenByName.get(name);
       if (target === undefined) return;
-      const passed = len >= target;
+      // ½ px slack: the tween rounds the drawn length, so the last anchor (= total length) was never quite reached
+      const passed = len >= target - 0.5;
       if (passed && !r.passed) { r.passed = true; r.enter?.(); }
       else if (!passed && r.passed && len < target - 2) { r.passed = false; r.leave?.(); }
     });

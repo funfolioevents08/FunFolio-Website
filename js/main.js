@@ -6,6 +6,7 @@ import { initNav } from './nav.js';
 import { initReveals, playHeroIntro } from './reveal.js';
 import { initWalkerRig } from './walker-rig.js';
 import { initScrollLine } from './scroll-line.js';
+import { initPlug } from './plug.js';
 import { initServices } from './services.js';
 import { initDelights } from './delights.js';
 import { isFinePointer, probeFps } from './perf.js';
@@ -57,6 +58,7 @@ async function boot() {
   const line = initScrollLine(app);
   await yieldToMain();
   initServices(app, line);
+  initPlug(app, line);        // the line's end: the footer plug wakes up when the tip reaches it
   await yieldToMain();
   initDelights(app);
   loadLater(app);

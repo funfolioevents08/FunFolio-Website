@@ -519,14 +519,14 @@ html:not(.js) .founder__story .w { opacity: 1; }
 /* ---------- Footer: plug + mascot ---------- */
 .site-footer__plug {
   position: absolute;
-  z-index: 3;
-  top: -46px;
+  z-index: 0; /* under the scroll line (z-index 1): the line arrives ON TOP, like a cable entering the plug */
+  top: -52px;
   left: 50%;
-  width: 70px;
-  margin-left: -35px;
+  width: 80px;
+  margin-left: -40px;
 }
 .site-footer__plug svg { width: 100%; overflow: visible; }
-.site-footer__plug .path-anchor { left: 50%; top: 6px; }
+.site-footer__plug .path-anchor { left: 50%; top: 26%; } /* the line ends a little inside the plug's top edge */
 .site-footer__stage { position: relative; padding-top: clamp(90px, 10vw, 170px); }
 .site-footer__mascot {
   position: absolute;
