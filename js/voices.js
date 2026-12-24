@@ -36,11 +36,11 @@ export function initVoices({ reducedMotion }) {
   const track = root.querySelector('[data-voices-track]');
   const controls = root.querySelector('.voices__controls');
   track.innerHTML = data.map((d, i) => `
-    <figure class="quote${d.preview ? ' quote--ph' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${data.length}">
+    <div class="quote${d.preview ? ' quote--ph' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${data.length}">
       <blockquote><p>${esc(d.quote)}</p></blockquote>
       <button type="button" class="quote__more" hidden aria-expanded="false">Read more</button>
-      <figcaption><b>${esc(d.name)}</b>${d.event ? `<span>${esc(d.event)}</span>` : ''}${d.verified ? '<small class="quote__ok">Verified client review</small>' : ''}</figcaption>
-    </figure>`).join('');
+      <div class="quote__by"><b>${esc(d.name)}</b>${d.event ? `<span>${esc(d.event)}</span>` : ''}${d.verified ? '<small class="quote__ok">Verified client review</small>' : ''}</div>
+    </div>`).join('');
   const cards = [...track.children];
   const n = cards.length;
   const belt = n > 1;

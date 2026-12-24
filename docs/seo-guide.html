@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Funfolio Events – SEO and Google Analytics Guide</title>
+<style>
+  @font-face { font-family: 'DM Sans'; src: url('../assets/fonts/dm-sans-latin-wght.woff2') format('woff2'); font-weight: 100 1000; }
+  @font-face { font-family: 'Anton'; src: url('../assets/fonts/anton-latin-400.woff2') format('woff2'); }
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --purple: #5813F8; --lime: #C1FF72; --ink: #2E2E2E; --cream: #FBF7F0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 400 10.5pt/1.55 'DM Sans', system-ui, sans-serif; }
+  h1 { font: 400 34pt/1 Anton, Impact, sans-serif; color: var(--purple); text-transform: uppercase; margin: 0 0 6pt; }
+  h2 { font: 400 19pt/1.1 Anton, Impact, sans-serif; color: var(--purple); text-transform: uppercase; margin: 22pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  ol, ul { padding-left: 16pt; margin: 4pt 0 8pt; }
+  li { margin: 2.5pt 0; }
+  code, .mono { font-family: Consolas, 'Courier New', monospace; font-size: 9.5pt; background: #f1ece3; padding: 0 3pt; border-radius: 3pt; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .cover .sub { font-size: 14pt; max-width: 130mm; }
+  .cover .tag { display: inline-block; margin-top: 18pt; padding: 4pt 12pt; border: 2px solid var(--ink); border-radius: 99pt; background: var(--lime); font-weight: 700; }
+  .box { border: 2px solid var(--ink); border-radius: 10pt; padding: 8pt 12pt; margin: 10pt 0; break-inside: avoid; }
+  .box--lime { background: var(--lime); }
+  .box--warn { background: #FFE3F1; }
+  .box--note { background: #EDE6FF; }
+  .box p:first-child, .box h3:first-child { margin-top: 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .copy { border: 1.5px dashed var(--purple); border-radius: 8pt; padding: 8pt 12pt; margin: 6pt 0 10pt; background: #fff; break-inside: avoid; white-space: pre-wrap; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: auto; }
+  th, td { border: 1px solid #bbb; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f1ece3; }
+  tr { break-inside: avoid; }
+  .toc li { margin: 1.5pt 0; }
+  .muted { color: #5c5c5c; font-size: 9.5pt; }
+  .page { break-before: page; }
+  .check li { list-style: none; margin-left: -14pt; }
+  .check li::before { content: '☐  '; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>SEO + Google Analytics guide</h1>
+  <p class="sub">Step-by-step: how to get <strong>Funfolio Events</strong> found on Google in India, what to write on every profile, and how to switch on Google Analytics.</p>
+  <p class="muted">Prepared 25 December 2026 · Website: funfolio-website.vercel.app</p>
+  <span class="tag">Do the steps in order. Tick the boxes as you go.</span>
+</section>
+
+<h2>Contents</h2>
+<ol class="toc">
+  <li>Read this first (what SEO can and cannot do)</li>
+  <li>What is already done on the website</li>
+  <li>Step 1 – Buy and connect your own domain</li>
+  <li>Step 2 – Google Search Console</li>
+  <li>Step 3 – Google Analytics 4 (switch it on)</li>
+  <li>Step 4 – Google Business Profile (most important for local searches)</li>
+  <li>Step 5 – Reviews</li>
+  <li>Step 6 – Bing Webmaster Tools</li>
+  <li>Step 7 – Listings on Indian wedding and business sites</li>
+  <li>Step 8 – Social profiles</li>
+  <li>Step 9 – Keywords to target</li>
+  <li>Step 10 – Content to add over time</li>
+  <li>Step 11 – Getting links from other websites</li>
+  <li>Step 12 – Fill the TODOs on the website</li>
+  <li>Monthly routine</li>
+  <li>Things never to do</li>
+</ol>
+
+<h2>1. Read this first</h2>
+<div class="box box--warn">
+  <p><strong>Nobody can guarantee the #1 spot on Google.</strong> Anyone who promises that is not being honest. What we can do is everything Google rewards: a fast, clear website, a complete Google Business Profile, real reviews, real photos, and other websites linking to you. Done steadily for 3 to 6 months, this is what moves a small business to the top for searches like “caricature artist for wedding in Delhi”.</p>
+</div>
+<p>For a business like Funfolio, most customers search with a city: “live caricature artist Gurgaon”, “glitter bar for mehendi Noida”. For these searches Google shows a <strong>map box with three businesses</strong> above the normal results. That map box comes from <strong>Google Business Profile</strong> (Step 4) and <strong>reviews</strong> (Step 5). These two steps matter more than anything else in this guide.</p>
+
+<h2>2. What is already done on the website</h2>
+<table>
+  <tr><th>Item</th><th>Status</th></tr>
+  <tr><td>Fast loading, works on phones, no layout jumps</td><td>Done. Lighthouse scores are on the last page.</td></tr>
+  <tr><td>Page title and description written for searches</td><td>Done on every page.</td></tr>
+  <tr><td>Six separate service pages (one per service), so each can rank on its own</td><td>Done: <code>/services/live-caricature-artist</code>, <code>/services/live-doodle-art</code>, <code>/services/copper-plate-calligraphy</code>, <code>/services/live-calligraphy</code>, <code>/services/glitter-and-gem-bar</code>, <code>/services/live-wedding-painting</code></td></tr>
+  <tr><td>Structured data (tells Google you are a local business, your services, phone, FAQs)</td><td>Done. Address and social links are left as TODO until you confirm them.</td></tr>
+  <tr><td>Sitemap (<code>/sitemap.xml</code>) and robots file</td><td>Done. Admin, artist and review pages are hidden from Google.</td></tr>
+  <tr><td>Privacy page and booking terms page</td><td>Done: <code>/privacy</code> and <code>/terms</code>. Terms has TODOs for your payment and cancellation rules.</td></tr>
+  <tr><td>Photo alt text (descriptions Google Images reads)</td><td>Done automatically for gallery photos. Write a good caption when you upload.</td></tr>
+  <tr><td>Google Analytics</td><td>Ready but switched off. You switch it on in Step 3.</td></tr>
+</table>
+
+<h2 class="page">Step 1 – Buy and connect your own domain</h2>
+<p>A domain like <code>funfolioevents.in</code> or <code>funfolio.in</code> looks more trustworthy than <code>funfolio-website.vercel.app</code>, and everything you build on Google from now on sticks to it. Do this <strong>before</strong> Step 2 if you can, so you only set up Google once.</p>
+<ol>
+  <li>Check availability and buy a domain from any registrar (for example GoDaddy, Hostinger, Namecheap or BigRock). <code>.in</code> or <code>.com</code> are both fine. Keep it short and the same as your brand.</li>
+  <li>Open <strong>vercel.com</strong> → your project → <strong>Settings → Domains</strong> → <strong>Add</strong>. Type the domain.</li>
+  <li>Vercel shows one or two DNS records. Copy them into the registrar’s DNS settings. Wait until Vercel shows a green tick (minutes to a few hours).</li>
+  <li>Add both <code>yourdomain.in</code> and <code>www.yourdomain.in</code>. Set one as primary; Vercel redirects the other.</li>
+  <li>Ask your developer (or Claude) to replace <code>https://funfolio-website.vercel.app</code> with the new domain in these files, then redeploy:
+    <ul>
+      <li><code>index.html</code> (canonical, og:url, og:image, twitter:image, structured data)</li>
+      <li><code>tools/build-pages.py</code> (the <code>SITE</code> line), then run <code>python tools/build-pages.py</code></li>
+      <li><code>privacy.html</code>, <code>sitemap.xml</code>, <code>robots.txt</code></li>
+    </ul>
+  </li>
+</ol>
+
+<h2>Step 2 – Google Search Console</h2>
+<p>Search Console shows which searches bring people to the site and tells Google about every page.</p>
+<ol>
+  <li>Go to <strong>search.google.com/search-console</strong> and sign in with the business Google account (use the same account for Search Console, Analytics and Business Profile).</li>
+  <li>Click <strong>Add property</strong>.
+    <ul>
+      <li><strong>If you own a domain:</strong> choose <strong>Domain</strong>, type <code>yourdomain.in</code>, copy the TXT record and add it in your registrar’s DNS. Click Verify.</li>
+      <li><strong>If you are still on vercel.app:</strong> choose <strong>URL prefix</strong>, type <code>https://funfolio-website.vercel.app/</code>, pick <strong>HTML tag</strong>, and send the tag to your developer to paste inside <code>&lt;head&gt;</code> of <code>index.html</code>. Deploy, then click Verify.</li>
+    </ul>
+  </li>
+  <li>Left menu → <strong>Sitemaps</strong> → type <code>sitemap.xml</code> → <strong>Submit</strong>.</li>
+  <li>Top search bar (<strong>URL inspection</strong>) → paste each page address below → <strong>Request indexing</strong>. Do one page at a time:
+    <ul>
+      <li>Home page, the six <code>/services/…</code> pages, <code>/terms</code>, <code>/privacy</code></li>
+    </ul>
+  </li>
+  <li>Come back after 1 to 2 weeks. Check <strong>Pages</strong> (all pages should be “Indexed”) and <strong>Performance</strong> (which searches show your site).</li>
+</ol>
+<div class="box box--note"><p><strong>Tip:</strong> In Performance, look for searches with many “impressions” but few “clicks”. Those are words people use that you could write more about (Step 10).</p></div>
+
+<h2 class="page">Step 3 – Google Analytics 4 (switch it on)</h2>
+<p>Analytics counts visitors, shows where they come from (Google, Instagram, WhatsApp) and how many open the booking form. The website already has a switch for it; it stays off until you add your ID.</p>
+<h3>3a. Create the account</h3>
+<ol>
+  <li>Go to <strong>analytics.google.com</strong> → <strong>Start measuring</strong>.</li>
+  <li>Account name: <code>Funfolio Events</code>. Leave the data sharing boxes as you like. Next.</li>
+  <li>Property name: <code>Funfolio Events Website</code>. Time zone: <strong>India (GMT+05:30)</strong>. Currency: <strong>Indian Rupee (₹)</strong>. Next.</li>
+  <li>Business details: industry <strong>Arts &amp; Entertainment</strong> (or closest), size <strong>Small</strong>. Objective: <strong>Generate leads</strong>. Create, then accept the terms (choose <strong>India</strong>).</li>
+  <li>Choose platform <strong>Web</strong>. Website URL: your domain (or <code>funfolio-website.vercel.app</code>). Stream name: <code>Website</code>. Keep <strong>Enhanced measurement</strong> on. Create stream.</li>
+  <li>Copy the <strong>Measurement ID</strong>. It looks like <code>G-ABC123XYZ9</code>. Ignore the “install manually” code; the website already has it.</li>
+</ol>
+<h3>3b. Put the ID on the website</h3>
+<ol>
+  <li>Open <code>js/config.js</code>. Find this line:
+    <div class="copy mono">export const GA_MEASUREMENT_ID = '';</div>
+    Change it to (with your own ID):
+    <div class="copy mono">export const GA_MEASUREMENT_ID = 'G-ABC123XYZ9';</div>
+  </li>
+  <li>Open <code>privacy.html</code>. In “What we do not do”, replace the line “This website has no advertising or tracking scripts.” with:
+    <div class="copy">This website uses Google Analytics to count visits and see which pages are useful. It does not receive your form details.</div>
+    (Indian privacy law, the DPDP Act 2023, expects you to tell visitors this.)
+  </li>
+  <li>Commit and push. Vercel deploys in about a minute. Analytics then runs on every page, including the service pages.</li>
+</ol>
+<h3>3c. Check it works and track bookings</h3>
+<ol>
+  <li>Open the website on your phone. In Analytics go to <strong>Reports → Realtime</strong>. You should see 1 user within a minute.</li>
+  <li>Fill the booking form once (you can close WhatsApp without sending). The website sends an event called <code>generate_lead</code>. It contains the services chosen, never the name or phone number.</li>
+  <li>After a day, go to <strong>Admin → Data display → Events</strong>, find <code>generate_lead</code> and turn on <strong>Mark as key event</strong>. Now Analytics counts booking-form opens as conversions.</li>
+  <li><strong>Admin → Data collection and modification → Data retention</strong> → set to <strong>14 months</strong> → Save.</li>
+  <li><strong>Admin → Product links → Search Console links</strong> → Link → choose your Search Console property. Now you see Google searches inside Analytics.</li>
+</ol>
+<div class="box box--note"><p><strong>Where to look each month:</strong> Reports → Acquisition → Traffic acquisition (where visitors come from) · Engagement → Pages and screens (most viewed pages) · Engagement → Events → <code>generate_lead</code> (booking form opens).</p></div>
+
+<h2 class="page">Step 4 – Google Business Profile</h2>
+<p>This is the listing that appears on Google Maps and in the map box at the top of local searches. For “caricature artist near me” type searches, it matters more than the website.</p>
+<h3>4a. Create it</h3>
+<ol>
+  <li>Go to <strong>business.google.com</strong> → <strong>Manage now</strong>, with the business Google account.</li>
+  <li>Business name: <strong>Funfolio Events</strong>, exactly as on the website. Do not add keywords or cities to the name; Google can suspend profiles for that.</li>
+  <li>Category: start typing and choose the closest one Google offers. Try “Caricaturist”, “Artist”, “Entertainer”, “Wedding service”, “Party planner” or “Event planner”. Pick the one that describes your main service best as the <strong>primary</strong> category. Add up to 9 more as additional categories later in the profile editor.</li>
+  <li>“Do you want to add a location customers can visit?” If customers do not come to an office or studio, choose <strong>No</strong>. You become a <strong>service-area business</strong> and your home address stays hidden.</li>
+  <li>Service areas: add the cities and states you really serve, for example Delhi, Gurugram, Noida, Faridabad, Ghaziabad, and any other cities you travel to. Up to 20.</li>
+  <li>Phone: <code>+91 88601 36503</code>. Website: your domain (or the vercel.app address).</li>
+  <li>Verify. Google usually asks for a short video (show your signage, art materials, the work, and you at work) or sends a code. Follow the steps on screen.</li>
+</ol>
+<h3>4b. Fill every section</h3>
+<p><strong>Description</strong> (max 750 characters). Edit the [brackets], then paste:</p>
+<div class="copy">Funfolio Events brings live art stalls to weddings, birthdays, corporate events and kids' parties across India. Our artists make art in front of your guests: live caricatures, live doodle art, copper plate calligraphy, live calligraphy, glitter and gem bars, and live wedding paintings. Every guest takes home something made just for them. Founded by artist Vanshika Singla, Funfolio is based in [your city] and travels to events across India. Tell us your date, venue and guest count and we will reply with availability and a quote.</div>
+<p><strong>Services</strong> (Edit profile → Services). Add each with a short description. Use the same text as the website:</p>
+<table>
+  <tr><th>Service</th><th>Description to paste</th></tr>
+  <tr><td>Live Caricature Art</td><td>Guests get a fun, exaggerated portrait drawn in minutes while they watch.</td></tr>
+  <tr><td>Live Doodle Art</td><td>Quirky hand-drawn doodles personalised for each guest or couple.</td></tr>
+  <tr><td>Copper Plate Calligraphy</td><td>Elegant, classic lettering for names, invitations and keepsakes.</td></tr>
+  <tr><td>Live Calligraphy</td><td>Names and wishes written in beautiful script on the spot.</td></tr>
+  <tr><td>Live Glitter and Gem Bar</td><td>Sparkling glitter and gem art for faces at mehendi, sangeet, birthdays and parties.</td></tr>
+  <tr><td>Live Wedding Paintings</td><td>An artist paints the ceremony or couple live, a one-of-a-kind keepsake.</td></tr>
+</table>
+<p><strong>Other fields:</strong> Opening hours (the hours you answer enquiries) · Opening date · Booking link: <code>https://yourdomain/#book</code> · WhatsApp/chat: turn on if offered.</p>
+<p><strong>Photos:</strong> Upload your logo, a cover photo, and at least 15 real event photos (artists at work, finished artwork, happy guests with permission). Add 2 to 5 new photos every week. Name photo files clearly before uploading, for example <code>live-caricature-wedding-delhi.jpg</code>.</p>
+<p><strong>Posts:</strong> Once a week, post a photo from a recent event with 2 to 3 lines: what you did, where, and a “Book” button linking to the website.</p>
+<div class="copy">Live caricatures and a glitter bar at a mehendi in [city] this weekend. Every guest left with their own portrait! Planning an event? Tap Book to check your date.</div>
+
+<h2 class="page">Step 5 – Reviews</h2>
+<p>Number of reviews, how recent they are, and your replies are among the strongest local ranking signals.</p>
+<ol>
+  <li>In Business Profile, click <strong>Ask for reviews</strong> (or “Get more reviews”) and copy the short link.</li>
+  <li>Send it on WhatsApp the day after every event, while guests are still happy. Example:</li>
+</ol>
+<div class="copy">Hi [name], thank you for having Funfolio at your event! 🎨 If you enjoyed the [service], a short Google review would really help our small team: [review link]. Thank you!</div>
+<ol start="3">
+  <li>Reply to <strong>every</strong> review within a few days, good or bad. Mention the service and city naturally: “Thank you Riya! So glad your guests loved the live caricatures at your event in Delhi.”</li>
+  <li>Keep using the website’s own review link (admin panel) too; the best ones appear on the website.</li>
+</ol>
+<div class="box box--warn"><p>Never buy reviews, never write reviews for yourself, and never offer discounts in exchange for 5 stars. Google removes them and can suspend the profile.</p></div>
+
+<h2>Step 6 – Bing Webmaster Tools</h2>
+<p>Bing also powers search in Windows, Microsoft Edge and several AI assistants. Setup takes 2 minutes.</p>
+<ol>
+  <li>Go to <strong>bing.com/webmasters</strong>, sign in.</li>
+  <li>Choose <strong>Import from Google Search Console</strong> and allow access. Your site and sitemap are copied over.</li>
+</ol>
+
+<h2>Step 7 – Listings on Indian wedding and business sites</h2>
+<p>Each listing is a link back to your website and a place couples actually search. Use <strong>exactly the same</strong> name, phone number and website everywhere (Google compares them).</p>
+<table>
+  <tr><th>Site</th><th>Why</th><th>Category to choose</th></tr>
+  <tr><td>WedMeGood (vendor sign-up)</td><td>Very popular with Indian couples</td><td>Entertainment / Wedding entertainment, or closest</td></tr>
+  <tr><td>WeddingWire India (weddingwire.in)</td><td>Wedding vendor directory</td><td>Entertainment or closest</td></tr>
+  <tr><td>ShaadiSaga</td><td>Wedding vendors by city</td><td>Closest entertainment category</td></tr>
+  <tr><td>JustDial (free listing)</td><td>Many people search here by phone</td><td>Caricature artists / Event management / Artists</td></tr>
+  <tr><td>Sulekha</td><td>Local services</td><td>Event services or closest</td></tr>
+  <tr><td>Apple Business Connect (businessconnect.apple.com)</td><td>Apple Maps on iPhones</td><td>Closest artist or event category</td></tr>
+  <tr><td>Bing Places (bingplaces.com)</td><td>Bing Maps; can import from Google Business Profile</td><td>Same as Google</td></tr>
+</table>
+<p><strong>Short profile text for directories</strong> (fits most “About” boxes):</p>
+<div class="copy">Funfolio Events – live art stalls for weddings, birthdays, corporate events and kids' parties across India. Live caricatures, doodle art, copper plate and live calligraphy, glitter and gem bars, and live wedding paintings, made in front of your guests. WhatsApp +91 88601 36503 · [your website]</div>
+
+<h2 class="page">Step 8 – Social profiles</h2>
+<ol>
+  <li>Instagram is where couples and planners discover you. In the bio, use the same words as the website and put the website link (or a link to <code>/#book</code>).</li>
+  <li>Bio example:
+    <div class="copy">Live art stalls for weddings &amp; events 🎨
+Caricatures · Calligraphy · Glitter &amp; gem bar · Live wedding paintings
+📍 [city] · Pan-India
+Book 👇</div>
+  </li>
+  <li>Post Reels of artists drawing live. Use captions with the service and city: “Live caricature artist at a Gurugram wedding”.</li>
+  <li>Also create a Facebook Page and (for corporate clients) a LinkedIn Page with the same name and link.</li>
+  <li>When the profiles exist, add their links in <code>js/config.js</code> (<code>SOCIAL</code>) and tell your developer to add them to <code>sameAs</code> in the structured data in <code>index.html</code>.</li>
+</ol>
+
+<h2>Step 9 – Keywords to target</h2>
+<p>These are the kinds of searches your customers type. The service pages already use the main ones. Use the same words in Business Profile posts, Instagram captions, photo names and replies to reviews. Always add the city you actually worked in.</p>
+<table>
+  <tr><th>Service</th><th>Searches to aim for</th></tr>
+  <tr><td>Caricature</td><td>live caricature artist · caricature artist for wedding · caricature artist for party · live sketch artist for events · caricature artist in [city]</td></tr>
+  <tr><td>Doodle</td><td>live doodle artist · doodle artist for events · live doodle art wedding</td></tr>
+  <tr><td>Calligraphy</td><td>calligraphy artist for events · live calligraphy wedding · copper plate calligraphy India · calligraphy for wedding invitations</td></tr>
+  <tr><td>Glitter and gem</td><td>glitter bar for mehendi · glitter and gem bar wedding · glitter bar for party · face gems for haldi</td></tr>
+  <tr><td>Wedding painting</td><td>live wedding painter India · live wedding painting · live event painter [city]</td></tr>
+  <tr><td>General</td><td>wedding entertainment ideas · mehendi activity ideas · corporate event engagement activities · kids birthday party activities · fun stalls for wedding</td></tr>
+</table>
+<p>Cities to add are the ones you truly serve, for example: Delhi, Gurugram, Noida, Faridabad, Ghaziabad, Jaipur, Chandigarh, Mumbai, Bengaluru, Hyderabad, Pune, Lucknow.</p>
+
+<h2>Step 10 – Content to add over time</h2>
+<ol>
+  <li><strong>Real photos first.</strong> Upload real event photos in the admin panel for every service. Write a caption like “Live caricature at a wedding in Gurugram”. This fills the gallery and gives Google Images something to show.</li>
+  <li><strong>Prices or “starting from”</strong> (optional but helpful). If you are happy to show a starting price, add it to the FAQ. Searchers often click results that show a price.</li>
+  <li><strong>City pages, only when true.</strong> After you have done several events in a city, a page like “Live caricature artist in Gurugram” with photos and reviews from those events can rank well. Do not make pages for cities you have not worked in; Google treats copy-paste city pages as spam.</li>
+  <li><strong>Blog or ideas pages</strong> (one a month is plenty). Ideas that couples and planners search for:
+    <ul>
+      <li>Fun mehendi and sangeet activity ideas for guests</li>
+      <li>Wedding guest favours guests actually keep</li>
+      <li>Corporate event engagement ideas for offices</li>
+      <li>Caricature or live painting: which suits your wedding?</li>
+      <li>Event recap with photos (with the client’s permission)</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 class="page">Step 11 – Getting links from other websites</h2>
+<p>Links from real, related websites tell Google you are trusted. Good sources for an events business:</p>
+<ul>
+  <li><strong>Wedding planners and event managers</strong> you work with: ask to be listed on their “vendors” or “partners” page.</li>
+  <li><strong>Venues, banquet halls and hotels:</strong> many keep a preferred-vendor list.</li>
+  <li><strong>Photographers:</strong> when they blog about a wedding, ask them to credit and link “Live caricatures by Funfolio Events”.</li>
+  <li><strong>Corporate clients:</strong> internal event posts on LinkedIn or their website.</li>
+  <li><strong>Wedding blogs and magazines:</strong> submit real weddings that featured your stall (with the couple’s permission).</li>
+  <li><strong>Local news:</strong> an interesting story (for example a record number of portraits at one event) can get a mention.</li>
+</ul>
+
+<h2>Step 12 – Fill the TODOs on the website</h2>
+<p>These are left empty on purpose, because only you know the true answer. Send them to your developer:</p>
+<ul class="check">
+  <li>Business city and, if you want, address (for structured data and the privacy page)</li>
+  <li>Business email address</li>
+  <li>Instagram, Facebook (and LinkedIn) links</li>
+  <li>Booking terms: advance amount, payment methods, cancellation and refund rules, extra-time charges, photo use</li>
+  <li>FAQ: typical stall duration, guests per artist per hour, how early to book, travel terms, glitter material details</li>
+  <li>Starting prices (optional)</li>
+  <li>Real gallery photos for every service, client names or logos (only with their permission)</li>
+</ul>
+
+<h2>Monthly routine (about 1 hour)</h2>
+<ul class="check">
+  <li>Search Console: any page not indexed? Any new search terms worth a post?</li>
+  <li>Analytics: visitors, top sources, number of <code>generate_lead</code> events</li>
+  <li>Business Profile: 4 posts this month, 10+ new photos, all reviews replied to</li>
+  <li>Sent a review link after every event</li>
+  <li>One new Instagram Reel per week with service + city in the caption</li>
+  <li>One new listing or link (a planner, venue, or directory)</li>
+</ul>
+
+<h2>Things never to do</h2>
+<ul>
+  <li>Buy reviews, followers or links. Google detects these and can penalise the site or profile.</li>
+  <li>Add city names or keywords to the business name on Google.</li>
+  <li>Copy text or photos from other vendors’ websites.</li>
+  <li>Create many near-identical pages for different cities.</li>
+  <li>Use a different phone number or business name on different sites.</li>
+  <li>Promise things on the website you do not deliver (Google also reads reviews).</li>
+</ul>
+
+<h2 class="page">Lighthouse scores</h2>
+<p>Lighthouse is Google’s free quality check. Scores are out of 100. Measured on the live website on 25 December 2026.</p>
+<!--LH-TABLE-->
+<p class="muted">To run it yourself: open the site in Chrome → right-click → Inspect → Lighthouse tab → Analyze page load. Scores vary a little between runs and with your internet speed.</p>
+
+</body>
+</html>

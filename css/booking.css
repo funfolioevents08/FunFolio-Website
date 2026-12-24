@@ -44,8 +44,8 @@
 .quote.is-open blockquote p { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
 .quote__more { align-self: start; padding: 0; border: 0; background: none; color: var(--purple); font: 700 0.9rem/1.4 var(--font-body); text-decoration: underline; cursor: pointer; }
 .quote__more:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
-.quote figcaption { display: grid; gap: 0.1rem; }
-.quote figcaption span { color: #5c5c5c; font-size: 0.88rem; }
+.quote__by { display: grid; gap: 0.1rem; }
+.quote__by span { color: #5c5c5c; font-size: 0.88rem; }
 .quote--ph { border-style: dashed; }
 .quote__ok { justify-self: start; margin-top: .4rem; padding: .15rem .6rem; border-radius: 999px; background: var(--lime); font-size: .78rem; font-weight: 700; }
 .voices__controls { display: flex; align-items: center; gap: 1rem; }
