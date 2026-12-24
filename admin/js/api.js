@@ -133,12 +133,19 @@ const live = {
   },
   calendar: {
     async sync(lead, { deleted = false } = {}) {
-      const r = await fetch(`${SUPABASE_URL}/functions/v1/calendar-sync`, {
-        method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(deleted ? { lead_id: null, event_id: lead.calendar_event_id } : { lead_id: lead.id }),
-      });
+      // Calendar sync is optional. When the calendar-sync function is not deployed, Supabase answers 404
+      // without CORS headers and the browser reports "Failed to fetch". Treat that (and missing secrets)
+      // as "not set up": `quiet` tells the screen to say nothing, since the status itself was saved.
+      let r;
+      try {
+        r = await fetch(`${SUPABASE_URL}/functions/v1/calendar-sync`, {
+          method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(deleted ? { lead_id: null, event_id: lead.calendar_event_id } : { lead_id: lead.id }),
+        });
+      } catch { return { ok: false, quiet: true, message: 'Google Calendar sync is not set up (SETUP-ADMIN.md, step 6).' }; }
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.ok) return { ok: false, message: d.error || 'Google Calendar sync is not set up yet (see SETUP-ADMIN.md, step 6).' };
+      if (r.status === 404 || /not configured|missing secret/i.test(d.error || '')) return { ok: false, quiet: true, message: 'Google Calendar sync is not set up (SETUP-ADMIN.md, step 6).' };
+      if (!r.ok || !d.ok) return { ok: false, message: d.error || 'Google Calendar sync failed.' };
       return { ok: true, message: d.action === 'synced' ? 'Added to Google Calendar.' : 'Removed from Google Calendar.', link: d.link };
     },
   },

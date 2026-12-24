@@ -285,6 +285,7 @@ export async function openLead(id, { onChange } = {}) {
 /** Push a confirmed deal to Google Calendar (or remove it). Quiet in demo mode except for a hint. */
 export async function syncCalendar(lead) {
   const r = await calendar.sync(lead);
+  if (r.quiet) return; // calendar not set up: nothing to report, the status was saved
   if (r.ok) toast(r.message);
   else if (lead.status === 'won') toast(r.message, MODE === 'live' ? 'error' : 'info');
 }
