@@ -1,0 +1,125 @@
+// booking.js – the booking form. Validates inline, then opens a PRE-FILLED WhatsApp chat.
+// It cannot send a WhatsApp message silently: the visitor still has to tap Send in WhatsApp.
+// When the admin database is connected (js/config.js SUPABASE_URL), the enquiry is ALSO saved for the team,
+// and the page copy says so (see liveCopy below). Without it, nothing is stored anywhere.
+
+import { bookingLink, SERVICE_LABELS } from './booking-message.js';
+import { LIVE, saveEnquiry } from './site-data.js';
+import { initStatePicker, canonicalState } from './state-picker.js';
+
+// Truthful copy for when enquiries are saved. The HTML holds the static-site wording.
+const LIVE_COPY = {
+  '.form__fine': 'Sending saves your details so our team can follow up, and opens WhatsApp with them typed in. Tap Send there for the quickest reply.',
+  '.book__note': 'This form saves your enquiry for our team and opens a pre-filled WhatsApp chat. Tap Send in WhatsApp for the fastest reply.',
+  '#faq-a6 .faq__inner p': 'The form saves your enquiry for our team and opens WhatsApp with your details already typed in. Tap Send there, and we reply with availability and a quote. If you do not tap Send, we will still call or message you on the number you gave.',
+};
+
+const $ = (s, c = document) => c.querySelector(s);
+
+/** Optional field: any https link on a Google Maps host (google.*, maps.app.goo.gl, goo.gl, g.co). */
+const isMapsLink = (raw) => {
+  try {
+    const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+    return /(^|\.)google\.[a-z.]+$|(^|\.)goo\.gl$|^g\.co$/i.test(u.hostname);
+  } catch { return false; }
+};
+
+export function initBooking({ gsap, reducedMotion }) {
+  const form = $('[data-book-form]');
+  if (!form) return;
+  const thanks = $('[data-book-thanks]');
+  const fallback = $('[data-book-fallback]');
+  const dateEl = form.elements.date;
+  initStatePicker(form); // type-ahead (trie) instead of the long dropdown
+
+  if (LIVE) {
+    form.querySelectorAll('[data-live-only]').forEach((el) => { el.hidden = false; });
+    for (const [sel, text] of Object.entries(LIVE_COPY)) { const el = document.querySelector(sel); if (el) el.textContent = text; }
+  }
+
+  // no past dates (local today)
+  const t = new Date();
+  dateEl.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+
+  /* ---------- pre-select a service ("Book this", ?service=, lightbox button) ---------- */
+  const pick = (ids) => {
+    ids.forEach((id) => { const box = form.querySelector(`input[name="services"][value="${CSS.escape(id)}"]`); if (box) box.checked = true; });
+    clearError('services');
+  };
+  const fromUrl = new URLSearchParams(location.search).get('service');
+  if (fromUrl) pick(fromUrl.split(',').map((x) => x.trim()).filter((x) => SERVICE_LABELS[x]));
+  try { const s = sessionStorage.getItem('ff-service'); if (s && SERVICE_LABELS[s]) pick([s]); sessionStorage.removeItem('ff-service'); } catch (e) { /* ignore */ }
+  window.addEventListener('ff:select-service', (e) => { if (SERVICE_LABELS[e.detail?.service]) pick([e.detail.service]); });
+
+  /* ---------- validation ---------- */
+  const val = () => ({
+    name: form.elements.name.value.trim(),
+    phone: LIVE ? form.elements.phone.value.trim() : '',
+    services: [...form.querySelectorAll('input[name="services"]:checked')].map((c) => c.value),
+    date: dateEl.value,
+    timing: form.elements.timing.value.trim(),
+    venue: form.elements.venue.value.trim(),
+    maps: (m => (m && !/^https?:\/\//i.test(m) ? `https://${m}` : m))(form.elements.maps.value.trim()), // add https:// if pasted without it
+    state: canonicalState(form.elements.state.value), // '' unless it is exactly a real state
+    guests: form.elements.guests.value.trim(),
+    notes: form.elements.notes.value.trim(),
+  });
+
+  function validate(v) {
+    const e = {};
+    if (v.name.length < 2) e.name = 'Please tell us your name.';
+    if (LIVE && (v.phone.replace(/\D/g, '').length < 10 || !/^[+\d\s()-]+$/.test(v.phone))) e.phone = 'Add your WhatsApp number, e.g. 98765 43210.';
+    if (!v.services.length) e.services = 'Pick at least one service.';
+    if (!v.date) e.date = 'When is your event?';
+    else if (v.date < dateEl.min) e.date = 'Please choose today or a future date.';
+    if (!v.timing) e.timing = 'Add the timing, e.g. 7 PM – 11 PM.';
+    if (v.venue.length < 3) e.venue = 'Add the venue name and address.';
+    if (v.maps && !isMapsLink(v.maps)) e.maps = 'Paste a Google Maps link, e.g. https://maps.app.goo.gl/…';
+    if (!v.state) e.state = 'Start typing and pick your state from the suggestions.';
+    if (v.guests && !(Number.isInteger(+v.guests) && +v.guests >= 1 && +v.guests <= 100000)) e.guests = 'Use a whole number, like 150.';
+    return e;
+  }
+
+  function fieldOf(key) { return form.querySelector(`[data-field="${key}"]`); }
+  function setError(key, msg) {
+    const f = fieldOf(key); if (!f) return;
+    f.classList.add('has-error');
+    f.querySelector('.field__err').textContent = msg;
+    f.querySelectorAll('input, select, textarea').forEach((i) => i.setAttribute('aria-invalid', 'true'));
+  }
+  function clearError(key) {
+    const f = fieldOf(key); if (!f) return;
+    f.classList.remove('has-error');
+    f.querySelector('.field__err').textContent = '';
+    f.querySelectorAll('input, select, textarea').forEach((i) => i.removeAttribute('aria-invalid'));
+  }
+  form.addEventListener('input', (e) => { const f = e.target.closest('[data-field]'); if (f) clearError(f.dataset.field); });
+  form.addEventListener('change', (e) => { const f = e.target.closest('[data-field]'); if (f) clearError(f.dataset.field); });
+
+  /* ---------- submit ---------- */
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = val(), errs = validate(v);
+    ['name', 'phone', 'services', 'date', 'timing', 'venue', 'maps', 'state', 'guests'].forEach(clearError);
+    const keys = Object.keys(errs);
+    if (keys.length) {
+      keys.forEach((k) => setError(k, errs[k]));
+      const first = fieldOf(keys[0]);
+      first.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+      (first.querySelector('input, select, textarea'))?.focus({ preventScroll: true });
+      return;
+    }
+    const link = bookingLink(v);
+    fallback.href = link;
+    const w = window.open(link, '_blank');   // user gesture: allowed. If blocked, the fallback link is right below.
+    if (w) w.opener = null;
+    // Save for the admin console (no-op when not connected). Skipped when the hidden spam-trap field was filled.
+    if (!form.elements.company?.value) saveEnquiry(v);
+    form.classList.add('is-sent');
+    thanks.hidden = false;
+    if (!reducedMotion) gsap.fromTo(thanks, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
+    thanks.focus({ preventScroll: false });
+  });
+
+  $('[data-book-again]')?.addEventListener('click', () => { form.classList.remove('is-sent'); thanks.hidden = true; form.elements.name.focus(); });
+}

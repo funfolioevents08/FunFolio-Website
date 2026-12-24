@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+# TODO: add "Sitemap: https://YOUR-DOMAIN/sitemap.xml" once the domain exists.

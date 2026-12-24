@@ -1,0 +1,192 @@
+/* ==========================================================
+   gallery.css – galleries (tabs, masonry, lightbox) + clients strip
+   ========================================================== */
+
+.gallery, .clients { position: relative; z-index: 2; padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
+.gallery__head, .clients__head { max-width: var(--max); margin: 0 auto clamp(1.5rem, 4vw, 3rem); text-align: center; }
+.gallery__title, .clients__title {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.clients__title { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem); }
+.gallery__nojs { text-align: center; }
+
+/* ---------- Tabs (pills). Static (never sticky), so they can't collide with the fixed header. ---------- */
+.gallery__tabs {
+  display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+}
+.gtab {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1.05rem 0.5rem 0.6rem;
+  border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--cream); color: var(--ink);
+  font: 700 0.95rem/1 var(--font-body); cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.gtab svg { width: 1.9rem; height: 1.9rem; flex: none; }
+.gtab:hover { transform: translateY(-2px); background: #fff; }
+.gtab[aria-selected="true"] { background: var(--purple); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
+.gtab[aria-selected="true"] svg { background: #fff; border-radius: 50%; }
+.gtab:focus-visible, .wp:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+@media (max-width: 767px) {
+  .gallery__tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+  .gallery__tabs::-webkit-scrollbar { display: none; }
+  .gtab { flex: none; }
+}
+
+/* ---------- Washing line ---------- */
+.gallery { padding-inline: 0; padding-bottom: 0; }
+.gallery__head { padding-inline: var(--gutter); }
+.gallery__pin {
+  position: relative; display: flex; flex-direction: column; gap: clamp(0.9rem, 2.5vh, 1.6rem);
+  padding: 0.5rem var(--gutter) 2.5rem;
+  background: var(--cream);               /* keeps the scroll line behind the photos */
+}
+.wash { position: relative; flex: none; height: clamp(30rem, 72vh, 42rem); overflow: hidden; border-radius: 28px; outline-offset: 6px; }
+.wash__scroller { position: absolute; inset: 0; overflow: hidden; }
+.wash__track { position: relative; height: 100%; will-change: transform; }
+.wash__line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.wash__line path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+
+.hang { position: absolute; transform-origin: 50% 0; translate: -50% 0; will-change: transform; }
+.hang__drop { position: relative; display: block; }
+.wp {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px;
+  transition: opacity .3s ease;
+}
+.wp__tilt {
+  position: relative; display: block; width: 100%; overflow: hidden; background: #fff;
+  border: 3px solid var(--ink); border-radius: 6px; box-shadow: 5px 7px 0 rgba(46, 46, 46, 0.25);
+  transform-style: preserve-3d;
+}
+.wp__layer { position: absolute; inset: 0; display: block; }
+.wp__layer img, .wp__layer video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wp__layer .ph { position: absolute; inset: 0; min-height: 0; }
+.wp__ink { filter: grayscale(1) contrast(1.5) brightness(1.12); }
+.wp__ink::after { content: ''; position: absolute; inset: 0; background: rgba(251, 247, 240, 0.35); mix-blend-mode: screen; }
+.hang--soon .hang__drop { display: block; }
+.wash.is-hovering .hang:not(.is-hover) .wp { opacity: 0.5; }
+.wash[data-mode="swipe"] .wp__ink, .wash[data-mode="static"] .wp__ink { display: none; }
+
+/* clothes pegs */
+.peg { position: absolute; z-index: 3; top: -15px; width: 14px; height: 34px; background: #E2B887; border: 2px solid var(--ink); border-radius: 3px 3px 6px 6px; pointer-events: none; }
+.peg::before { content: ''; position: absolute; left: 50%; top: 11px; width: 2px; height: 14px; margin-left: -1px; background: var(--ink); }
+.peg--l { left: 22%; rotate: -4deg; } .peg--r { right: 22%; rotate: 4deg; background: var(--lime); }
+
+.soon-card {
+  display: grid; justify-items: center; gap: 0.35rem; padding: 1.2rem 1rem 1.3rem; text-align: center;
+  background: #fff; border: 3px dashed rgba(46, 46, 46, 0.6); border-radius: 6px; rotate: 1.5deg;
+}
+.soon-card svg { width: 62%; fill: none; stroke: var(--purple); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.soon-card b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1; text-transform: uppercase; }
+.soon-card i { font: 500 0.85rem/1.3 var(--font-body); font-style: normal; opacity: 0.7; }
+
+/* brush-stroke wipe between tabs */
+.wash__wipe {
+  position: absolute; inset: -6px; z-index: 6; pointer-events: none; background: var(--purple); transform: translateX(-108%);
+  clip-path: polygon(3% 0, 97% 0, 100% 9%, 96% 19%, 100% 30%, 97% 42%, 100% 55%, 96% 68%, 100% 80%, 97% 92%, 100% 100%, 3% 100%, 0 90%, 4% 78%, 0 66%, 3% 54%, 0 41%, 4% 29%, 0 16%, 3% 6%);
+}
+
+/* swipeable carousel (mobile) */
+.wash[data-mode="swipe"] .wash__scroller { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.wash[data-mode="swipe"] .wash__scroller::-webkit-scrollbar { display: none; }
+.wash[data-mode="swipe"] .hang { scroll-snap-align: center; }
+.wash[data-mode="swipe"] { min-height: 30rem; }
+
+/* reduced motion: a plain wrapped grid */
+.wash[data-mode="static"] { overflow: visible; min-height: 0; }
+.wash[data-mode="static"] .wash__scroller { position: static; overflow: visible; }
+.wash[data-mode="static"] .wash__track { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; height: auto; }
+.wash[data-mode="static"] .hang { position: relative; translate: none; }
+.wash[data-mode="static"] .peg { display: none; }
+.wash[data-mode="static"] .wash__wipe { display: none; }
+.wash[data-mode="static"] .wash__line { display: none; }
+
+/* Placeholder art (also used inside the lightbox) */
+.ph {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 0.5rem; width: 100%; height: 100%;
+  min-height: 100%; padding: 1.25rem; text-align: center; background: var(--tone, #EDE6FF);
+  background-image: radial-gradient(rgba(46,46,46,.12) 1.4px, transparent 1.6px); background-size: 16px 16px;
+}
+.ph__icon { width: min(46%, 7rem); height: auto; }
+.ph__tag { padding: 0.15rem 0.6rem; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 800 0.7rem/1.2 var(--font-body); letter-spacing: .08em; }
+.ph__text { font: 600 0.85rem/1.3 var(--font-body); max-width: 14rem; }
+
+/* ---------- Lightbox ---------- */
+.is-locked { overflow: hidden; }
+.lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; }
+.lightbox[hidden] { display: none; }
+.lightbox__backdrop { position: absolute; inset: 0; background: rgba(30, 18, 60, 0.95); }
+.lightbox__figure { position: relative; margin: 0; width: min(92vw, 1100px); max-height: 94svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.9rem; }
+.lightbox__stage { position: relative; min-height: 0; display: grid; place-items: center; touch-action: pan-y; }
+.lightbox__slide { display: grid; place-items: center; max-height: 100%; }
+.lightbox__slide img { max-width: 100%; max-height: calc(94svh - 8rem); width: auto; height: auto; border-radius: 14px; border: 3px solid var(--ink); background: #fff; }
+.lightbox__slide .ph { width: min(86vw, 520px); aspect-ratio: 4 / 5; max-height: calc(94svh - 8rem); border: 3px solid var(--ink); border-radius: 14px; }
+.lightbox__caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; color: #fff; }
+.lightbox__meta b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; text-transform: uppercase; letter-spacing: .02em; }
+.lightbox__meta span { opacity: .75; margin-left: .4rem; }
+.lightbox__alt { flex: 1 1 14rem; opacity: .85; font-size: .9rem; }
+.lightbox__btn {
+  position: absolute; z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); cursor: pointer;
+  transition: transform .2s ease;
+}
+.lightbox__btn:hover { transform: scale(1.08); }
+.lightbox__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lightbox__btn svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox__close { top: clamp(0.6rem, 2vw, 1.5rem); right: clamp(0.6rem, 2vw, 1.5rem); }
+.lightbox__nav { top: 50%; margin-top: -2.5rem; }
+.lightbox__prev { left: clamp(0.4rem, 2vw, 1.5rem); }
+.lightbox__next { right: clamp(0.4rem, 2vw, 1.5rem); }
+.lightbox--single .lightbox__nav { display: none; }
+@media (max-width: 640px) { .lightbox__nav { top: auto; bottom: 5.2rem; margin: 0; } }
+
+/* ---------- Clients strip ---------- */
+.clients__strip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.clients__track { display: flex; width: max-content; gap: 1.25rem; padding: 0.75rem 0; margin: 0; list-style: none; animation: clients-scroll 38s linear infinite; }
+.clients__strip:hover .clients__track { animation-play-state: paused; }
+.chip {
+  display: grid; place-items: center; gap: 0.15rem; flex: none; min-width: 11rem; height: 5rem; padding: 0 1.5rem;
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff;
+  font: 700 1.05rem/1 var(--font-body); filter: grayscale(1); opacity: .8; transition: filter .3s ease, opacity .3s ease, transform .3s ease;
+}
+.chip:hover { filter: none; opacity: 1; transform: translateY(-3px) rotate(-1deg); }
+.chip img { height: 2.6rem; width: auto; }
+.chip--ph { border-style: dashed; background: transparent; }
+.chip small { font: 800 .65rem/1 var(--font-body); letter-spacing: .1em; opacity: .6; }
+@keyframes clients-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .clients__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .clients__track .chip[aria-hidden="true"] { display: none; }
+  .tile__btn, .gtab, .lightbox__btn { transition: none; }
+}
+
+/* scroll-line stop: bottom-left, clear of the heading */
+.path-anchor--clients { left: 6%; top: 88%; }
+@media (max-width: 767px) { .path-anchor--clients { left: 4%; top: 92%; } }
+
+/* the pills row must never widen the page */
+.gallery__tabs { width: 100%; min-width: 0; box-sizing: border-box; }
+.gallery__pin { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 899px) { .wash { height: 31rem; } .gallery__pin { padding-top: 1.5rem; } }
+
+/* Desktop: the line is a normal horizontal scroller (drag, shift+wheel, trackpad, arrows, scrollbar). */
+.wash[data-mode="scroll"] .wash__scroller { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--purple) transparent; cursor: grab; }
+.wash.is-dragging .wash__scroller { cursor: grabbing; user-select: none; }
+.wash.is-dragging .wp { pointer-events: none; }
+.wash__arrow {
+  position: absolute; z-index: 7; top: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; margin-top: -1.5rem; padding: 0;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.wash__arrow[hidden] { display: none; }
+.wash__arrow:hover:not(:disabled) { transform: scale(1.08); }
+.wash__arrow:disabled { opacity: 0.25; cursor: default; }
+.wash__arrow:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.wash__arrow svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wash__arrow--prev { left: 0.6rem; } .wash__arrow--next { right: 0.6rem; }

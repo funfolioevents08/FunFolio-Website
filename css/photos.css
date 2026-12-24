@@ -1,0 +1,119 @@
+/* ==========================================================
+   photos.css – pinned prints beside each service + heading fixes
+   ========================================================== */
+
+/* Readability: text always wins over the scroll line. A soft cream pad sits BEHIND the letters
+   (a text-shadow glow would wash out the line above it, so it is a pseudo-element instead). */
+.service__title { position: relative; isolation: isolate; }
+.service__title::before {
+  content: ''; position: absolute; z-index: -1; inset: 0.18em 0; background: var(--cream); box-shadow: 0 0 14px 8px var(--cream); border-radius: 0.3em; opacity: 0.92; pointer-events: none;
+}
+/* Mask-rise headings need headroom: Anton's caps overshoot a 0.95 line box and were clipped. */
+.rise { padding-top: 0.14em; margin-top: -0.14em; padding-bottom: 0.14em; margin-bottom: -0.06em; }
+
+/* Doodle underline drawn under section headings (delights.js) */
+.rise__line { display: block; width: min(15em, 60%); height: 0.5em; margin: 0.15em auto 0; font-size: clamp(1.2rem, 1rem + 1vw, 2rem); overflow: visible; }
+.rise__line path { fill: none; stroke: var(--purple); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* ---------- Service layout: pin | title+bubble | photos (desktop) ---------- */
+@media (min-width: 900px) {
+  .service { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+  .service--left .service__pin   { grid-column: 1; }
+  .service--left .service__body  { grid-column: 2; margin-left: clamp(-4rem, -4vw, -1rem); }
+  .service--left .service__photos { grid-column: 3; grid-row: 1; }
+  .service--right .service__photos { grid-column: 1; grid-row: 1; }
+  .service--right .service__body  { grid-column: 2; justify-self: start; text-align: left; margin: 0 0 0 clamp(1rem, 2.5vw, 3rem); }
+  .service--right .service__pin   { grid-column: 3; justify-self: end; }
+  .service--right .service__bubble { rotate: 1.5deg; }
+  .service--right .service__bubble::before { left: -12px; right: auto; rotate: 45deg; }
+}
+.service__photos { position: relative; z-index: 1; min-height: clamp(18rem, 26vw, 28rem); }
+.print { position: absolute; width: 60%; transform: rotate(var(--r, 0deg)); }
+.print--a { top: 0; left: 4%; --r: -4deg; }
+.print--b { top: 46%; right: 0; width: 44%; --r: 5deg; z-index: 2; }
+.service--right .print--a { left: auto; right: 10%; --r: 4deg; width: 56%; }
+.service--right .print--b { right: auto; left: 0; --r: -5deg; }
+.print__par, .print__float, .print__tilt, .print__frame { display: block; }
+.print__tilt { transform-style: preserve-3d; perspective: 700px; will-change: transform; }
+.print__float { animation: print-float var(--t, 6s) ease-in-out var(--d, 0s) infinite; }
+.print.is-off .print__float { animation-play-state: paused; }
+@keyframes print-float { 50% { transform: translateY(-7px) rotate(0.6deg); } }
+.print__frame { position: relative; filter: drop-shadow(5px 8px 0 rgba(46, 46, 46, 0.22)); }
+.print__media { position: relative; overflow: hidden; background: #fff; }
+.print__media img, .print__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.print__media .ph { position: absolute; inset: 0; padding: 0.6rem; min-height: 0; }
+.print__media .ph__icon { width: 36%; }
+.print__media .ph__text { font-size: 0.7rem; }
+
+/* tape / clip */
+.print__tape {
+  position: absolute; z-index: 2; top: -0.7rem; left: 50%; width: 38%; height: 1.5rem; margin-left: -19%; rotate: -3deg;
+  background: rgba(193, 255, 114, 0.82); border: 1.5px solid rgba(46, 46, 46, 0.35);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 92% 0, 96% 10%, 100% 0, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 8% 100%, 4% 92%, 0 100%);
+}
+.print__tape--thin { width: 24%; margin-left: -12%; height: 1.1rem; background: rgba(255, 143, 199, 0.8); }
+
+/* Caricature · clipped easel board */
+.print--easel .print__frame { padding: 0.7rem 0.7rem 1.1rem; background: #E2B887; border: 3px solid var(--ink); border-radius: 6px; }
+.print--easel .print__media { border: 3px solid var(--ink); }
+.print__clip { position: absolute; z-index: 2; top: -0.95rem; left: 50%; width: 3.2rem; height: 1.7rem; margin-left: -1.6rem; background: var(--ink); border-radius: 5px 5px 2px 2px; }
+.print__clip::before, .print__clip::after { content: ''; position: absolute; bottom: -0.5rem; width: 0.5rem; height: 0.9rem; background: var(--ink); border-radius: 0 0 3px 3px; }
+.print__clip::before { left: 0.35rem; } .print__clip::after { right: 0.35rem; }
+
+/* Doodle · notebook paper with a scribble corner */
+.print--notebook .print__frame { padding: 0.9rem 0.9rem 1.4rem 2rem; background: #fff; border: 3px solid var(--ink); border-radius: 4px;
+  background-image: repeating-linear-gradient(transparent 0 1.1rem, rgba(88, 19, 248, 0.16) 1.1rem 1.16rem); }
+.print--notebook .print__frame::before { content: ''; position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0.6rem; width: 0.7rem;
+  background: radial-gradient(circle, var(--ink) 0 2.5px, transparent 3px) 0 0 / 0.7rem 1.3rem repeat-y; }
+.print--notebook .print__frame::after { content: ''; position: absolute; left: 1.55rem; top: 0; bottom: 0; width: 2px; background: rgba(255, 107, 91, 0.6); }
+.print--notebook .print__media { border: 2.5px solid var(--ink); }
+.print__scribble { position: absolute; z-index: 2; right: -0.6rem; bottom: -0.7rem; width: 3.6rem; }
+.print__scribble path { fill: none; stroke: var(--purple); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Copper Plate + Calligraphy · cream paper, ink blot corner */
+.print--paper .print__frame { padding: 0.8rem 0.8rem 1.4rem; background: #FFF6E3; border: 2.5px solid var(--ink); border-radius: 3px;
+  box-shadow: inset 0 0 0 5px #FFF6E3, inset 0 0 0 6.5px rgba(46, 46, 46, 0.35); }
+.print--paper .print__media { border: 2px solid var(--ink); }
+.print__blot { position: absolute; z-index: 2; right: -0.9rem; bottom: -0.9rem; width: 3.2rem; }
+.print__blot path { fill: var(--ink); }
+
+/* Glitter + Gem · die-cut sticker with twinkles */
+.print--sticker .print__frame { padding: 0.55rem; background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 0 0 5px #fff, 0 0 0 8px var(--ink); }
+.print--sticker .print__media { border-radius: 14px; border: 2.5px solid var(--ink); }
+.print__sparks { position: absolute; inset: -1rem; z-index: 3; pointer-events: none; }
+.spark { position: absolute; width: 1.3rem; height: 1.3rem; fill: var(--lime); stroke: var(--ink); stroke-width: 1.5; animation: twinkle 2.2s ease-in-out infinite; }
+.spark:nth-child(1) { top: 0; left: 4%; }
+.spark:nth-child(2) { top: 12%; right: 0; width: 1.7rem; height: 1.7rem; fill: #FF8FC7; animation-delay: -0.8s; }
+.spark:nth-child(3) { bottom: 6%; left: -2%; width: 1rem; height: 1rem; fill: #FFD84D; animation-delay: -1.5s; }
+.print.is-off .spark { animation-play-state: paused; }
+@keyframes twinkle { 0%, 100% { transform: scale(0.45) rotate(0); opacity: 0.4; } 50% { transform: scale(1) rotate(20deg); opacity: 1; } }
+
+/* Wedding · soft, thin and elegant */
+.print--elegant .print__frame { padding: 0.9rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 0 0 0 5px #fff, 0 0 0 6.5px rgba(46, 46, 46, 0.55); }
+.print--elegant .print__media { border: 1px solid rgba(46, 46, 46, 0.6); }
+.print__heart { position: absolute; z-index: 2; right: 0.5rem; bottom: 0.15rem; color: #FF6B5B; font-size: 1.1rem; }
+
+/* ---------- Mobile: prints sit in a row under the text ---------- */
+@media (max-width: 899px) {
+  .service__photos { grid-column: 2; grid-row: 2; display: flex; gap: 1.1rem; min-height: 0; padding: 0.9rem 0 0.4rem; }
+  .print, .print--a, .print--b, .service--right .print--a, .service--right .print--b { position: relative; inset: auto; width: calc(50% - 0.6rem); }
+  .print--b { margin-top: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print__float, .spark { animation: none; }
+}
+
+/* ---------- Custom cursor (desktop, fine pointer) ---------- */
+html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="tab"], html.has-cursor [data-cursor] { cursor: none; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: text; }
+/* Drawn at the big "VIEW" size (88px) and scaled DOWN at rest (js/cursor.js). Scaling a 34px layer UP blurred it. */
+.cursor { position: fixed; left: 0; top: 0; z-index: 300; width: 88px; height: 88px; pointer-events: none; will-change: transform; }
+.cursor__blob { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(5px 8px 0 rgba(46, 46, 46, 0.35)); } /* 88px scale: ≈ 2px 3px at rest size */
+.cursor__label { position: absolute; inset: 0; display: grid; place-items: center; font: 400 1.09rem/1 var(--font-display); letter-spacing: 0.08em; color: #fff; opacity: 0; }
+
+/* Phones / touch: no blur or drop-shadow filters, no endless float/twinkle loops (they repaint every frame) */
+@media (pointer: coarse) {
+  .print__frame { filter: none; box-shadow: 4px 6px 0 rgba(46, 46, 46, 0.18); }
+  .print__float, .spark { animation: none; }
+  .print__tilt { will-change: auto; }
+}

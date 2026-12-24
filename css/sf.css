@@ -1,0 +1,262 @@
+/* ==========================================================
+   sf.css – SF Pro type system (loaded LAST, overrides earlier files)
+   Remove the <link> in index.html to roll everything back.
+
+   Scale:  Bold 700 = major headings + CTA buttons
+           Medium 500 = sub-headings, nav, labels, form labels
+           Ultralight 100 italic = body copy
+   SF Pro is not licensed for web embedding, so this uses the system
+   stack: real SF Pro on Apple devices, Inter/system-ui elsewhere.
+   Hero headline, founder name, gallery, clients and footer keep Anton.
+   ========================================================== */
+
+:root {
+  --font-sf: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Major headings: SF Pro Bold ---------- */
+.services__title,
+.how__title,
+.book__title {
+  font-family: var(--font-sf);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  text-wrap: balance;
+}
+.book__title { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem); }
+
+/* ---------- Eyebrow labels: SF Pro Medium ---------- */
+.services .label,
+.how .label,
+.book .label {
+  font-family: var(--font-sf);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Sub-headings: SF Pro Medium ---------- */
+.service__title,
+.how__step h3 {
+  font-family: var(--font-sf);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  text-wrap: balance;
+}
+.service__title { font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.1rem); line-height: 1.1; }
+.how__step h3 { font-size: 1.35rem; line-height: 1.2; margin: 0.9rem 0 0.4rem; }
+.how__num { font-family: var(--font-sf); font-weight: 700; font-size: 1.25rem; }
+
+/* ---------- Body copy: SF Pro Regular ---------- */
+.hero__sub,
+.service__bubble p,
+.how__step p,
+.faq__inner p,
+.book__lead,
+.book__alt,
+.form__fine,
+.form input[type="text"], .form input[type="tel"], .form input[type="date"],
+.form input[type="number"], .form select, .form textarea,
+.book__bubble pre {
+  font-family: var(--font-sf);
+  font-weight: 100;
+}
+.hero__sub { line-height: 1.5; letter-spacing: -0.011em; }
+.service__bubble p { line-height: 1.5; letter-spacing: -0.011em; }
+.faq__inner p { line-height: 1.6; letter-spacing: -0.011em; }
+.book__lead { letter-spacing: -0.011em; }
+.book__alt a { font-weight: 100; }
+
+/* Notes, preview, field text that sat at 500-700 weight */
+.book__note, .book__preview-head, .field__err, .opt-tag, .book__bubble-meta {
+  font-family: var(--font-sf);
+  font-weight: 500;
+}
+.book__note { font-weight: 100; }
+.form__thanks { font-family: var(--font-sf); font-weight: 100; }
+.form__thanks-title {
+  font-family: var(--font-sf); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; text-transform: none;
+}
+.form__thanks a { font-weight: 100; }
+.form__again { font-family: var(--font-sf); font-weight: 500; }
+
+/* Form labels + chips: Medium */
+.form label, .form legend, .opt span {
+  font-family: var(--font-sf);
+  font-weight: 500;
+}
+
+/* ---------- Navigation ovals: SF Pro Medium ---------- */
+.pill { font-family: var(--font-sf); font-weight: 500; letter-spacing: -0.01em; }
+
+/* ---------- CTA buttons: SF Pro Bold ---------- */
+.btn, .btn-book, .form__submit {
+  font-family: var(--font-sf);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Meet the founder: smaller, calmer reading size ---------- */
+.founder__story {
+  font-family: var(--font-sf);
+  font-weight: 100;
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+  line-height: 1.65;
+  letter-spacing: -0.011em;
+  max-width: 38rem;
+}
+.founder__story b { font-weight: 400; }
+.founder__role { font-family: var(--font-sf); font-weight: 500; }
+
+/* ---------- FAQ: answers only (questions + title stay as they were) ---------- */
+
+@media (max-width: 899px) {
+  .service__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+}
+
+/* ---------- No bold inside content: emphasis keeps colour only ---------- */
+.hero__sub, .hero__sub *,
+.founder__story, .founder__story b,
+.service__bubble p, .service__bubble p *,
+.how__step p, .how__step p *,
+.faq__inner p, .faq__inner p *,
+.book__lead, .book__lead b, .book__lead strong,
+.book__alt, .book__alt a,
+.book__note, .book__note *,
+.form__fine, .form__fine *,
+.form__thanks, .form__thanks a {
+  font-weight: 100;
+}
+
+/* ---------- Content: SF Pro Display Ultralight Italic ---------- */
+.hero__sub, .hero__sub *,
+.founder__story, .founder__story *,
+.service__bubble p, .service__bubble p *,
+.how__step p, .how__step p *,
+.faq__inner p, .faq__inner p *,
+.book__lead, .book__lead *,
+.book__alt, .book__alt a,
+.book__note, .book__note *,
+.form__fine, .form__fine * {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+/* ---------- Self-hosted SF Pro Display Ultralight Italic ----------
+   Drop the font file in assets/fonts/ with ONE of these names (otf, woff2 or ttf).
+   Without the file, browsers fall back to a system font, which looks bold. */
+@font-face {
+  font-family: 'SF Pro Display UL';
+  font-style: italic;
+  font-weight: 100;
+  font-display: swap;
+  src: local('SF Pro Display Ultralight Italic'), local('SFProDisplay-UltralightItalic'),
+       url('../assets/fonts/SF-Pro-Display-UltralightItalic.woff2') format('woff2'),
+       url('../assets/fonts/SF-Pro-Display-UltralightItalic.otf') format('opentype'),
+       url('../assets/fonts/SF-Pro-Display-UltralightItalic.ttf') format('truetype');
+}
+.hero__sub, .hero__sub *,
+.founder__story, .founder__story *,
+.service__bubble p, .service__bubble p *,
+.how__step p, .how__step p *,
+.faq__inner p, .faq__inner p *,
+.book__lead, .book__lead *,
+.book__alt, .book__alt a,
+.book__note, .book__note *,
+.form__fine, .form__fine * {
+  font-family: 'SF Pro Display UL', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, sans-serif;
+}
+
+/* ---------- Content: SF Pro Display Regular (self-hosted, overrides the Ultralight Italic rules above) ---------- */
+@font-face {
+  font-family: 'SF Pro Display Web';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('SF Pro Display Regular'), local('SFProDisplay-Regular'),
+       url('../assets/fonts/SF-Pro-Display-Regular.otf') format('opentype');
+}
+.hero__sub, .hero__sub *,
+.founder__story, .founder__story *,
+.service__bubble p, .service__bubble p *,
+.how__step p, .how__step p *,
+.faq__inner p, .faq__inner p *,
+.book__lead, .book__lead *,
+.book__alt, .book__alt a,
+.book__note, .book__note *,
+.form__fine, .form__fine * {
+  font-family: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ==========================================================
+   Phone fixes
+   1. Medium + Bold are now self-hosted too, so headings render as real
+      SF Pro on every phone (Android was substituting a thin system font).
+   2. Section heads stay centred on phones.
+   ========================================================== */
+@font-face {
+  font-family: 'SF Pro Display Web'; font-style: normal; font-weight: 500; font-display: swap;
+  src: local('SF Pro Display Medium'), local('SFProDisplay-Medium'), url('../assets/fonts/SF-Pro-Display-Medium.otf') format('opentype');
+}
+@font-face {
+  font-family: 'SF Pro Display Web'; font-style: normal; font-weight: 700; font-display: swap;
+  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold'), url('../assets/fonts/SF-Pro-Display-Bold.otf') format('opentype');
+}
+:root {
+  --font-sf: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 899px) {
+  /* "What we do" + title centred, same as "Good to know / Questions, answered" */
+  .services__head { text-align: center; }
+  .services__title, .how__title, .book__title { text-wrap: balance; }
+  .services__title { font-size: clamp(2rem, 1.3rem + 5.5vw, 2.9rem); }
+
+  /* Service names: real heading presence on a small screen */
+  .service__title {
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.2rem + 3.6vw, 2.3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .service__bubble p { font-size: 1rem; line-height: 1.5; }
+  .how__step h3 { font-weight: 700; font-size: 1.3rem; }
+  .founder__story { font-size: 1rem; }
+}
+
+/* Service names = same face as the section title "Six ways to wow your guests" (SF Pro Bold) */
+.service__title {
+  font-family: var(--font-sf);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-transform: none;
+}
+
+/* Founder story: a step up from the first reduction */
+.founder__story {
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.5rem);
+  line-height: 1.6;
+  max-width: 42rem;
+}
+@media (max-width: 899px) { .founder__story { font-size: 1.1rem; } }
+
+/* Founder story: justified. Hyphenation off. */
+.founder__story {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* Phones: extra side breathing room for the founder text */
+@media (max-width: 899px) {
+  .founder__text { padding-inline: 0.75rem; }
+}

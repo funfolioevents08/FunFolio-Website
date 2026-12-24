@@ -1,0 +1,190 @@
+// api.js – one small interface over two backends:
+//   live → Supabase (Auth + PostgREST + Storage + Edge Function) via plain fetch, no SDK
+//   demo → localStorage sample data (no setup needed; never use for real customer data)
+//
+//   auth.signIn(email, pw) · auth.signOut() · auth.session() · auth.changePassword(pw)
+//   db.list(table, { order, eq }) · db.insert(table, row) · db.update(table, id, patch) · db.remove(table, id)
+//   db.getSetting(key) · db.setSetting(key, value)
+//   storage.upload(path, blob) → public URL · storage.remove(paths)
+//   calendar.sync(lead) → { ok, message, link? }
+
+import { SUPABASE_URL, SUPABASE_ANON_KEY, DEMO_PASSWORD } from './config.js';
+import { demoSeed } from './demo-seed.js';
+
+export const MODE = SUPABASE_URL && SUPABASE_ANON_KEY ? 'live' : 'demo';
+const SESSION_KEY = 'ff-admin-session';
+
+/* =============================================================== live */
+let session = null;
+try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { session = null; }
+const saveSession = (s) => { session = s; s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY); };
+
+async function authFetch(path, body) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
+    method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error_description || data.msg || data.message || 'Sign-in failed.');
+  return data;
+}
+const toSession = (d) => ({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + (d.expires_in - 60) * 1000, email: d.user?.email, user_id: d.user?.id, role: session?.role });
+
+async function token() {
+  if (!session) throw new Error('Signed out.');
+  if (Date.now() > session.expires_at) {
+    try { saveSession(toSession(await authFetch('token?grant_type=refresh_token', { refresh_token: session.refresh_token }))); }
+    catch (e) { saveSession(null); location.reload(); throw e; }
+  }
+  return session.access_token;
+}
+
+async function rest(path, init = {}) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json', Prefer: 'return=representation', ...(init.headers || {}) },
+  });
+  if (r.status === 401) { saveSession(null); location.reload(); }
+  if (!r.ok) { const t = await r.text(); throw new Error(friendlyDbError(r.status, t)); }
+  return r.status === 204 ? null : r.json();
+}
+function friendlyDbError(status, text) {
+  if (status === 403 || /row-level security/i.test(text)) return 'This account is not an admin yet. Add it to the admins table (see SETUP-ADMIN.md).';
+  try { return JSON.parse(text).message || text; } catch { return text || `Request failed (${status}).`; }
+}
+const qs = ({ order, eq } = {}) => {
+  const p = ['select=*'];
+  if (order) p.push(`order=${order}`);
+  Object.entries(eq || {}).forEach(([k, v]) => p.push(`${k}=eq.${encodeURIComponent(v)}`));
+  return p.join('&');
+};
+
+const live = {
+  auth: {
+    async signIn(email, password) {
+      const d = await authFetch('token?grant_type=password', { email, password });
+      saveSession(toSession(d));
+      // Prove team membership now (and learn the role), so a non-member gets a clear message at the door.
+      const rows = await rest(`admins?select=role&user_id=eq.${session.user_id}`);
+      if (!rows.length) { saveSession(null); throw new Error('Signed in, but this account is not on the team. An owner must add it (SETUP-ADMIN.md, step 4).'); }
+      saveSession({ ...session, role: rows[0].role });
+    },
+    async signOut() {
+      try { await fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token}` } }); } catch { /* ignore */ }
+      saveSession(null);
+    },
+    session: () => session,
+    async changePassword(password) {
+      const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        method: 'PUT', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).msg || 'Could not change the password.');
+    },
+  },
+  db: {
+    list: (t, o) => rest(`${t}?${qs(o)}`),
+    insert: async (t, row) => (await rest(t, { method: 'POST', body: JSON.stringify(row) }))[0],
+    update: async (t, id, patch) => (await rest(`${t}?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(patch) }))[0],
+    remove: (t, id) => rest(`${t}?id=eq.${id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }),
+    async getSetting(key) { const r = await rest(`settings?select=value&key=eq.${encodeURIComponent(key)}`); return r[0]?.value ?? null; },
+    setSetting: (key, value) => rest('settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ key, value }) }),
+  },
+  team: {
+    list: () => rest('admins?select=user_id,email,role,created_at&order=created_at.asc'),
+    add: (email, role) => rest('rpc/add_team_member', { method: 'POST', body: JSON.stringify({ member_email: email, member_role: role }) }),
+    setRole: (user_id, role) => rest(`admins?user_id=eq.${user_id}`, { method: 'PATCH', body: JSON.stringify({ role }) }),
+    remove: (user_id) => rest(`admins?user_id=eq.${user_id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }),
+  },
+  storage: {
+    async upload(path, blob) {
+      const r = await fetch(`${SUPABASE_URL}/storage/v1/object/gallery/${path}`, {
+        method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': blob.type, 'x-upsert': 'true' }, body: blob,
+      });
+      if (!r.ok) throw new Error(`Upload failed: ${await r.text()}`);
+      return `${SUPABASE_URL}/storage/v1/object/public/gallery/${path}`;
+    },
+    async remove(paths) {
+      await fetch(`${SUPABASE_URL}/storage/v1/object/gallery`, {
+        method: 'DELETE', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: paths }),
+      });
+    },
+  },
+  calendar: {
+    async sync(lead, { deleted = false } = {}) {
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/calendar-sync`, {
+        method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(deleted ? { lead_id: null, event_id: lead.calendar_event_id } : { lead_id: lead.id }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) return { ok: false, message: d.error || 'Google Calendar sync is not set up yet (see SETUP-ADMIN.md, step 6).' };
+      return { ok: true, message: d.action === 'synced' ? 'Added to Google Calendar.' : 'Removed from Google Calendar.', link: d.link };
+    },
+  },
+};
+
+/* =============================================================== demo */
+const DEMO_KEY = 'ff-admin-demo';
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+function demoData() {
+  let d;
+  try { d = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch { d = null; }
+  if (!d) { d = demoSeed(uid); localStorage.setItem(DEMO_KEY, JSON.stringify(d)); }
+  return d;
+}
+const demoSave = (d) => { try { localStorage.setItem(DEMO_KEY, JSON.stringify(d)); } catch { throw new Error('Demo storage is full. Clear demo data in Settings.'); } };
+const sortBy = (rows, order) => {
+  if (!order) return rows;
+  const [col, dir] = order.split('.');
+  return [...rows].sort((a, b) => ((a[col] ?? '') > (b[col] ?? '') ? 1 : (a[col] ?? '') < (b[col] ?? '') ? -1 : 0) * (dir === 'desc' ? -1 : 1));
+};
+const tick = () => new Promise((r) => setTimeout(r, 120)); // feel like a network call
+const DEMO_SESSION = 'ff-admin-demo-session';
+
+const demo = {
+  auth: {
+    async signIn(_email, password) {
+      await tick();
+      if (password !== DEMO_PASSWORD) throw new Error('Wrong password.');
+      sessionStorage.setItem(DEMO_SESSION, '1');
+    },
+    async signOut() { sessionStorage.removeItem(DEMO_SESSION); },
+    session: () => (sessionStorage.getItem(DEMO_SESSION) ? { email: 'demo@funfolio', role: 'owner' } : null),
+    async changePassword() { throw new Error('In demo mode the password lives in admin/js/config.js.'); },
+  },
+  db: {
+    async list(t, { order, eq } = {}) { await tick(); let rows = demoData()[t] || []; Object.entries(eq || {}).forEach(([k, v]) => { rows = rows.filter((r) => String(r[k]) === String(v)); }); return sortBy(rows, order); },
+    async insert(t, row) { await tick(); const d = demoData(); const r = { id: uid(), created_at: new Date().toISOString(), ...row }; (d[t] ||= []).push(r); demoSave(d); return r; },
+    async update(t, id, patch) { await tick(); const d = demoData(); const r = (d[t] || []).find((x) => x.id === id); Object.assign(r, patch, t === 'leads' ? { updated_at: new Date().toISOString() } : {}); demoSave(d); return r; },
+    async remove(t, id) {
+      await tick(); const d = demoData(); d[t] = (d[t] || []).filter((x) => x.id !== id);
+      if (t === 'leads') { d.payments = d.payments.filter((p) => p.lead_id !== id); d.assignments = (d.assignments || []).filter((j) => j.lead_id !== id); d.expenses.forEach((e) => { if (e.lead_id === id) e.lead_id = null; }); }
+      demoSave(d);
+    },
+    async getSetting(key) { return demoData().settings?.[key] ?? null; },
+    async setSetting(key, value) { const d = demoData(); (d.settings ||= {})[key] = value; demoSave(d); },
+  },
+  storage: {
+    // Demo keeps photos as data URLs in localStorage (small thumbnails only, so it does not fill up).
+    async upload(_path, blob) { return await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); }); },
+    async remove() {},
+  },
+  team: {
+    async list() { return [{ user_id: 'demo', email: 'demo@funfolio', role: 'owner', created_at: new Date().toISOString() }]; },
+    async add() { throw new Error('Team access needs live mode (Supabase). In demo mode there is one owner.'); },
+    async setRole() { throw new Error('Team access needs live mode.'); },
+    async remove() { throw new Error('Team access needs live mode.'); },
+  },
+  calendar: { async sync() { return { ok: false, message: 'Demo mode: use “Add to Google Calendar” instead. Automatic sync works once Supabase is set up.' }; } },
+};
+
+export const clearDemo = () => { localStorage.removeItem(DEMO_KEY); };
+export const { auth, db, storage, calendar, team } = MODE === 'live' ? live : demo;
+
+/** What each role may open. Mirrors the database rules in supabase/schema.sql (the real gate). */
+export const ROLE_ACCESS = {
+  owner: ['dashboard', 'leads', 'calendar', 'artists', 'money', 'website', 'settings'],
+  manager: ['dashboard', 'leads', 'calendar', 'artists', 'money', 'website', 'settings'],
+  editor: ['website', 'settings'],
+};
+export const ROLE_LABEL = { owner: 'Owner', manager: 'Manager', editor: 'Website editor' };
+export const myRole = () => auth.session()?.role || 'owner';

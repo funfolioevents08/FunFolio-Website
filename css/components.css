@@ -1,0 +1,369 @@
+/* ==========================================================
+   components.css – pills, buttons, tags, header, menu,
+   sticker, floating WhatsApp button
+   ========================================================== */
+
+/* ---------- Pill link ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s var(--ease-out);
+}
+.pill:hover { background: var(--lime); transform: translateY(-2px) rotate(-2deg); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background-color 0.25s;
+}
+.btn--primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn--primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--purple-deep); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--lime); transform: translate(-2px, -2px); }
+
+/* Header "Book Now": black pill + lime chip whose arrow rotates on hover */
+.btn-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.35rem 0.4rem 0.35rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+  justify-self: end;
+}
+.btn-book__chip {
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  transition: transform 0.45s var(--ease-out);
+}
+.btn-book__chip svg { width: 18px; height: 18px; }
+.btn-book:hover .btn-book__chip,
+.btn-book:focus-visible .btn-book__chip { transform: rotate(45deg); }
+
+/* ---------- Tilted tag (hero + founder) ---------- */
+.tag {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.15rem);
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.tag > span { display: block; }
+.tag--lime   { background: var(--lime); }
+.tag--pink   { background: var(--pink); }
+.tag--purple { background: var(--purple); color: var(--white); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding: 0.75rem var(--gutter);
+  transition: transform 0.45s var(--ease-out);
+}
+.site-header.is-hidden { transform: translateY(-110%); }
+.site-header.is-scrolled .site-header__inner {
+  background: rgba(251, 247, 240, 0.9);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.site-header__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.site-header__pills { display: flex; gap: 0.5rem; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.brand__logo { width: 44px; height: 44px; }
+.brand__word {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Mobile menu button */
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 0.6rem 0 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 700;
+  justify-self: end;
+}
+.menu-btn__lines {
+  display: grid;
+  gap: 4px;
+  place-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.menu-btn__lines span { display: block; width: 16px; height: 2.5px; border-radius: 2px; background: var(--ink); }
+
+@media (max-width: 899px) {
+  .site-header__inner { grid-template-columns: 1fr auto; }
+  .site-header__pills, .btn-book { display: none; }
+  .menu-btn { display: inline-flex; transition: padding 0.35s var(--ease-out), gap 0.35s var(--ease-out); }
+
+  /* Scroll down: the bar slides away but the three-line button stays put.
+     Scroll up: the whole bar comes back. The header itself no longer translates on phones,
+     because a transformed parent would carry the fixed button away with it. */
+  .site-header.is-hidden { transform: none; pointer-events: none; }
+  .site-header.is-hidden .menu-btn { pointer-events: auto; padding: 0.3rem; gap: 0; }
+  .site-header.is-hidden .menu-btn__label { display: none; }
+  .brand { transition: transform 0.45s var(--ease-out), opacity 0.3s; }
+  .site-header.is-hidden .brand { transform: translateY(-180%); opacity: 0; }
+  .site-header.is-hidden .site-header__inner { background: transparent; box-shadow: none; }
+  .brand__logo { width: 38px; height: 38px; }
+  .brand__word { font-size: 1.5rem; }
+}
+
+/* Laptop: on scroll-down the "Book Now" pill squeezes into its lime circle, then the arrow
+   spins and turns into three lines in the exact same spot (click = full-screen menu).
+   Scroll up reverses it. Timing: squeeze 0-0.45s, then the circle spin + arrow->lines from 0.3s. */
+.btn-book { transition: padding 0.5s var(--ease-out), gap 0.5s var(--ease-out); }
+.btn-book__text { display: inline-block; max-width: 6em; overflow: hidden; white-space: nowrap; transition: max-width 0.5s var(--ease-out), opacity 0.25s; }
+.btn-book__chip { position: relative; }
+.btn-book__chip svg { transition: transform 0.4s var(--ease-out), opacity 0.25s; }
+.btn-book__lines {
+  position: absolute; inset: 0; display: grid; gap: 4px; place-content: center; justify-items: center;
+  opacity: 0; transform: scale(0.4) rotate(-90deg);
+  transition: transform 0.4s var(--ease-out), opacity 0.25s;
+}
+.btn-book__lines span { display: block; width: 16px; height: 2.5px; border-radius: 2px; background: var(--ink); }
+
+@media (min-width: 900px) {
+  .site-header__pills, .brand { transition: transform 0.45s var(--ease-out), opacity 0.3s; }
+  .site-header.is-hidden { transform: none; pointer-events: none; }
+  .site-header.is-hidden .site-header__pills,
+  .site-header.is-hidden .brand { transform: translateY(-180%); opacity: 0; pointer-events: none; }
+  .site-header.is-hidden .site-header__inner { background: transparent; box-shadow: none; }
+
+  .site-header.is-hidden .btn-book { pointer-events: auto; padding-left: 0.4rem; gap: 0; }
+  .site-header.is-hidden .btn-book__text { max-width: 0; opacity: 0; }
+  .site-header.is-hidden .btn-book__chip,
+  .site-header.is-hidden .btn-book:hover .btn-book__chip { transform: rotate(360deg); transition: transform 0.6s var(--ease-out) 0.3s; }
+  .site-header.is-hidden .btn-book__chip svg { opacity: 0; transform: scale(0.3); transition-delay: 0.3s; }
+  .site-header.is-hidden .btn-book__lines { opacity: 1; transform: none; transition-delay: 0.38s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-book, .btn-book__text, .btn-book__chip, .btn-book__chip svg, .btn-book__lines { transition: none !important; }
+}
+
+/* ---------- Menu: translucent backdrop + compact panel (top-right) ---------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(88, 19, 248, 0.28);          /* the page stays visible behind */
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--cream);
+}
+.mobile-menu__panel {
+  position: absolute;
+  top: 0.75rem; right: var(--gutter);
+  width: min(22rem, calc(100% - 2 * var(--gutter)));
+  padding: 1.1rem 1rem 1rem;
+  border-radius: 28px;
+  background: rgba(88, 19, 248, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px -12px rgba(30, 5, 100, 0.55);
+  overflow: hidden;
+  transform-origin: top right;
+}
+.mobile-menu__label {
+  margin: 0.2rem 0 0.6rem 0.75rem;
+  font-family: var(--font-sf, system-ui);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 240, 0.7);
+}
+.mobile-menu__close {
+  position: absolute;
+  top: 0.6rem; right: 0.6rem;
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  transition: transform 0.4s var(--ease-out);
+}
+.mobile-menu__close:hover { transform: rotate(90deg); }
+.mobile-menu__close svg { width: 18px; height: 18px; }
+.mobile-menu__links { display: grid; gap: 0.15rem; position: relative; z-index: 1; padding: 0; list-style: none; }
+.mobile-menu__links a {
+  display: block;
+  padding: 0.7rem 0.75rem;
+  border-radius: 14px;
+  font-family: var(--font-sf, system-ui);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, padding-left 0.3s var(--ease-out);
+}
+.mobile-menu__links a:hover { background: rgba(255, 255, 255, 0.12); color: var(--lime); padding-left: 1rem; }
+.mobile-menu__links .mobile-menu__cta {
+  margin-top: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+.mobile-menu__links .mobile-menu__cta:hover { background: var(--white); color: var(--ink); padding-left: 1rem; }
+.mobile-menu__doodle {
+  position: absolute;
+  width: 140px;
+  right: -36px; bottom: 54px;
+  transform: rotate(-14deg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* ---------- Rotating sticker ---------- */
+.sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 9rem + 3vw, 190px);
+  aspect-ratio: 1;
+}
+.sticker__spin {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  animation: spin 18s linear infinite;
+}
+.sticker__ring-text {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 30px; /* in the 425 viewBox */
+  letter-spacing: 3px;
+  fill: var(--ink);
+}
+.sticker__label {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1rem + 1vw, 2.1rem);
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Floating WhatsApp button ---------- */
+.wa-float {
+  position: fixed;
+  right: clamp(1rem, 2vw, 1.75rem);
+  bottom: clamp(1rem, 2vw, 1.75rem);
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.3s var(--ease-out), opacity 0.4s, visibility 0.4s;
+}
+.wa-float svg { width: 30px; height: 30px; }
+.wa-float:hover { transform: translateY(-3px) rotate(-8deg); }
+html.is-loading .wa-float,
+html.menu-open .wa-float { opacity: 0; visibility: hidden; }
+
+/* ---------- Doodles ---------- */
+.doodle { position: absolute; pointer-events: none; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker__spin { animation: none; }
+  .pill, .btn, .btn-book__chip, .wa-float, .site-header { transition: none; }
+}
+
+/* Small button variant (service bubbles) */
+.btn--sm { min-height: 44px; padding: 0.55rem 1.3rem; font-size: 0.95rem; box-shadow: 3px 3px 0 var(--ink); }
+.btn--sm:hover { box-shadow: 5px 5px 0 var(--ink); }
+
+/* ---------- Audit v2: phone booking dock (next to the WhatsApp button) ---------- */
+.dock-book { display: none; }
+@media (max-width: 899px) {
+  .dock-book {
+    position: fixed; z-index: 60;
+    left: clamp(1rem, 2vw, 1.75rem); width: min(calc(100vw - 2 * clamp(1rem, 2vw, 1.75rem) - 60px - 0.6rem), 24rem);
+    bottom: clamp(1rem, 2vw, 1.75rem);
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 60px; padding: 0 1.25rem;
+    border-radius: var(--radius-pill); border: 2px solid var(--ink);
+    background: var(--purple); color: var(--white);
+    font-weight: 700; font-size: 1.05rem; text-decoration: none;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: translateY(calc(100% + 2rem)); opacity: 0; visibility: hidden;
+    transition: transform 0.45s var(--ease-out), opacity 0.3s, visibility 0s 0.45s;
+  }
+  .dock-book.is-shown { transform: none; opacity: 1; visibility: visible; transition: transform 0.45s var(--ease-out), opacity 0.3s, visibility 0s; }
+  .dock-book:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  html.menu-open .dock-book { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .dock-book { transition: none; } }

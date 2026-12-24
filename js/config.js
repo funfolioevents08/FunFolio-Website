@@ -1,0 +1,54 @@
+// Funfolio Events – business constants.
+// Edit the values in this file only. Everything else on the site reads from here.
+
+export const WHATSAPP_NUMBER = '918860136503'; // country code + number, no "+" or spaces
+export const WHATSAPP_DISPLAY = '+91 88601 36503';
+
+// Short greeting used by the floating "Chat on WhatsApp" button and footer link.
+export const WHATSAPP_GREETING = "Hi Funfolio team! 👋 I'd like to know more about your live art stalls.";
+
+// Booking message template (used by the booking form in Phase 3).
+// {placeholders} are filled in; lines whose value is empty are left out.
+export const BOOKING_TEMPLATE = [
+  "Hi Funfolio team! 👋 I'd like to enquire about booking.",
+  '',
+  '*Name:* {name}',
+  '*Service(s):* {services}',
+  '*Event date:* {date}',
+  '*Timing:* {timing}',
+  '*Venue:* {venue}',
+  '*Map link:* {maps}',
+  '*State:* {state}',
+  '*Expected guests:* {guests}',
+  '*Notes:* {notes}',
+  '',
+  'Please share availability and a quote. Thank you!',
+].join('\n');
+
+// Social links. TODO: client has not supplied these yet. Leave as '' until confirmed.
+// Empty values render as "coming soon" in the footer instead of a broken link.
+export const SOCIAL = {
+  instagram: '', // TODO: e.g. 'https://instagram.com/<handle>'
+  facebook: '',  // TODO: full Facebook page URL
+  email: '',     // TODO: e.g. 'hello@<domain>'
+};
+
+// Admin console backend (Supabase). Leave both '' and the site runs exactly as a static site:
+// content comes from this file and gallery-data.js, and enquiries go to WhatsApp only.
+// When filled (same values as admin/js/config.js, see SETUP-ADMIN.md), the site also:
+//   • shows photos, clients, testimonials and social links managed in /admin
+//   • saves each booking-form enquiry so it appears in the admin "Enquiries" list.
+// The anon key is meant to be public; the database rules (supabase/schema.sql) limit what it can do.
+export const SUPABASE_URL = '';      // e.g. 'https://abcdefgh.supabase.co'
+export const SUPABASE_ANON_KEY = ''; // Project settings → API → anon public key
+
+/** Build a wa.me link with an optional pre-filled message. */
+export function waLink(text = '') {
+  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+// Testimonials. TODO: client has not supplied any real quotes yet, so this is empty and the whole
+// testimonials section stays hidden (data-live="false"). Never add invented quotes here.
+// Shape: { quote: '...', name: 'First name or company', event: 'Wedding, Jaipur' }
+export const TESTIMONIALS = [];

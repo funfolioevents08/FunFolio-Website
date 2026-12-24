@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FBF7F0">
+  <title>Funfolio admin</title>
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Sign-in -->
+  <main class="login" id="login" hidden>
+    <form class="login__card" id="login-form" novalidate>
+      <img class="login__logo" src="../assets/logo.svg" alt="" width="64" height="64">
+      <h1>Funfolio admin</h1>
+      <p class="login__mode" id="login-mode"></p>
+      <label class="field" id="email-field"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Password</span>
+        <span class="pw"><input name="password" type="password" autocomplete="current-password" required><button class="icon-btn" type="button" data-pw-toggle aria-label="Show password"></button></span>
+      </label>
+      <p class="login__err" id="login-err" role="alert"></p>
+      <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+      <a class="login__back" href="../">Back to the website</a>
+    </form>
+  </main>
+
+  <!-- App shell -->
+  <div class="shell" id="app" hidden>
+    <nav class="side" aria-label="Admin">
+      <a class="side__brand" href="#/dashboard"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>Funfolio</span></a>
+      <ul class="side__nav" id="nav"></ul>
+      <div class="side__foot">
+        <span class="side__mode" id="mode-badge"></span>
+        <button class="side__out" type="button" id="sign-out"></button>
+      </div>
+    </nav>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <div class="drawer" id="drawer" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

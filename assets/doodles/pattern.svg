@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <!-- Original Funfolio doodle tile for the footer. Faint cream strokes on purple. -->
+  <g fill="none" stroke="#FBF7F0" stroke-opacity="0.12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 60c3-10 6-16 10-19 4 3 7 9 10 19-10-2-16-2-20 0zM40 41v-8"/>
+    <path d="M200 40c2 10 4 15 18 18-14 3-16 8-18 18-2-10-4-15-18-18 14-3 16-8 18-18z"/>
+    <path d="M300 110c8-14 16-14 21 0s13 14 21 0"/>
+    <path d="M70 170c10-20 34-20 30 0-4 18-30 10-20-6 10-14 40-8 50 6"/>
+    <circle cx="250" cy="200" r="16"/>
+    <circle cx="245" cy="196" r="4" fill="#FBF7F0" fill-opacity="0.12" stroke="none"/>
+    <circle cx="258" cy="196" r="4" fill="#FBF7F0" fill-opacity="0.12" stroke="none"/>
+    <path d="M30 290c18-6 30-6 42 0M30 304c18-6 30-6 42 0"/>
+    <path d="M170 300l-14 16m14-16l14 16m-14-16v-24"/>
+    <path d="M320 300c-6-10 2-20 10-14 8-6 16 4 10 14l-10 10z"/>
+    <path d="M140 110l6 6m0-6l-6 6"/>
+    <path d="M330 30l6 6m0-6l-6 6"/>
+    <path d="M110 240l6 6m0-6l-6 6"/>
+  </g>
+</svg>

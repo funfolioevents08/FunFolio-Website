@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funfolio Events – Live art stalls for weddings, parties and corporate events</title>
+  <meta name="description" content="Funfolio Events brings live caricatures, doodle art, calligraphy, glitter and gem bars and live wedding paintings to events across India. Quote on request.">
+  <meta name="theme-color" content="#5813F8">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <meta name="robots" content="index, follow">
+  <!-- TODO (after the domain exists): add <link rel="canonical" href="https://YOUR-DOMAIN/"> and make og:image / og:url absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Funfolio Events">
+  <meta property="og:title" content="Funfolio Events – Live art stalls for weddings, parties and corporate events">
+  <meta property="og:description" content="Live caricatures, doodle art, calligraphy, glitter and gem bars and live wedding paintings at events across India.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Funfolio Events logo on a purple background">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Funfolio Events – Live art stalls across India">
+  <meta name="twitter:description" content="Live caricatures, doodles, calligraphy, glitter and gem bars and wedding paintings made in front of your guests.">
+  <meta name="twitter:image" content="assets/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Funfolio Events",
+    "description": "Live art stalls for weddings, birthdays, corporate events and kids' parties: live caricatures, live doodle art, copper plate calligraphy, live calligraphy, glitter and gem bar, and live wedding paintings.",
+    "telephone": "+918860136503",
+    "areaServed": { "@type": "Country", "name": "India" },
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Caricature Art" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Doodle Art" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Copper Plate Calligraphy" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Calligraphy" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Glitter and Gem Bar" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Live Wedding Paintings" } }
+    ]
+  }
+  </script>
+
+  <!-- Above-the-fold fonts (self-hosted) -->
+  <link rel="preload" href="assets/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Decide before first paint whether the intro loader runs (once per session, JS only). -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js');
+      d.classList.add('js');
+      var seen = false;
+      try { seen = sessionStorage.getItem('ff-intro-seen') === '1'; } catch (e) {}
+      if (/[?&]intro=1\b/.test(location.search)) seen = false; // testing override: always play the intro
+      d.classList.add(seen ? 'intro-skip' : 'is-loading');
+      // Failsafe: if main.js never boots (script blocked or failed), never leave the visitor behind the loader.
+      setTimeout(function () {
+        if (!window.__ffBooted) { d.classList.remove('is-loading'); d.classList.add('intro-skip'); }
+      }, 5000);
+    })();
+  </script>
+  <!-- Critical CSS: the intro loader paints from the very first frame, before any stylesheet or script arrives. -->
+  <style id="critical">
+    @font-face { font-family: 'Anton'; src: url('assets/fonts/anton-latin-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    html { background: #FBF7F0; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .loader { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: #FBF7F0; }
+    html.intro-skip .loader { display: none; }
+    .loader__stage { display: flex; flex-direction: column; align-items: center; gap: clamp(0.75rem, 2vh, 1.5rem); }
+    .loader__mark { width: clamp(170px, 22vw, 340px); aspect-ratio: 1; }
+    .loader__svg { width: 100%; height: 100%; overflow: visible; }
+    /* The outline is drawn with pathLength="1" (dash lengths 0..1 on every device), and a normal scaling stroke:
+       --sw is set by the inline intro script so the stroke is 13px at a 1918px viewport (0.68vw), never under 8px. */
+    .loader__outline { fill: none; stroke: #5813F8; stroke-width: var(--sw, 22px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }
+    .loader__fill { opacity: 0; }
+    .loader__body, .loader__eye { transform-box: fill-box; transform-origin: 50% 50%; }
+    .loader__stage { transform-origin: 50% 100%; }
+    .loader__word { display: flex; overflow: hidden; padding: 0 0.04em; font-family: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-size: clamp(3.25rem, 2rem + 6vw, 8rem); line-height: 1.02; color: #2E2E2E; }
+    .loader__word .ch { display: inline-block; transform: translateY(110%); }
+    .loader__skip { position: absolute; right: clamp(1rem, 4vw, 2.5rem); bottom: clamp(1rem, 4vw, 2.5rem); min-height: 44px; padding: 0.5rem 1.1rem; border: 2px solid #2E2E2E; border-radius: 999px; font: 600 0.9rem/1 'DM Sans', system-ui, sans-serif; color: #2E2E2E; background: transparent; }
+    .loader__skip:hover { background: #C1FF72; }
+    html.is-loading, html.is-loading body { overflow: hidden; }
+  </style>
+  <noscript><style>.loader { display: none !important; }</style></noscript>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/photos.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/peekaboo.css">
+  <link rel="stylesheet" href="css/sf.css">
+</head>
+<body>
+  <!-- Shared SVG defs: the logo shape is defined once and reused by the loader, header, founder mask and stickers. -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <!-- 12-lobe scalloped outline traced from assets/logo.png (425×425 space). -->
+      <path id="ff-shape" pathLength="1" d="M212.00 17.49C214.13 17.49 216.24 17.20 218.39 16.72C220.55 16.24 222.72 15.45 224.94 14.63C227.16 13.81 229.42 12.75 231.72 11.80C234.02 10.85 236.37 9.80 238.73 8.95C241.09 8.10 243.50 7.29 245.89 6.72C248.28 6.15 250.70 5.72 253.07 5.52C255.45 5.32 257.82 5.32 260.14 5.52C262.47 5.72 264.77 6.13 267.00 6.73C269.24 7.33 271.43 8.13 273.54 9.11C275.66 10.10 277.71 11.29 279.67 12.65C281.63 14.01 283.50 15.59 285.29 17.28C287.07 18.97 288.75 20.87 290.37 22.79C292.00 24.70 293.51 26.79 295.02 28.76C296.54 30.73 297.97 32.79 299.48 34.61C300.99 36.43 302.47 38.20 304.10 39.69C305.73 41.18 307.41 42.48 309.25 43.55C311.10 44.62 313.07 45.41 315.18 46.08C317.28 46.75 319.55 47.14 321.89 47.54C324.22 47.94 326.71 48.15 329.18 48.48C331.64 48.81 334.21 49.07 336.68 49.52C339.14 49.97 341.64 50.47 343.99 51.17C346.35 51.87 348.65 52.71 350.81 53.72C352.96 54.74 355.02 55.92 356.93 57.26C358.84 58.59 360.63 60.10 362.27 61.73C363.90 63.37 365.41 65.16 366.74 67.07C368.08 68.98 369.26 71.04 370.28 73.19C371.29 75.35 372.13 77.65 372.83 80.01C373.53 82.36 374.03 84.86 374.48 87.32C374.93 89.79 375.19 92.36 375.52 94.82C375.85 97.29 376.06 99.78 376.46 102.11C376.86 104.45 377.25 106.72 377.92 108.82C378.59 110.93 379.38 112.90 380.45 114.75C381.52 116.59 382.82 118.27 384.31 119.90C385.80 121.53 387.57 123.01 389.39 124.52C391.21 126.03 393.27 127.46 395.24 128.98C397.21 130.49 399.30 132.00 401.21 133.63C403.13 135.25 405.03 136.93 406.72 138.71C408.41 140.50 409.99 142.37 411.35 144.33C412.71 146.29 413.90 148.34 414.89 150.46C415.87 152.57 416.67 154.76 417.27 157.00C417.87 159.23 418.28 161.53 418.48 163.86C418.68 166.18 418.68 168.55 418.48 170.93C418.28 173.30 417.85 175.72 417.28 178.11C416.71 180.50 415.90 182.91 415.05 185.27C414.20 187.63 413.15 189.98 412.20 192.28C411.25 194.58 410.19 196.84 409.37 199.06C408.55 201.28 407.76 203.45 407.28 205.61C406.80 207.76 406.51 209.87 406.51 212.00C406.51 214.13 406.80 216.24 407.28 218.39C407.76 220.55 408.55 222.72 409.37 224.94C410.19 227.16 411.25 229.42 412.20 231.72C413.15 234.02 414.20 236.37 415.05 238.73C415.90 241.09 416.71 243.50 417.28 245.89C417.85 248.28 418.28 250.70 418.48 253.07C418.68 255.45 418.68 257.82 418.48 260.14C418.28 262.47 417.87 264.77 417.27 267.00C416.67 269.24 415.87 271.43 414.89 273.54C413.90 275.66 412.71 277.71 411.35 279.67C409.99 281.63 408.41 283.50 406.72 285.29C405.03 287.07 403.13 288.75 401.21 290.37C399.30 292.00 397.21 293.51 395.24 295.02C393.27 296.54 391.21 297.97 389.39 299.48C387.57 300.99 385.80 302.47 384.31 304.10C382.82 305.73 381.52 307.41 380.45 309.25C379.38 311.10 378.59 313.07 377.92 315.18C377.25 317.28 376.86 319.55 376.46 321.89C376.06 324.22 375.85 326.71 375.52 329.18C375.19 331.64 374.93 334.21 374.48 336.68C374.03 339.14 373.53 341.64 372.83 343.99C372.13 346.35 371.29 348.65 370.28 350.81C369.26 352.96 368.08 355.02 366.74 356.93C365.41 358.84 363.90 360.63 362.27 362.27C360.63 363.90 358.84 365.41 356.93 366.74C355.02 368.08 352.96 369.26 350.81 370.28C348.65 371.29 346.35 372.13 343.99 372.83C341.64 373.53 339.14 374.03 336.68 374.48C334.21 374.93 331.64 375.19 329.18 375.52C326.71 375.85 324.22 376.06 321.89 376.46C319.55 376.86 317.28 377.25 315.18 377.92C313.07 378.59 311.10 379.38 309.25 380.45C307.41 381.52 305.73 382.82 304.10 384.31C302.47 385.80 300.99 387.57 299.48 389.39C297.97 391.21 296.54 393.27 295.02 395.24C293.51 397.21 292.00 399.30 290.37 401.21C288.75 403.13 287.07 405.03 285.29 406.72C283.50 408.41 281.63 409.99 279.67 411.35C277.71 412.71 275.66 413.90 273.54 414.89C271.43 415.87 269.24 416.67 267.00 417.27C264.77 417.87 262.47 418.28 260.14 418.48C257.82 418.68 255.45 418.68 253.07 418.48C250.70 418.28 248.28 417.85 245.89 417.28C243.50 416.71 241.09 415.90 238.73 415.05C236.37 414.20 234.02 413.15 231.72 412.20C229.42 411.25 227.16 410.19 224.94 409.37C222.72 408.55 220.55 407.76 218.39 407.28C216.24 406.80 214.13 406.51 212.00 406.51C209.87 406.51 207.76 406.80 205.61 407.28C203.45 407.76 201.28 408.55 199.06 409.37C196.84 410.19 194.58 411.25 192.28 412.20C189.98 413.15 187.63 414.20 185.27 415.05C182.91 415.90 180.50 416.71 178.11 417.28C175.72 417.85 173.30 418.28 170.93 418.48C168.55 418.68 166.18 418.68 163.86 418.48C161.53 418.28 159.23 417.87 157.00 417.27C154.76 416.67 152.57 415.87 150.46 414.89C148.34 413.90 146.29 412.71 144.33 411.35C142.37 409.99 140.50 408.41 138.71 406.72C136.93 405.03 135.25 403.13 133.63 401.21C132.00 399.30 130.49 397.21 128.98 395.24C127.46 393.27 126.03 391.21 124.52 389.39C123.01 387.57 121.53 385.80 119.90 384.31C118.27 382.82 116.59 381.52 114.75 380.45C112.90 379.38 110.93 378.59 108.82 377.92C106.72 377.25 104.45 376.86 102.11 376.46C99.78 376.06 97.29 375.85 94.82 375.52C92.36 375.19 89.79 374.93 87.32 374.48C84.86 374.03 82.36 373.53 80.01 372.83C77.65 372.13 75.35 371.29 73.19 370.28C71.04 369.26 68.98 368.08 67.07 366.74C65.16 365.41 63.37 363.90 61.73 362.27C60.10 360.63 58.59 358.84 57.26 356.93C55.92 355.02 54.74 352.96 53.72 350.81C52.71 348.65 51.87 346.35 51.17 343.99C50.47 341.64 49.97 339.14 49.52 336.68C49.07 334.21 48.81 331.64 48.48 329.18C48.15 326.71 47.94 324.22 47.54 321.89C47.14 319.55 46.75 317.28 46.08 315.18C45.41 313.07 44.62 311.10 43.55 309.25C42.48 307.41 41.18 305.73 39.69 304.10C38.20 302.47 36.43 300.99 34.61 299.48C32.79 297.97 30.73 296.54 28.76 295.02C26.79 293.51 24.70 292.00 22.79 290.37C20.87 288.75 18.97 287.07 17.28 285.29C15.59 283.50 14.01 281.63 12.65 279.67C11.29 277.71 10.10 275.66 9.11 273.54C8.13 271.43 7.33 269.24 6.73 267.00C6.13 264.77 5.72 262.47 5.52 260.14C5.32 257.82 5.32 255.45 5.52 253.07C5.72 250.70 6.15 248.28 6.72 245.89C7.29 243.50 8.10 241.09 8.95 238.73C9.80 236.37 10.85 234.02 11.80 231.72C12.75 229.42 13.81 227.16 14.63 224.94C15.45 222.72 16.24 220.55 16.72 218.39C17.20 216.24 17.49 214.13 17.49 212.00C17.49 209.87 17.20 207.76 16.72 205.61C16.24 203.45 15.45 201.28 14.63 199.06C13.81 196.84 12.75 194.58 11.80 192.28C10.85 189.98 9.80 187.63 8.95 185.27C8.10 182.91 7.29 180.50 6.72 178.11C6.15 175.72 5.72 173.30 5.52 170.93C5.32 168.55 5.32 166.18 5.52 163.86C5.72 161.53 6.13 159.23 6.73 157.00C7.33 154.76 8.13 152.57 9.11 150.46C10.10 148.34 11.29 146.29 12.65 144.33C14.01 142.37 15.59 140.50 17.28 138.71C18.97 136.93 20.87 135.25 22.79 133.63C24.70 132.00 26.79 130.49 28.76 128.98C30.73 127.46 32.79 126.03 34.61 124.52C36.43 123.01 38.20 121.53 39.69 119.90C41.18 118.27 42.48 116.59 43.55 114.75C44.62 112.90 45.41 110.93 46.08 108.82C46.75 106.72 47.14 104.45 47.54 102.11C47.94 99.78 48.15 97.29 48.48 94.82C48.81 92.36 49.07 89.79 49.52 87.32C49.97 84.86 50.47 82.36 51.17 80.01C51.87 77.65 52.71 75.35 53.72 73.19C54.74 71.04 55.92 68.98 57.26 67.07C58.59 65.16 60.10 63.37 61.73 61.73C63.37 60.10 65.16 58.59 67.07 57.26C68.98 55.92 71.04 54.74 73.19 53.72C75.35 52.71 77.65 51.87 80.01 51.17C82.36 50.47 84.86 49.97 87.32 49.52C89.79 49.07 92.36 48.81 94.82 48.48C97.29 48.15 99.78 47.94 102.11 47.54C104.45 47.14 106.72 46.75 108.82 46.08C110.93 45.41 112.90 44.62 114.75 43.55C116.59 42.48 118.27 41.18 119.90 39.69C121.53 38.20 123.01 36.43 124.52 34.61C126.03 32.79 127.46 30.73 128.98 28.76C130.49 26.79 132.00 24.70 133.63 22.79C135.25 20.87 136.93 18.97 138.71 17.28C140.50 15.59 142.37 14.01 144.33 12.65C146.29 11.29 148.34 10.10 150.46 9.11C152.57 8.13 154.76 7.33 157.00 6.73C159.23 6.13 161.53 5.72 163.86 5.52C166.18 5.32 168.55 5.32 170.93 5.52C173.30 5.72 175.72 6.15 178.11 6.72C180.50 7.29 182.91 8.10 185.27 8.95C187.63 9.80 189.98 10.85 192.28 11.80C194.58 12.75 196.84 13.81 199.06 14.63C201.28 15.45 203.45 16.24 205.61 16.72C207.76 17.20 209.87 17.49 212.00 17.49Z"/>
+      <!-- Slight upward arc for the marquee band (edges are inked via drop-shadow in CSS). -->
+      <clipPath id="marquee-clip" clipPathUnits="objectBoundingBox"><path d="M0 .2Q.5 -.2 1 .2L1 1Q.5 .62 0 1Z"/></clipPath>
+      <clipPath id="ff-clip" clipPathUnits="objectBoundingBox">
+        <use href="#ff-shape" transform="scale(0.0023529)"/>
+      </clipPath>
+      <symbol id="ff-face" viewBox="0 0 425 425">
+        <circle cx="132.5" cy="166.95" r="76.2" fill="#C1FF72"/>
+        <circle cx="290.05" cy="166.95" r="76.2" fill="#C1FF72"/>
+        <ellipse cx="178.86" cy="150.01" rx="22.4" ry="40.7" transform="rotate(-19 178.86 150.01)" fill="#2E2E2E"/>
+        <ellipse cx="336.62" cy="150.01" rx="22.4" ry="40.7" transform="rotate(-19 336.62 150.01)" fill="#2E2E2E"/>
+      </symbol>
+      <symbol id="ff-logo" viewBox="0 0 425 425">
+        <use href="#ff-shape" fill="#5813F8"/>
+        <use href="#ff-face"/>
+      </symbol>
+      <symbol id="icon-caricature" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 18c21-1 36 14 36 33 1 22-14 38-35 38-20 0-35-15-35-36 0-19 13-34 34-35z" fill="#FFFFFF"/><path d="M27 40c-1-14 10-25 24-27 13-2 24 3 31 11 4-6 12-6 15-1-6 1-9 4-10 8-9-6-24-8-36-4-9 3-17 8-24 13z" fill="#2E2E2E"/><ellipse cx="45" cy="47" rx="4" ry="6" fill="#2E2E2E" stroke="none"/><ellipse cx="68" cy="46" rx="4" ry="6" fill="#2E2E2E" stroke="none"/><path d="M57 50c-9 8-13 17-8 21 4 3 11 1 14-2" fill="#FF8FC7"/><path d="M40 74c9 7 21 7 29-1" fill="none"/><g transform="rotate(-38 88 92)"><rect x="58" y="85" width="44" height="14" rx="2" fill="#C1FF72"/><path d="M102 85l16 7-16 7z" fill="#FBF7F0"/><path d="M113 90l5 2-5 2z" fill="#2E2E2E"/><rect x="48" y="85" width="10" height="14" rx="3" fill="#FF8FC7"/><path d="M60 92h40" fill="none" stroke-width="2.5"/></g></g></symbol><symbol id="icon-doodle" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M64 10c5 11 8 20 12 26 11 1 21 1 31 4-8 7-15 13-21 20 3 11 5 21 5 31-10-5-18-10-27-14-9 5-17 10-28 14 2-11 4-20 7-30-7-7-14-13-22-21 11-2 21-3 31-4 4-8 7-17 12-26z" fill="#C1FF72"/><circle cx="56" cy="52" r="3.2" fill="#2E2E2E" stroke="none"/><circle cx="72" cy="52" r="3.2" fill="#2E2E2E" stroke="none"/><path d="M55 62c5 6 13 6 18 0" fill="none"/><path d="M12 108c6-9 11 1 17-7s11 1 17-7" fill="none" stroke="#5813F8" stroke-width="5"/><path d="M100 96l8 6m-2-14l10 0m-26 16l2 10" fill="none"/></g></symbol><symbol id="icon-copperplate" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(32 60 56)"><rect x="44" y="4" width="32" height="20" rx="4" fill="#C1FF72"/><path d="M44 24h32v12c0 12-5 20-9 30l-7 32-7-32c-4-10-9-18-9-30z" fill="#5813F8"/><circle cx="60" cy="56" r="4.5" fill="#FBF7F0"/><path d="M60 61v34" fill="none" stroke="#FBF7F0" stroke-width="3"/><path d="M50 30c2 8 3 14 5 20" fill="none" stroke="#FBF7F0" stroke-width="2.5" stroke-opacity=".7"/></g><path d="M8 104c12-12 24-14 30-6 5 7-4 12-8 6-4-7 8-14 22-12 16 2 26 12 42 8 8-2 14-7 18-12" fill="none" stroke-width="3.5"/></g></symbol><symbol id="icon-calligraphy" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 98c10-18 24-28 30-22 6 7-8 22-16 18-8-5 10-22 26-24 12-1 12 12 24 12 8 0 14-6 18-12" fill="none" stroke="#5813F8" stroke-width="6"/><g transform="rotate(38 74 50)"><rect x="64" y="0" width="22" height="62" rx="7" fill="#FF8FC7"/><rect x="64" y="62" width="22" height="10" fill="#C1FF72"/><path d="M66 72h18c0 14-4 24-9 34-5-10-9-20-9-34z" fill="#2E2E2E"/><path d="M71 8v40" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity=".8"/></g></g></symbol><symbol id="icon-glitter" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="24" width="48" height="16" rx="4" fill="#5813F8"/><path d="M30 42h56v48c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="#FFFFFF"/><path d="M30 66c10-4 18 4 28 0s18-4 28 0v24c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="#EDE6FF" stroke="none"/><path d="M30 42h56v48c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="none"/><path d="M44 78l6-7 6 7-6 9z" fill="#FF8FC7" stroke-width="3"/><path d="M62 86l7-8 7 8-7 10z" fill="#C1FF72" stroke-width="3"/><path d="M52 94l5-5 5 5-5 6z" fill="#5813F8" stroke-width="3"/><g fill="#2E2E2E" stroke="none"><circle cx="42" cy="58" r="2"/><circle cx="58" cy="52" r="2"/><circle cx="72" cy="60" r="2"/><circle cx="66" cy="72" r="1.8"/></g><path d="M98 6c2 8 4 11 12 13-8 2-10 5-12 13-2-8-4-11-12-13 8-2 10-5 12-13z" fill="#C1FF72" stroke-width="3"/><path d="M18 14c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z" fill="#FF8FC7" stroke-width="3"/><path d="M100 46l6-3m-6 12h8" fill="none" stroke-width="3"/></g></symbol><symbol id="icon-painting" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M58 14c30-1 52 17 52 40 0 15-11 20-22 17-8-2-14 4-10 12 5 10-3 19-17 19-30 1-53-19-53-45 0-25 21-42 50-43z" fill="#FBF7F0"/><circle cx="84" cy="60" r="7" fill="#EDE6FF"/><circle cx="36" cy="44" r="8" fill="#5813F8"/><circle cx="58" cy="30" r="8" fill="#C1FF72"/><circle cx="84" cy="34" r="7" fill="#FF8FC7"/><circle cx="32" cy="70" r="7" fill="#2E2E2E"/><g transform="rotate(-45 70 88)"><rect x="44" y="84" width="46" height="8" rx="4" fill="#5813F8"/><rect x="90" y="83" width="10" height="10" fill="#C1FF72"/><path d="M100 83c8 0 14 3 16 5-2 2-8 5-16 5z" fill="#FF8FC7"/></g></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ Intro loader (§6) ============ -->
+  <div class="loader" id="loader">
+    <div class="loader__stage" aria-hidden="true">
+      <div class="loader__mark" data-loader-mark>
+        <svg class="loader__svg" viewBox="-20 -20 465 465">
+          <g class="loader__fill" data-loader-fill>
+            <use class="loader__body" data-loader-body href="#ff-shape" fill="#5813F8"/>
+            <!-- face inlined (not <use href="#ff-face">) so each eye can pop and blink on its own -->
+            <g class="loader__eye" data-loader-eye><circle cx="132.5" cy="166.95" r="76.2" fill="#C1FF72"/><ellipse class="loader__pupil" cx="178.86" cy="150.01" rx="22.4" ry="40.7" transform="rotate(-19 178.86 150.01)" fill="#2E2E2E"/></g>
+            <g class="loader__eye" data-loader-eye><circle cx="290.05" cy="166.95" r="76.2" fill="#C1FF72"/><ellipse class="loader__pupil" cx="336.62" cy="150.01" rx="22.4" ry="40.7" transform="rotate(-19 336.62 150.01)" fill="#2E2E2E"/></g>
+          </g>
+          <use class="loader__outline" data-loader-outline href="#ff-shape"/>
+        </svg>
+      </div>
+      <p class="loader__word" data-loader-word><span class="ch">F</span><span class="ch">u</span><span class="ch">n</span><span class="ch">f</span><span class="ch">o</span><span class="ch">l</span><span class="ch">i</span><span class="ch">o</span></p>
+    </div>
+    <button class="loader__skip" type="button" data-loader-skip>Skip intro</button>
+  </div>
+  <!-- Intro timeline (plan §6). Inline + Web Animations API on purpose: it starts as soon as the loader's own markup,
+       the fonts and two frames are ready, with no dependency on the JS bundle, so the outline draw can never finish unseen.
+       The big boot (main.js) is held back until the draw ends, because dash drawing runs on the main thread. -->
+  <script>
+  (function () {
+    var root = document.documentElement, loader = document.getElementById('loader');
+    if (!loader || root.classList.contains('intro-skip')) { window.__ffRevealed = window.__ffDrawn = true; return; }
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stage = loader.querySelector('.loader__stage'), mark = loader.querySelector('[data-loader-mark]');
+    var outline = loader.querySelector('[data-loader-outline]'), fill = loader.querySelector('[data-loader-fill]');
+    var word = loader.querySelector('[data-loader-word]'), chars = [].slice.call(word.children);
+    var skipBtn = loader.querySelector('[data-loader-skip]');
+    var anims = [], started = false, done = false;
+
+    function signal(name) { window[name] = true; window.dispatchEvent(new Event('ff:' + name.slice(4).toLowerCase())); }
+    function finish() {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('ff-intro-seen', '1'); } catch (e) {}
+      if (!window.__ffDrawn) signal('__ffDrawn');
+      if (!window.__ffRevealed) signal('__ffRevealed');
+      var hadFocus = loader.contains(document.activeElement);
+      root.classList.remove('is-loading'); root.classList.add('intro-skip');
+      window.removeEventListener('keydown', onKey);
+      loader.remove();
+      if (hadFocus) { var m = document.getElementById('main'); m && m.focus && m.focus({ preventScroll: true }); }
+    }
+    function onKey(e) { if (e.key === 'Escape') skip(); }
+    window.addEventListener('keydown', onKey);
+    skipBtn && skipBtn.addEventListener('click', skip, { once: true });
+
+    // Skip: jump to the final logo pose, announce the draw/reveal, then play a quicker exit wipe.
+    function skip() {
+      if (done || !started) { if (!started) { startNow = true; } return; }
+      anims.forEach(function (a) { if (a !== exit) a.finish(); });
+      exit && exit.cancel();
+      if (!window.__ffDrawn) signal('__ffDrawn');
+      if (!window.__ffRevealed) signal('__ffRevealed');
+      loader.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 500, easing: 'cubic-bezier(0.645,0.045,0.355,1)', fill: 'forwards' }).onfinish = finish;
+    }
+    var exit = null, startNow = false;
+
+    function run() {
+      started = true;
+      if (reduce) {                      // no draw: show the finished logo, then a quick fade
+        outline.style.strokeDashoffset = 0; fill.style.opacity = 1; chars.forEach(function (c) { c.style.transform = 'none'; });
+        signal('__ffDrawn');
+        setTimeout(function () { signal('__ffRevealed'); loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = finish; }, 600);
+        return;
+      }
+      // Stroke width in SVG units so it is ~0.68vw on screen (13px at 1918px), min 8px, max 14px.
+      var scale = mark.getBoundingClientRect().width / 465;
+      var px = Math.max(8, Math.min(14, innerWidth * 0.0068));
+      loader.style.setProperty('--sw', (px / scale).toFixed(2));
+      var lift = (word.offsetHeight + (parseFloat(getComputedStyle(stage).rowGap) || 0)) / 2;
+      var body = loader.querySelector('[data-loader-body]'), eyes = [].slice.call(loader.querySelectorAll('[data-loader-eye]'));
+      // Beats (ms): draw → logo floods in → eyes pop → double blink → mark rises + word → squash, stretch, shoot up.
+      var T = { draw: 1150, fill: 420, eyes: 300, blink: 150 };
+      var tFill  = T.draw + 80;                          // purple body grows out from the middle of the outline
+      var tEyes  = tFill + 260;                          // eyes pop in as the fill lands
+      var tBlink = tEyes + T.eyes + 180;                 // first blink; the second follows 230 ms later
+      var tLift  = tBlink + 230 + T.blink + 120;         // mark glides up to make room for the word
+      var tWord  = tLift + 120;
+      var tSquash = tWord + 7 * 40 + 320 + 380;          // hold after the last letter, then anticipation squash
+      var tExit  = tSquash + 140;
+      function a(el, kf, o) { var an = el.animate(kf, Object.assign({ fill: 'both' }, o)); anims.push(an); return an; }
+      fill.style.opacity = 1;                            // children carry their own start states from here on
+      // 1 · the outline draws itself (dash 1 → 0 on a pathLength=1 path); the mark waits dead centre (shifted down by `lift`)
+      a(outline, [{ strokeDashoffset: 1.02 }, { strokeDashoffset: 0 }], { duration: T.draw, easing: 'cubic-bezier(0.455,0.03,0.515,0.955)' });
+      a(mark, [{ transform: 'translateY(' + lift + 'px)' }, { transform: 'translateY(' + lift + 'px)' }], { duration: tLift, fill: 'backwards' });
+      // 2 · logo fills in: purple body swells out from the centre with a little overshoot
+      a(body, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }], { delay: tFill, duration: T.fill, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+      // 3 · eyes pop, then blink twice (fast close, slightly slower open)
+      eyes.forEach(function (e, i) {
+        a(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: 0.65 }, { transform: 'scale(1)' }], { delay: tEyes + i * 70, duration: T.eyes, easing: 'cubic-bezier(0.34,1.56,0.64,1)', composite: 'replace' });
+        [tBlink, tBlink + 230].forEach(function (t) {
+          a(e, [{ transform: 'scale(1,1)' }, { transform: 'scale(1.06,0.08)', offset: 0.4 }, { transform: 'scale(1,1)' }], { delay: t, duration: T.blink, easing: 'ease-in-out', fill: 'none' });
+        });
+      });
+      // 4 · mark glides up to its resting place while the letters rise out of the mask
+      a(mark, [{ transform: 'translateY(' + lift + 'px)' }, { transform: 'translateY(0)' }], { delay: tLift, duration: 460, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+      chars.forEach(function (c, i) { a(c, [{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }], { delay: tWord + i * 40, duration: 320, easing: 'cubic-bezier(0.215,0.61,0.355,1)' }); });
+      // 5 · squash (anticipation), then stretch tall while the whole loader shoots up and away
+      a(stage, [{ transform: 'scale(1,1)' }, { transform: 'scale(1.08,0.9)', offset: 0.18 }, { transform: 'scale(0.88,1.28)', offset: 0.55 }, { transform: 'scale(0.82,1.4)' }], { delay: tSquash, duration: 720, easing: 'cubic-bezier(0.5,0,0.3,1)' });
+      exit = a(loader, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { delay: tExit, duration: 620, easing: 'cubic-bezier(0.7,0,0.2,1)' });
+      // Heavy boot (main.js) waits until the blinks are over: SVG-child transforms run on the main thread.
+      setTimeout(function () { if (!window.__ffDrawn) signal('__ffDrawn'); }, tLift);
+      setTimeout(function () { if (!window.__ffRevealed) signal('__ffRevealed'); }, tExit);
+      exit.onfinish = finish;
+      if (startNow) skip();
+    }
+
+    // Start only when the fonts are in (capped at 1 s) and two frames have painted the loader, so the draw is seen.
+    var fontsReady = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1000); })]) : Promise.resolve();
+    fontsReady.then(function () { requestAnimationFrame(function () { requestAnimationFrame(run); }); });
+  })();
+  </script>
+
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header (§7.1) ============ -->
+  <header class="site-header" data-header>
+    <nav class="site-header__inner" aria-label="Main">
+      <ul class="site-header__pills">
+        <li><a class="pill" href="#services">Services</a></li>
+        <li><a class="pill" href="#gallery">Gallery</a></li>
+        <li><a class="pill" href="#about">About</a></li>
+        <li><a class="pill" href="#faq">FAQ</a></li>
+      </ul>
+
+      <a class="brand" href="#top" aria-label="Funfolio Events – home">
+        <svg class="brand__logo" viewBox="0 0 425 425" aria-hidden="true"><use href="#ff-logo"/></svg>
+        <span class="brand__word">Funfolio</span>
+      </a>
+
+      <a class="btn-book" href="#book">
+        <span class="btn-book__text">Book Now</span>
+        <span class="btn-book__chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="btn-book__lines"><span></span><span></span><span></span></span>
+        </span>
+      </a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        <span class="menu-btn__label">Menu</span>
+        <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Menu: translucent backdrop + a compact panel (opened by the three-line button) -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+    <div class="mobile-menu__panel" data-menu-panel>
+      <button class="mobile-menu__close" type="button" data-menu-close>
+        <span class="visually-hidden">Close menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <p class="mobile-menu__label">Menu</p>
+      <ul class="mobile-menu__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="mobile-menu__cta" href="#book">Book Now</a></li>
+      </ul>
+      <svg class="mobile-menu__doodle" viewBox="0 0 425 425" aria-hidden="true"><use href="#ff-logo"/></svg>
+    </div>
+  </div>
+
+  <!-- .page spans hero → footer so the scroll line can run through everything. -->
+  <div class="page" data-page>
+  <svg class="scroll-line" data-scroll-line aria-hidden="true" focusable="false">
+    <g class="scroll-line__ghost" data-line-ghost></g>
+    <g class="scroll-line__draw" data-line-draw></g>
+    <g class="scroll-line__dot" data-line-dot>
+      <circle r="15" fill="#C1FF72" stroke="#2E2E2E" stroke-width="4"/>
+      <g data-line-eyes><ellipse cx="-4" cy="-3" rx="2.6" ry="4" fill="#2E2E2E"/><ellipse cx="5" cy="-3" rx="2.6" ry="4" fill="#2E2E2E"/></g>
+    </g>
+  </svg>
+  <main id="main" tabindex="-1">
+    <!-- ============ Hero (§7.2) ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- Loose hand-drawn arrow pointing up to the header "Book Now" button (desktop only) -->
+      <div class="hero__pointer" aria-hidden="true">
+        <svg class="doodle doodle--arrow" viewBox="0 0 150 170"><g fill="none" stroke="#2E2E2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M14 160c-8-34 6-66 34-74 22-6 36 14 22 26-14 12-34-6-22-30 12-26 50-46 92-60"/><path class="draw" d="M116 12l25 10-14 22"/></g></svg>
+        <span class="doodle doodle--note">psst… book here</span>
+      </div>
+      <div class="hero__inner">
+        <!-- Headline + tags share one box so the tags can sit ON the words (audit v2). -->
+        <div class="hero__headline">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span class="hero__line-inner"><span class="accent">Live art</span> that</span></span>
+          <span class="hero__line"><span class="hero__line-inner">makes your event</span></span>
+          <span class="hero__line"><span class="hero__line-inner"><span class="accent">unforgettable.</span></span></span>
+        </h1>
+
+        <!-- Floating tags: absolutely placed on desktop, a wrapped row on mobile. -->
+        <!-- Playful labels stuck on the headline. Decorative, so hidden from screen readers (the h1 says it all).
+             Copy is original and makes no factual claims. -->
+        <ul class="hero__tags" aria-hidden="true">
+          <li class="tag tag--1" data-depth="0.6"><span>Ink still wet</span></li>
+          <li class="tag tag--2" data-depth="1.1"><span>Zero boring guests</span></li>
+          <li class="tag tag--3" data-depth="0.8"><span>Smile included</span></li>
+          <li class="tag tag--4" data-depth="1.3"><span>Made in front of you</span></li>
+          <li class="tag tag--5" data-depth="0.7"><span>Glitter on demand</span></li>
+        </ul>
+        </div>
+
+        <p class="hero__sub">Live caricatures, doodles, calligraphy, glitter and gem bars and wedding paintings – made in front of your guests, at events across India.</p>
+
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#book">Book Your Event</a>
+          <a class="btn btn--ghost" href="#gallery">See our work</a>
+        </div>
+
+        <!-- Original doodles (decorative) -->
+        <div class="hero__doodles" aria-hidden="true">
+        </div>
+
+        <!-- Rotating "Pan-India" sticker in the brand scallop shape -->
+        <div class="sticker" aria-hidden="true">
+          <svg class="sticker__spin" viewBox="0 0 425 425">
+            <use href="#ff-shape" fill="#C1FF72" stroke="#2E2E2E" stroke-width="6"/>
+            <path id="sticker-ring" d="M212.5 212.5m-138 0a138 138 0 1 1 276 0a138 138 0 1 1-276 0" fill="none"/>
+            <text class="sticker__ring-text"><textPath href="#sticker-ring" startOffset="0" textLength="862" lengthAdjust="spacing">LIVE ART STALLS ✦ ACROSS INDIA ✦ LIVE ART STALLS ✦ ACROSS INDIA ✦</textPath></text>
+          </svg>
+          <span class="sticker__label">Pan-<br>India</span>
+        </div>
+      </div>
+      <!-- Scroll-line anchors (invisible). Positions are set in CSS; see js/scroll-line.js -->
+      <span class="path-anchor path-anchor--hero-left"   data-path-anchor="hero-left"></span>
+      <span class="path-anchor path-anchor--hero-curl"   data-path-anchor="hero-curl"   data-loop="over"  data-r="120" data-r-m="46"></span>
+      <span class="path-anchor path-anchor--hero-right"  data-path-anchor="hero-right"></span>
+      <span class="path-anchor path-anchor--hero-return" data-path-anchor="hero-return" data-loop="under" data-r="100"></span>
+      <!-- walkers:start (generated by tools/rig.py – edit the art there, not here) -->
+      <div class="hero__walkers" data-walkers aria-hidden="true">
+        <svg class="walker walker--cat-sleepy" data-walker="cat-sleepy" viewBox="-80 -30 410 242.3" preserveAspectRatio="xMidYMax meet" data-rig='{"type":"cat","Tc":1.1,"phase":0.62,"stride":34,"lift":13,"heel":4,"stance":0.64,"T":30,"S":32,"ankle0":188,"hmid":55,"A":3,"body":[140,128],"legs":{"near-back":[104,0.0,1],"near-front":[200,0.25,-1],"far-back":[86,0.5,1],"far-front":[182,0.75,-1]},"blink":[1.6,3.4],"scale":1.3,"sleepy":true}' aria-hidden="true"><g data-part="shadow" data-j="142 200" transform="translate(142 200)"><ellipse rx="108.56" ry="11" fill="#2E2E2E" opacity=".07"/><ellipse rx="92" ry="7" fill="#2E2E2E" opacity=".13"/></g><g data-part="trail" data-j="0 0" transform="translate(0 0)"><path d="M-10 156Q-9 157 -8 158Q-7 159 -5 159Q-4 159 -3 160Q-2 160 -3 160Q-4 161 -5 161Q-7 161 -8 162Q-9 163 -10 164Q-11 165 -11 167Q-11 168 -12 169Q-12 170 -12 169Q-13 168 -13 167Q-13 165 -14 164Q-15 163 -16 162Q-17 161 -19 161Q-20 161 -21 160Q-22 160 -21 160Q-20 159 -19 159Q-17 159 -16 158Q-15 157 -14 156Q-13 155 -13 153Q-13 152 -12 151Q-12 150 -12 151Q-11 152 -11 153Q-11 155 -10 156Z" fill="#C1FF72"/><path d="M-12 150Q-12 150 -12 152Q-11 154 -11 156Q-10 158 -8 159Q-6 161 -4 160Q-3 160 -4 160Q-6 160 -8 161Q-10 162 -11 164Q-12 167 -12 168Q-12 169 -12 168Q-12 167 -13 164Q-14 162 -16 161Q-18 160 -20 160Q-21 160 -19 161Q-18 161 -16 160Q-13 159 -13 156Q-12 154 -12 152Q-12 150 -12 151Q-12 151 -11 152Q-11 153 -11 153Q-11 152 -11 152Q-11 151 -12 150Q-12 150 -13 152Q-13 153 -14 155Q-15 157 -17 157Q-19 158 -21 159Q-23 160 -21 161Q-20 163 -17 163Q-15 163 -15 165Q-14 167 -13 170Q-12 172 -11 170Q-9 167 -9 166Q-8 164 -6 164Q-4 163 -3 162Q-1 160 -3 159Q-5 158 -7 157Q-9 157 -10 155Q-11 153 -11 152Q-12 150 -12 150Z" fill="#2E2E2E"/><ellipse cx="-30" cy="140" rx="4" ry="4" fill="#FF8FC7"/><ellipse cx="-44" cy="172" rx="3.2" ry="3.2" fill="#5813F8"/><path d="M-51 125Q-50 126 -49 127Q-48 127 -47 127Q-46 127 -45 128Q-45 128 -45 128Q-46 129 -47 129Q-48 129 -49 129Q-50 130 -51 131Q-51 132 -51 133Q-51 134 -52 135Q-52 135 -52 135Q-53 134 -53 133Q-53 132 -53 131Q-54 130 -55 129Q-56 129 -57 129Q-58 129 -59 128Q-59 128 -59 128Q-58 127 -57 127Q-56 127 -55 127Q-54 126 -53 125Q-53 124 -53 123Q-53 122 -52 121Q-52 121 -52 121Q-51 122 -51 123Q-51 124 -51 125Z" fill="#FF8FC7"/><path d="M-52 121Q-52 121 -52 122Q-52 123 -51 125Q-51 127 -49 128Q-48 129 -47 128Q-46 128 -47 128Q-47 128 -49 128Q-51 129 -52 131Q-52 133 -52 133Q-52 134 -52 133Q-52 133 -53 131Q-53 129 -55 128Q-57 128 -57 128Q-58 128 -57 129Q-56 129 -54 128Q-53 127 -52 125Q-52 124 -52 122Q-52 121 -52 121Q-52 121 -52 122Q-52 123 -51 123Q-51 123 -51 122Q-51 121 -52 121Q-52 121 -53 122Q-53 123 -54 124Q-55 125 -56 126Q-57 126 -59 127Q-60 128 -59 129Q-58 130 -56 131Q-55 131 -54 132Q-53 133 -53 135Q-52 137 -51 135Q-50 134 -49 133Q-49 131 -47 131Q-46 131 -45 129Q-43 128 -45 127Q-47 126 -48 126Q-50 125 -50 124Q-51 123 -51 122Q-52 121 -52 121Z" fill="#2E2E2E"/><ellipse cx="-20" cy="186" rx="3" ry="3" fill="#C1FF72"/><ellipse cx="-62" cy="156" rx="2.6" ry="2.6" fill="#FF6B5B"/><path d="M-33 193Q-32 194 -31 195Q-31 195 -30 195Q-29 196 -28 196Q-28 196 -28 196Q-29 196 -30 197Q-31 197 -31 197Q-32 198 -33 199Q-33 199 -33 200Q-34 201 -34 202Q-34 202 -34 202Q-34 201 -35 200Q-35 199 -35 199Q-36 198 -37 197Q-37 197 -38 197Q-39 196 -40 196Q-40 196 -40 196Q-39 196 -38 195Q-37 195 -37 195Q-36 194 -35 193Q-35 193 -35 192Q-34 191 -34 190Q-34 190 -34 190Q-34 191 -33 192Q-33 193 -33 193Z" fill="#5813F8"/><path d="M-34 190Q-34 190 -34 191Q-34 192 -33 194Q-33 195 -32 196Q-30 197 -29 197Q-29 196 -29 196Q-30 195 -32 196Q-33 197 -34 198Q-34 200 -34 201Q-34 201 -34 201Q-34 200 -34 199Q-35 197 -37 196Q-38 196 -39 196Q-39 196 -38 197Q-38 197 -36 197Q-34 196 -34 194Q-34 192 -34 191Q-34 190 -34 190Q-34 190 -34 191Q-34 191 -33 191Q-33 191 -33 191Q-33 190 -34 190Q-34 190 -35 191Q-35 192 -36 193Q-36 194 -38 194Q-39 194 -40 195Q-41 196 -40 197Q-39 198 -38 198Q-36 198 -36 200Q-35 201 -35 203Q-34 204 -33 203Q-32 201 -31 200Q-31 199 -30 199Q-29 199 -28 197Q-26 196 -28 195Q-29 194 -31 194Q-32 194 -32 193Q-33 192 -34 191Q-34 190 -34 190Z" fill="#2E2E2E"/><ellipse cx="6" cy="182" rx="2.6" ry="2.6" fill="#5813F8"/><ellipse cx="-4" cy="116" rx="2.4" ry="2.4" fill="#C1FF72"/></g><g data-part="zzz" data-j="0 0" transform="translate(0 0)"><path d="M250 18Q250 20 254 21Q258 21 260 19Q262 18 259 21Q255 23 252 28Q248 32 253 34Q257 37 262 36Q266 34 266 33Q266 31 261 31Q257 31 255 31Q252 32 256 30Q260 28 263 23Q267 18 262 17Q258 15 254 16Q250 17 250 18Z" fill="#5813F8"/><path d="M274 -2Q274 0 277 0Q280 0 281 -1Q282 -2 280 0Q278 2 275 5Q273 8 276 10Q279 12 283 11Q286 10 286 8Q286 7 283 7Q279 7 278 7Q276 8 278 7Q281 5 284 2Q286 -2 283 -3Q280 -4 277 -4Q274 -3 274 -2Z" fill="#5813F8"/></g><g data-part="thigh-far-back" data-j="86 133" transform="translate(86 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#EDE6FF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q0 -7 3 -7Q5 -8 7 -7Q8 -6 8 2Q8 10 8 18Q7 26 6 29Q6 31 6 32Q5 32 4 33Q2 34 1 35Q0 35 -1 35Q-3 34 -4 33Q-5 32 -6 32Q-6 31 -6 29Q-6 26 -7 18Q-8 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -11 29Q-10 32 -10 34Q-9 36 -7 38Q-6 40 -3 41Q0 43 3 42Q6 41 8 39Q10 37 11 35Q12 33 12 29Q12 26 12 18Q13 10 12 2Q12 -6 9 -9Q6 -12 3 -12Q0 -11 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-far-back" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#EDE6FF"/><path d="M-8 -4Q-8 -3 -6 -4Q-4 -5 -2 -5Q0 -6 2 -6Q3 -6 5 -5Q6 -4 6 4Q6 11 5 18Q5 26 5 28Q5 30 5 30Q5 29 3 30Q0 30 -3 30Q-5 29 -5 30Q-5 30 -4 28Q-4 26 -5 18Q-6 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -6Q-9 -4 -9 3Q-9 11 -9 18Q-9 26 -9 29Q-9 31 -8 34Q-7 36 -4 37Q0 38 4 37Q7 37 9 34Q11 31 10 29Q10 26 11 19Q11 11 11 3Q10 -4 8 -7Q5 -10 3 -9Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-far-back" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#EDE6FF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -5Q8 -4 10 -3Q12 -3 14 -2Q16 0 18 1Q19 3 19 4Q19 6 19 7Q19 8 18 9Q17 10 10 10Q4 11 -1 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 1Q-9 -1 -9 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -7 -8 -7Q-10 -6 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-12 9 -11 12Q-9 15 -2 16Q4 17 11 16Q18 16 21 14Q24 12 24 9Q24 6 23 4Q22 1 21 -1Q20 -3 17 -5Q15 -8 12 -9Q8 -10 4 -10Q-1 -9 -5 -8Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="thigh-far-front" data-j="182 133" transform="translate(182 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#EDE6FF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q1 -7 2 -7Q4 -7 6 -6Q8 -6 8 2Q8 10 8 18Q7 26 7 29Q6 31 6 32Q5 32 4 34Q3 35 1 35Q0 36 -1 35Q-3 35 -4 34Q-6 33 -6 32Q-7 31 -6 29Q-6 26 -7 18Q-7 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -11 29Q-10 32 -9 34Q-9 35 -7 37Q-5 39 -3 41Q0 42 3 41Q6 41 8 39Q10 37 11 35Q12 33 12 29Q12 26 12 18Q13 10 13 2Q12 -7 9 -9Q7 -12 3 -12Q0 -12 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-far-front" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#EDE6FF"/><path d="M-8 -4Q-8 -3 -6 -4Q-4 -5 -2 -5Q1 -5 2 -6Q3 -6 5 -5Q6 -4 6 4Q6 11 6 18Q5 26 5 28Q5 30 5 30Q5 29 3 30Q0 30 -3 30Q-5 30 -5 30Q-5 31 -5 28Q-4 26 -5 18Q-5 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -6Q-9 -4 -9 3Q-10 11 -10 18Q-9 26 -9 29Q-9 31 -8 34Q-7 36 -4 37Q0 37 4 37Q7 37 9 34Q10 31 10 29Q10 26 10 19Q11 11 10 3Q10 -4 8 -7Q5 -10 3 -10Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-far-front" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#EDE6FF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -5Q8 -4 10 -4Q12 -3 15 -2Q17 -1 18 1Q19 3 19 4Q19 6 19 7Q19 8 18 9Q16 9 10 10Q4 10 -1 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 2Q-9 -1 -8 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -7 -8 -7Q-10 -6 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-13 9 -11 12Q-9 16 -2 16Q4 17 11 17Q18 17 21 14Q24 12 24 9Q23 6 23 4Q22 1 21 -1Q19 -3 17 -5Q15 -7 12 -9Q8 -10 3 -9Q-1 -9 -5 -7Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="body" data-j="140 128" transform="translate(140 128)"><g transform="translate(-140 -128)"><g data-part="tail-1" data-j="68 126" transform="translate(68 126)"><path d="M1 1Q-2 -3 -6 -4Q-11 -4 -15 -2Q-19 0 -24 3Q-28 5 -32 8Q-35 11 -34 15Q-32 20 -27 22Q-22 24 -16 23Q-10 22 -5 20Q1 19 2 12Q3 6 1 1Z" fill="#2E2E2E"/><path d="M0 0Q0 0 -4 1Q-8 2 -12 4Q-17 7 -21 9Q-26 10 -30 12Q-34 14 -34 14Q-34 15 -30 14Q-25 13 -20 12Q-15 11 -10 8Q-6 6 -3 3Q0 1 0 0Z" fill="#EDE6FF"/><g data-part="tail-2" data-j="-34 14" transform="translate(-34 14)"><path d="M0 1Q0 -4 -4 -5Q-7 -7 -11 -7Q-15 -6 -18 -7Q-21 -8 -24 -8Q-27 -8 -28 -6Q-30 -3 -28 0Q-26 4 -22 7Q-18 10 -13 12Q-7 14 -3 10Q0 6 0 1Z" fill="#2E2E2E"/><path d="M0 0Q0 0 -4 -1Q-7 -1 -11 -1Q-16 -2 -19 -3Q-23 -4 -25 -5Q-28 -6 -28 -6Q-28 -5 -26 -4Q-24 -2 -20 0Q-17 3 -12 3Q-7 3 -4 2Q0 1 0 0Z" fill="#EDE6FF"/><g data-part="tail-3" data-j="-28 -6" transform="translate(-28 -6)"><path d="M0 0Q2 -1 1 -4Q1 -7 -2 -8Q-4 -9 -6 -8Q-8 -7 -7 -4Q-7 -1 -5 0Q-2 1 0 0Z" fill="#2E2E2E"/><path d="M0 0Q0 0 -1 -3Q-2 -5 -4 -7Q-6 -8 -6 -8Q-7 -8 -6 -5Q-5 -3 -3 -1Q0 0 0 0Z" fill="#EDE6FF"/></g></g></g><path d="M108 97Q116 95 126 94Q135 93 146 92Q157 92 166 92Q176 93 184 95Q192 96 199 99Q206 102 211 105Q216 109 219 114Q222 118 223 124Q224 129 224 134Q224 139 223 144Q222 148 219 152Q217 157 213 160Q208 163 200 165Q193 167 183 168Q174 169 164 169Q154 169 144 169Q135 168 125 168Q115 167 106 165Q98 163 91 160Q85 157 79 153Q74 150 71 145Q68 141 67 136Q67 131 68 126Q70 120 73 116Q76 111 81 108Q86 104 93 101Q100 99 108 97Z" fill="#EDE6FF"/><path d="M72 108Q72 109 81 106Q89 102 101 100Q113 97 128 96Q142 95 157 95Q171 95 182 98Q193 101 201 105Q209 109 213 115Q217 121 217 128Q217 136 215 142Q213 148 208 152Q203 157 191 159Q179 161 165 162Q150 162 135 162Q121 162 108 159Q95 157 86 153Q77 148 71 143Q66 137 66 130Q67 122 70 116Q73 109 76 107Q80 105 83 104Q85 104 85 103Q85 102 82 102Q79 103 75 105Q71 108 68 115Q64 122 63 130Q63 138 68 146Q73 154 83 159Q92 165 106 167Q120 170 135 171Q150 173 165 172Q180 172 193 169Q206 166 214 159Q221 153 222 145Q224 136 223 128Q222 120 218 112Q214 104 205 98Q197 93 185 90Q172 87 157 86Q142 86 127 87Q111 89 100 94Q88 99 80 103Q72 107 72 108Z" fill="#2E2E2E"/><path d="M118 96Q118 96 119 100Q119 105 122 108Q124 112 124 112Q124 112 123 108Q123 103 120 100Q118 96 118 96Z" fill="#2E2E2E"/><path d="M140 92Q140 92 140 97Q140 101 142 106Q144 110 144 110Q144 110 144 105Q144 101 142 96Q140 92 140 92Z" fill="#2E2E2E"/><path d="M162 92Q162 92 161 97Q161 101 162 106Q164 110 164 110Q164 110 165 105Q165 101 164 96Q162 92 162 92Z" fill="#2E2E2E"/><g data-part="head" data-j="214 112" transform="translate(214 112)"><g transform="translate(-214 -112)"><path d="M183 51Q184 46 190 46Q196 47 204 50Q213 53 217 57Q222 60 219 64Q216 68 210 73Q203 77 197 79Q192 80 189 75Q186 71 184 63Q182 56 183 51Z" fill="#EDE6FF"/><path d="M192 80Q192 80 190 71Q188 62 187 56Q187 51 195 52Q203 53 211 57Q220 61 214 65Q208 69 200 74Q192 78 191 77Q190 75 190 72Q190 69 189 69Q189 69 189 72Q188 76 190 79Q193 83 203 80Q213 77 219 68Q225 59 215 53Q205 47 194 45Q182 43 183 53Q184 63 188 71Q192 80 192 80Z" fill="#2E2E2E"/><path d="M185 53Q185 49 188 50Q192 51 197 54Q202 57 205 60Q208 63 206 66Q205 69 201 72Q198 74 195 75Q192 75 190 72Q188 68 186 62Q185 56 185 53Z" fill="#FF8FC7"/><path d="M278 42Q284 42 285 48Q286 54 285 62Q284 71 281 77Q278 82 272 80Q267 78 260 73Q252 68 249 63Q246 58 251 54Q255 50 264 46Q272 43 278 42Z" fill="#EDE6FF"/><path d="M246 58Q246 59 257 56Q267 52 275 49Q282 45 282 53Q282 62 280 71Q277 79 270 75Q262 71 255 64Q247 58 249 57Q251 56 255 55Q259 54 259 53Q259 52 254 53Q250 53 248 56Q245 58 252 67Q259 76 269 82Q280 87 285 75Q290 63 288 52Q286 40 275 42Q264 45 255 51Q246 58 246 58Z" fill="#2E2E2E"/><path d="M282 46Q285 45 286 49Q286 53 285 60Q285 67 283 71Q281 75 278 74Q275 74 271 70Q268 67 266 64Q264 61 267 57Q269 54 274 50Q278 47 282 46Z" fill="#FF8FC7"/><path d="M279 116Q277 120 275 123Q272 126 269 128Q266 131 263 133Q259 135 255 137Q251 138 247 139Q243 140 238 141Q234 141 230 141Q225 140 221 139Q217 138 213 137Q209 135 205 133Q202 131 199 128Q196 126 193 123Q191 120 189 116Q187 113 186 109Q185 105 184 102Q184 98 184 94Q185 91 186 87Q187 83 189 80Q191 77 193 73Q196 70 199 68Q202 65 205 63Q209 61 213 59Q217 58 221 57Q225 56 230 55Q234 55 238 55Q243 56 247 57Q251 58 255 59Q259 61 263 63Q266 65 269 68Q272 70 275 73Q277 76 279 80Q281 83 282 87Q283 91 284 94Q284 98 284 102Q283 105 282 109Q281 113 279 116Z" fill="#EDE6FF"/><ellipse cx="208" cy="112" rx="11" ry="8" fill="#FF8FC7"/><ellipse cx="264" cy="110" rx="9" ry="7" fill="#FF8FC7"/><path d="M284 98Q283 98 282 103Q281 107 278 113Q276 119 272 122Q268 126 263 129Q257 132 252 134Q246 136 240 137Q234 138 228 137Q222 136 216 134Q211 132 206 129Q201 126 197 122Q193 118 191 113Q188 108 188 103Q188 98 189 93Q190 88 193 84Q195 80 199 76Q203 72 207 70Q212 67 217 65Q223 64 228 63Q234 62 240 62Q246 63 251 64Q257 65 262 67Q268 70 272 73Q276 77 279 83Q281 88 282 93Q283 98 283 100Q283 103 282 104Q281 105 282 105Q283 106 283 104Q284 103 284 101Q285 98 284 93Q283 88 281 82Q278 76 274 71Q271 66 266 62Q260 58 254 55Q248 53 241 52Q234 51 227 52Q220 53 214 55Q207 57 202 61Q197 65 192 70Q188 75 185 80Q183 86 182 92Q181 98 182 104Q183 110 186 116Q188 121 192 126Q196 131 201 136Q207 140 213 142Q220 145 227 146Q234 147 241 146Q248 146 255 143Q262 141 267 136Q272 132 276 127Q280 121 282 115Q283 108 284 103Q285 98 284 98Z" fill="#2E2E2E"/><path d="M238 110Q240 110 240 111Q239 112 238 114Q237 115 235 116Q234 117 233 116Q231 115 230 114Q229 112 228 111Q228 110 230 110Q231 109 234 109Q237 109 238 110Z" fill="#FF8FC7"/><path d="M228 110Q228 110 231 111Q234 112 237 112Q239 111 238 112Q237 113 235 114Q234 115 233 114Q231 113 230 111Q229 110 229 110Q230 111 231 111Q232 110 232 110Q232 110 231 109Q230 109 228 110Q227 110 228 112Q229 115 232 117Q234 120 237 118Q240 116 241 113Q241 109 238 109Q234 108 231 109Q228 110 228 110Z" fill="#2E2E2E"/><path d="M224 123Q224 123 224 125Q225 127 227 129Q230 131 232 129Q234 127 234 126Q234 125 235 126Q235 126 237 129Q238 131 241 129Q243 127 244 125Q244 123 244 123Q244 123 242 124Q241 125 240 126Q239 126 238 125Q238 124 236 122Q234 120 232 122Q230 124 229 125Q229 126 228 126Q227 125 226 124Q224 123 224 123Z" fill="#2E2E2E"/><path d="M200 114Q200 114 193 112Q186 110 179 109Q172 108 172 108Q172 108 179 111Q186 113 193 114Q200 114 200 114Z" fill="#2E2E2E"/><path d="M200 122Q200 122 193 122Q187 123 180 124Q174 126 174 126Q174 126 181 126Q187 126 194 124Q200 122 200 122Z" fill="#2E2E2E"/><path d="M268 114Q268 114 275 114Q283 113 289 111Q296 108 296 108Q296 108 289 109Q282 110 275 112Q268 114 268 114Z" fill="#2E2E2E"/><path d="M268 122Q268 122 274 124Q281 126 287 126Q294 126 294 126Q294 126 288 124Q281 123 275 122Q268 122 268 122Z" fill="#2E2E2E"/><g data-part="eyes-open" data-j="0 0" transform="translate(0 0)"><path d="M222 102Q222 103 221 103Q220 104 219 104Q218 105 217 105Q216 105 215 105Q214 105 213 104Q212 104 211 103Q210 103 210 102Q209 102 209 101Q208 100 208 99Q208 98 208 97Q208 96 209 95Q209 94 210 94Q210 93 211 93Q212 92 213 92Q214 91 215 91Q216 91 217 91Q218 91 219 92Q220 92 221 93Q222 93 222 94Q223 94 223 95Q224 96 224 97Q224 98 224 99Q224 100 223 101Q223 102 222 102Z" fill="#FFFFFF"/><ellipse cx="217" cy="100" rx="3.6" ry="4" fill="#2E2E2E"/><path d="M223 89Q226 89 227 90Q228 91 228 93Q228 95 227 96Q226 97 223 97Q220 98 216 98Q212 98 209 97Q206 97 205 96Q204 95 204 93Q204 91 205 90Q206 89 209 89Q212 88 216 88Q220 88 223 89Z" fill="#EDE6FF"/><path d="M206 97Q206 98 208 100Q209 102 213 103Q216 104 219 103Q223 103 225 100Q226 98 226 97Q226 97 223 97Q221 96 218 97Q216 98 214 97Q211 96 209 97Q206 97 206 97Z" fill="#2E2E2E"/><path d="M260 102Q260 103 259 103Q258 104 257 104Q256 105 255 105Q254 105 253 105Q252 105 251 104Q250 104 249 103Q248 103 248 102Q247 102 247 101Q246 100 246 99Q246 98 246 97Q246 96 247 95Q247 94 248 94Q248 93 249 93Q250 92 251 92Q252 91 253 91Q254 91 255 91Q256 91 257 92Q258 92 259 93Q260 93 260 94Q261 94 261 95Q262 96 262 97Q262 98 262 99Q262 100 261 101Q261 102 260 102Z" fill="#FFFFFF"/><ellipse cx="255" cy="100" rx="3.6" ry="4" fill="#2E2E2E"/><path d="M261 89Q264 89 265 90Q266 91 266 93Q266 95 265 96Q264 97 261 97Q258 98 254 98Q250 98 247 97Q244 97 243 96Q242 95 242 93Q242 91 243 90Q244 89 247 89Q250 88 254 88Q258 88 261 89Z" fill="#EDE6FF"/><path d="M244 97Q244 98 246 100Q247 102 251 103Q254 104 257 103Q261 103 263 100Q264 98 264 97Q264 97 261 97Q259 96 256 97Q254 98 252 97Q249 96 247 97Q244 97 244 97Z" fill="#2E2E2E"/></g><g data-part="eyes-closed" data-j="0 0" transform="translate(0 0)" opacity="0"><path d="M204 96Q204 97 206 100Q208 103 212 104Q216 106 220 105Q224 104 226 101Q228 98 228 97Q228 97 225 97Q222 97 219 97Q216 98 213 97Q210 96 207 96Q204 96 204 96Z" fill="#2E2E2E"/><path d="M242 95Q242 96 244 98Q246 101 250 103Q254 105 258 104Q262 103 264 100Q266 97 266 96Q266 96 263 96Q260 96 257 97Q254 97 251 96Q248 95 245 95Q242 95 242 95Z" fill="#2E2E2E"/></g></g></g></g></g><g data-part="thigh-near-back" data-j="104 133" transform="translate(104 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#FFFFFF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q0 -7 3 -7Q5 -7 6 -6Q8 -6 8 2Q8 10 7 18Q7 26 6 28Q6 31 6 32Q5 32 4 33Q2 34 1 35Q0 35 -1 35Q-3 35 -4 34Q-6 33 -6 32Q-7 31 -7 29Q-7 26 -7 18Q-8 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -10 29Q-10 32 -9 34Q-9 36 -7 38Q-5 40 -3 41Q0 43 3 42Q6 41 8 39Q10 37 11 35Q12 33 12 29Q12 26 13 18Q13 10 13 2Q12 -6 9 -9Q6 -12 3 -12Q0 -11 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-near-back" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#FFFFFF"/><path d="M-8 -4Q-7 -3 -6 -4Q-4 -5 -2 -5Q1 -5 2 -5Q3 -6 5 -5Q6 -4 6 4Q6 11 5 18Q5 26 5 28Q5 31 5 30Q5 30 3 30Q0 30 -3 30Q-5 30 -5 30Q-5 31 -5 28Q-4 26 -5 18Q-5 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -6Q-9 -4 -9 3Q-10 11 -9 18Q-9 26 -9 29Q-9 31 -8 33Q-7 36 -3 36Q0 37 4 37Q7 36 9 34Q10 31 10 29Q10 26 10 19Q11 11 11 3Q10 -4 8 -7Q5 -10 3 -10Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-near-back" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#FFFFFF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -5Q8 -4 10 -4Q12 -3 14 -2Q17 -1 18 1Q19 2 19 4Q19 6 19 7Q19 8 18 9Q17 10 11 10Q4 10 -1 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 2Q-9 -1 -8 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -8 -8 -7Q-10 -7 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-13 9 -11 12Q-9 16 -2 16Q4 17 11 16Q18 16 21 14Q24 11 23 9Q23 6 22 4Q22 2 20 -1Q19 -3 17 -5Q15 -7 12 -9Q8 -10 3 -9Q-1 -9 -5 -8Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="thigh-near-front" data-j="200 133" transform="translate(200 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#FFFFFF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q0 -7 3 -7Q5 -7 6 -7Q8 -6 8 2Q8 10 7 18Q7 26 6 28Q6 31 5 32Q5 32 4 33Q2 34 1 35Q0 35 -1 35Q-3 35 -4 34Q-5 33 -6 32Q-6 31 -6 29Q-6 26 -7 18Q-8 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -11 29Q-10 32 -10 34Q-9 36 -7 38Q-6 40 -3 41Q0 43 3 42Q6 41 8 39Q11 37 11 35Q12 33 12 29Q12 26 13 18Q13 10 12 2Q12 -6 9 -9Q6 -12 3 -12Q0 -11 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-near-front" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#FFFFFF"/><path d="M-8 -4Q-8 -3 -6 -4Q-4 -5 -2 -5Q1 -5 2 -5Q3 -6 5 -5Q6 -4 6 4Q6 11 5 18Q5 26 5 28Q5 30 5 30Q5 29 3 30Q0 30 -3 30Q-5 30 -5 30Q-5 31 -5 28Q-4 26 -5 18Q-5 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -5Q-9 -4 -9 3Q-10 11 -9 18Q-9 26 -9 29Q-9 31 -8 33Q-7 36 -3 36Q0 37 4 37Q7 37 9 34Q11 31 10 29Q10 26 11 19Q11 11 11 3Q10 -4 8 -7Q5 -10 3 -10Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-near-front" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#FFFFFF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -4Q8 -4 10 -4Q12 -3 14 -2Q16 -1 18 1Q19 3 19 4Q19 6 19 7Q19 8 18 9Q17 10 10 10Q4 11 -2 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 2Q-9 -1 -8 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -7 -8 -7Q-10 -6 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-13 9 -11 12Q-9 15 -2 16Q4 16 11 16Q18 16 21 14Q24 12 24 9Q23 6 23 4Q22 1 21 -1Q19 -3 17 -5Q15 -7 12 -9Q8 -10 3 -10Q-1 -9 -5 -8Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g></svg>
+        <svg class="walker walker--calligrapher" data-walker="calligrapher" viewBox="0 -34 350 634" preserveAspectRatio="xMidYMax meet" data-rig='{"type":"person","Tc":1.0,"phase":0.37,"stride":74,"lift":26,"heel":12,"stance":0.6,"T":92,"S":90,"ankle0":560,"hmid":178,"A":3,"hips":[152,198],"pivot":[175,388],"tilt":1.0,"armAmp":20,"blink":[2.8,5.4],"scale":1}' aria-hidden="true"><g data-part="shadow" data-j="172 584" transform="translate(172 584)"><ellipse rx="118" ry="11" fill="#2E2E2E" opacity=".07"/><ellipse rx="100" ry="7" fill="#2E2E2E" opacity=".13"/></g><g data-part="marks" data-j="0 0" transform="translate(0 0)"><path d="M92 500Q92 500 83 499Q75 499 66 500Q58 502 58 502Q58 503 67 504Q75 505 84 503Q92 501 92 500Z" fill="#2E2E2E"/><path d="M86 524Q86 524 77 523Q69 523 60 524Q52 526 52 526Q52 527 61 528Q69 529 78 527Q86 525 86 524Z" fill="#2E2E2E"/><path d="M80 548Q80 548 71 547Q63 547 54 548Q46 550 46 550Q46 551 55 552Q63 553 72 551Q80 549 80 548Z" fill="#2E2E2E"/></g><g data-part="thigh-far" data-j="198 382" transform="translate(198 382)"><path d="M-3 -14Q0 -13 3 -14Q7 -15 10 -16Q13 -16 16 -12Q18 -8 18 6Q19 19 18 38Q17 56 17 70Q16 84 16 89Q15 95 15 96Q15 97 14 97Q13 98 11 100Q9 102 7 103Q5 105 2 105Q0 106 -2 105Q-5 105 -7 103Q-9 102 -11 100Q-13 98 -14 97Q-15 97 -15 96Q-15 95 -16 89Q-16 84 -17 70Q-17 56 -18 38Q-19 19 -18 6Q-18 -8 -16 -12Q-13 -16 -10 -16Q-7 -15 -3 -14Z" fill="#EDE6FF"/><path d="M-18 -8Q-18 -7 -14 -8Q-10 -9 -5 -10Q1 -10 5 -12Q9 -14 13 -11Q16 -8 16 15Q16 37 14 61Q13 84 13 90Q12 96 12 96Q11 96 8 98Q5 101 3 102Q0 103 -3 102Q-6 101 -9 99Q-12 96 -12 96Q-13 96 -13 90Q-13 84 -14 61Q-14 37 -16 15Q-17 -8 -16 -11Q-15 -14 -14 -12Q-12 -9 -12 -10Q-12 -10 -13 -12Q-15 -15 -17 -12Q-19 -8 -19 15Q-20 37 -19 61Q-19 84 -18 90Q-17 97 -16 98Q-15 100 -12 103Q-9 106 -4 109Q0 111 5 110Q10 108 13 105Q17 102 18 100Q19 97 19 91Q20 84 21 61Q22 38 21 15Q21 -8 16 -13Q11 -18 5 -16Q0 -14 -5 -13Q-10 -12 -14 -10Q-18 -9 -18 -8Z" fill="#2E2E2E"/><g data-part="shin-far" data-j="0 92" transform="translate(0 92)"><path d="M-3 -13Q0 -12 3 -13Q6 -14 8 -14Q11 -14 13 -10Q15 -6 15 7Q15 20 14 37Q14 54 13 67Q12 80 12 85Q12 89 12 90Q12 90 11 90Q10 90 7 91Q4 91 0 91Q-4 91 -7 91Q-10 90 -11 90Q-12 90 -12 90Q-12 89 -12 85Q-12 80 -13 67Q-14 54 -14 37Q-15 20 -15 7Q-15 -6 -13 -10Q-11 -14 -8 -14Q-6 -14 -3 -13Z" fill="#EDE6FF"/><path d="M-15 -6Q-14 -5 -11 -6Q-8 -8 -4 -9Q1 -10 4 -11Q8 -12 10 -9Q13 -6 12 15Q12 37 10 58Q9 80 9 85Q10 90 10 89Q10 87 5 88Q0 88 -5 88Q-10 87 -10 88Q-10 90 -9 85Q-9 80 -10 58Q-11 36 -12 15Q-14 -6 -13 -9Q-12 -11 -11 -10Q-10 -8 -10 -8Q-10 -8 -11 -11Q-13 -13 -14 -9Q-16 -6 -16 15Q-16 37 -15 58Q-14 80 -14 85Q-14 91 -12 93Q-10 95 -5 96Q0 96 5 96Q10 95 13 93Q16 91 16 86Q16 80 17 59Q18 37 18 15Q17 -6 13 -11Q9 -16 4 -15Q0 -13 -5 -12Q-9 -10 -12 -8Q-15 -7 -15 -6Z" fill="#2E2E2E"/><g data-part="foot-far" data-j="0 90" transform="translate(0 90)"><path d="M4 -13Q8 -13 11 -12Q14 -12 17 -11Q20 -10 23 -8Q26 -7 29 -5Q32 -4 36 -2Q39 0 41 2Q44 4 45 6Q47 8 48 10Q48 12 49 14Q49 16 50 18Q50 19 51 21Q51 22 48 23Q45 24 36 25Q27 25 14 25Q2 26 -7 25Q-16 24 -19 22Q-22 19 -21 16Q-21 13 -20 9Q-19 6 -19 3Q-19 0 -18 -3Q-17 -6 -16 -8Q-14 -10 -11 -11Q-8 -12 -4 -13Q0 -13 4 -13Z" fill="#2E2E2E"/><path d="M-14 -10Q-14 -9 -9 -10Q-4 -11 2 -11Q8 -11 12 -9Q16 -8 21 -6Q25 -4 30 -2Q34 0 38 3Q42 6 45 8Q47 11 47 14Q48 16 48 18Q49 20 47 21Q45 22 30 23Q14 24 -1 23Q-15 22 -18 19Q-20 16 -18 11Q-17 6 -16 2Q-16 -3 -15 -6Q-13 -9 -12 -10Q-10 -11 -8 -11Q-7 -10 -7 -11Q-7 -11 -8 -12Q-10 -12 -12 -11Q-14 -10 -16 -7Q-18 -3 -19 1Q-20 6 -22 11Q-23 16 -20 22Q-17 27 -1 28Q14 29 30 28Q45 28 50 25Q54 22 52 19Q51 16 50 13Q49 10 47 6Q45 3 41 0Q37 -3 32 -6Q27 -9 22 -11Q18 -13 13 -14Q8 -14 2 -13Q-4 -13 -9 -11Q-14 -10 -14 -10Z" fill="#2E2E2E"/><path d="M-10 16Q-10 17 2 18Q15 19 27 19Q40 18 40 17Q40 16 28 16Q15 15 3 15Q-10 15 -10 16Z" fill="#8a8a8a"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="thigh-near" data-j="152 382" transform="translate(152 382)"><path d="M-3 -14Q0 -13 3 -14Q7 -15 10 -16Q13 -16 16 -12Q18 -8 18 6Q19 19 18 38Q17 56 17 70Q16 84 16 89Q15 95 15 96Q15 97 14 97Q13 98 11 100Q9 102 7 103Q5 105 2 105Q0 106 -2 105Q-5 105 -7 103Q-9 102 -11 100Q-13 98 -14 97Q-15 97 -15 96Q-15 95 -16 89Q-16 84 -17 70Q-17 56 -18 38Q-19 19 -18 6Q-18 -8 -16 -12Q-13 -16 -10 -16Q-7 -15 -3 -14Z" fill="#FFFFFF"/><path d="M-18 -8Q-18 -7 -14 -8Q-10 -10 -5 -10Q1 -11 5 -12Q9 -13 13 -11Q16 -8 16 15Q16 37 15 61Q13 84 13 90Q12 96 11 96Q11 95 8 98Q5 101 3 102Q0 103 -3 102Q-6 101 -8 98Q-11 96 -12 96Q-13 96 -13 90Q-13 84 -14 61Q-14 37 -16 15Q-17 -8 -16 -11Q-15 -14 -14 -11Q-12 -9 -12 -10Q-12 -10 -14 -13Q-15 -15 -17 -12Q-19 -8 -19 15Q-20 37 -19 61Q-18 84 -18 90Q-17 97 -16 99Q-15 101 -12 104Q-9 107 -5 109Q0 112 5 110Q10 109 14 106Q17 103 18 100Q19 97 20 91Q20 84 21 61Q21 38 21 15Q21 -8 16 -13Q11 -19 5 -16Q0 -14 -5 -13Q-10 -11 -14 -10Q-18 -8 -18 -8Z" fill="#2E2E2E"/><g data-part="shin-near" data-j="0 92" transform="translate(0 92)"><path d="M-3 -13Q0 -12 3 -13Q6 -14 8 -14Q11 -14 13 -10Q15 -6 15 7Q15 20 14 37Q14 54 13 67Q12 80 12 85Q12 89 12 90Q12 90 11 90Q10 90 7 91Q4 91 0 91Q-4 91 -7 91Q-10 90 -11 90Q-12 90 -12 90Q-12 89 -12 85Q-12 80 -13 67Q-14 54 -14 37Q-15 20 -15 7Q-15 -6 -13 -10Q-11 -14 -8 -14Q-6 -14 -3 -13Z" fill="#FFFFFF"/><path d="M-15 -6Q-15 -5 -11 -7Q-8 -8 -4 -9Q1 -10 4 -11Q7 -12 10 -9Q13 -6 13 15Q12 37 11 58Q9 80 9 85Q9 90 9 88Q10 86 5 87Q0 88 -5 88Q-10 87 -10 88Q-10 90 -9 85Q-9 80 -10 58Q-11 36 -12 15Q-14 -6 -13 -9Q-12 -11 -11 -10Q-10 -8 -10 -8Q-10 -8 -11 -11Q-13 -13 -14 -9Q-16 -6 -16 15Q-17 37 -16 58Q-14 80 -14 85Q-14 91 -12 93Q-10 95 -5 96Q0 97 5 97Q10 96 13 94Q17 91 16 86Q16 80 17 59Q18 37 18 15Q18 -6 13 -11Q9 -17 4 -15Q0 -13 -5 -12Q-9 -10 -12 -8Q-15 -6 -15 -6Z" fill="#2E2E2E"/><g data-part="foot-near" data-j="0 90" transform="translate(0 90)"><path d="M4 -13Q8 -13 11 -12Q14 -12 17 -11Q20 -10 23 -8Q26 -7 29 -5Q32 -4 36 -2Q39 0 41 2Q44 4 45 6Q47 8 48 10Q48 12 49 14Q49 16 50 18Q50 19 51 21Q51 22 48 23Q45 24 36 25Q27 25 14 25Q2 26 -7 25Q-16 24 -19 22Q-22 19 -21 16Q-21 13 -20 9Q-19 6 -19 3Q-19 0 -18 -3Q-17 -6 -16 -8Q-14 -10 -11 -11Q-8 -12 -4 -13Q0 -13 4 -13Z" fill="#2E2E2E"/><path d="M-14 -10Q-14 -9 -9 -10Q-4 -10 2 -10Q8 -10 12 -9Q16 -8 21 -7Q25 -5 30 -2Q35 0 39 3Q43 5 45 8Q47 11 47 14Q48 16 48 18Q49 20 47 21Q45 22 30 23Q14 23 -1 23Q-16 22 -18 19Q-20 16 -19 11Q-17 6 -17 2Q-16 -3 -15 -6Q-13 -9 -12 -10Q-10 -11 -8 -11Q-7 -10 -7 -11Q-7 -11 -8 -12Q-10 -12 -12 -11Q-14 -10 -16 -7Q-18 -3 -19 1Q-20 6 -22 11Q-23 16 -20 21Q-17 27 -1 28Q14 29 30 29Q46 28 50 25Q54 22 52 19Q50 16 50 13Q49 10 47 6Q45 3 41 0Q37 -3 32 -6Q27 -9 22 -11Q18 -13 13 -14Q8 -15 2 -14Q-4 -13 -9 -12Q-14 -10 -14 -10Z" fill="#2E2E2E"/><path d="M-10 16Q-10 17 2 18Q15 19 27 19Q40 18 40 17Q40 16 28 16Q15 15 3 15Q-10 15 -10 16Z" fill="#8a8a8a"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="torso" data-j="175 388" transform="translate(175 388)"><g transform="translate(-175 -404)"><g data-part="arm-far-upper" data-j="124 292" data-rest="9.00" transform="translate(124 292) rotate(9.00)"><path d="M-2 -14Q0 -13 2 -14Q5 -14 7 -14Q10 -14 11 -11Q13 -8 13 1Q14 9 13 21Q13 32 12 41Q11 50 10 54Q8 58 6 60Q4 61 2 62Q0 62 -2 62Q-4 61 -6 60Q-8 58 -10 54Q-11 50 -12 41Q-13 32 -13 21Q-14 9 -13 1Q-13 -8 -11 -11Q-10 -14 -7 -14Q-5 -14 -2 -14Z" fill="#FF8FC7"/><path d="M-13 -8Q-13 -7 -10 -9Q-7 -10 -3 -10Q1 -11 3 -11Q6 -12 9 -10Q11 -8 11 6Q11 20 10 35Q9 50 6 54Q4 59 2 59Q0 60 -2 59Q-5 59 -7 54Q-9 50 -10 35Q-10 20 -11 6Q-12 -8 -11 -10Q-11 -12 -10 -10Q-9 -9 -9 -10Q-8 -10 -10 -11Q-11 -13 -12 -10Q-14 -8 -14 6Q-15 20 -14 35Q-13 50 -10 56Q-8 62 -4 64Q0 66 5 65Q9 63 12 57Q14 51 16 36Q17 21 16 6Q15 -8 12 -12Q8 -16 4 -15Q0 -14 -4 -13Q-8 -11 -10 -10Q-13 -8 -13 -8Z" fill="#2E2E2E"/><g data-part="arm-far-fore" data-j="0 54" data-rest="-14.00" transform="translate(0 54) rotate(-14.00)"><path d="M-2 -10Q0 -10 2 -10Q4 -11 6 -11Q8 -11 10 -8Q11 -6 11 1Q12 8 11 18Q11 27 10 35Q9 42 8 45Q7 48 5 49Q3 50 2 50Q0 50 -2 50Q-3 50 -5 49Q-7 48 -8 45Q-9 42 -10 35Q-11 27 -11 18Q-12 8 -11 1Q-11 -6 -10 -8Q-8 -11 -6 -11Q-4 -11 -2 -10Z" fill="#FF8FC7"/><path d="M-11 -6Q-11 -5 -8 -6Q-6 -7 -3 -7Q1 -8 3 -8Q5 -8 7 -7Q9 -6 9 6Q9 18 8 30Q7 42 5 45Q3 48 2 48Q0 48 -2 48Q-4 48 -5 45Q-7 42 -7 30Q-8 17 -9 6Q-10 -6 -10 -7Q-9 -9 -8 -8Q-8 -7 -7 -7Q-7 -8 -8 -9Q-9 -10 -11 -8Q-12 -6 -12 6Q-13 18 -12 30Q-11 42 -9 47Q-7 51 -3 53Q0 54 4 54Q8 53 10 48Q12 43 13 30Q14 18 14 6Q13 -6 10 -10Q7 -13 3 -12Q0 -11 -3 -10Q-6 -9 -9 -8Q-11 -6 -11 -6Z" fill="#2E2E2E"/><path d="M9 62Q8 63 7 64Q6 65 4 65Q3 66 1 66Q0 66 -1 66Q-3 66 -4 65Q-6 65 -7 64Q-8 63 -9 62Q-9 61 -10 60Q-11 59 -11 57Q-11 56 -11 55Q-11 53 -10 52Q-9 51 -9 50Q-8 49 -7 48Q-6 47 -4 47Q-3 46 -1 46Q0 46 1 46Q3 46 4 47Q6 47 7 48Q8 49 9 50Q9 51 10 52Q11 53 11 55Q11 56 11 57Q11 59 10 60Q9 61 9 62Z" fill="#E2A77E"/><path d="M11 56Q11 56 10 57Q9 59 8 60Q6 62 5 62Q3 63 2 63Q0 63 -2 63Q-3 63 -5 62Q-7 62 -8 60Q-9 59 -9 58Q-9 56 -8 55Q-7 54 -6 53Q-5 52 -4 51Q-3 51 -1 50Q0 50 2 50Q3 50 5 50Q7 50 8 51Q9 53 10 54Q11 56 10 57Q10 57 10 58Q10 58 10 58Q10 59 11 58Q11 58 11 57Q11 56 11 54Q10 52 10 50Q9 48 7 46Q5 45 2 44Q0 44 -2 44Q-5 45 -7 46Q-9 47 -11 49Q-12 51 -12 54Q-13 56 -12 58Q-11 60 -10 63Q-9 65 -7 67Q-5 68 -3 69Q0 70 3 70Q6 70 8 68Q10 66 11 63Q11 60 11 58Q12 56 11 56Z" fill="#2E2E2E"/><path d="M-4 54Q-4 54 -1 55Q1 55 3 53Q5 52 5 51Q5 51 2 51Q0 51 -2 52Q-4 54 -4 54Z" fill="#2E2E2E"/></g></g><g data-part="scarf" data-j="130 276" transform="translate(130 276)"><g transform="translate(-130 -276)"><path d="M207 263Q219 264 223 267Q227 270 227 274Q227 279 224 282Q221 286 215 288Q209 291 200 293Q192 294 183 295Q175 296 168 295Q160 294 153 292Q146 289 140 289Q133 288 127 290Q121 291 115 295Q110 298 103 302Q97 306 89 312Q81 318 72 325Q64 331 56 336Q49 340 43 340Q38 341 33 339Q29 337 28 333Q27 330 31 325Q34 321 41 315Q48 309 56 303Q63 298 70 294Q77 289 84 286Q92 282 98 279Q105 276 110 274Q115 271 119 270Q123 268 130 267Q137 266 150 265Q164 264 180 263Q196 263 207 263Z" fill="#FF6B5B"/><path d="M132 262Q132 263 152 263Q173 262 193 264Q213 265 217 268Q221 270 218 275Q214 280 205 283Q195 286 183 288Q170 289 160 287Q149 284 138 283Q128 281 118 285Q109 288 100 294Q91 300 78 309Q65 318 54 326Q43 333 36 333Q29 333 27 330Q26 327 32 321Q39 314 50 307Q61 299 71 293Q82 286 91 281Q101 275 109 272Q118 268 125 266Q132 264 140 263Q148 262 154 262Q159 262 159 262Q159 261 153 261Q148 260 140 261Q132 261 124 263Q117 264 108 267Q99 270 89 275Q78 279 67 285Q56 291 45 300Q34 309 27 317Q20 325 23 332Q26 338 36 340Q46 342 58 333Q70 325 83 316Q95 306 104 300Q113 295 121 292Q128 289 138 291Q147 292 159 295Q170 297 183 295Q197 293 208 290Q219 286 222 278Q226 270 220 264Q215 257 194 258Q173 258 152 260Q132 261 132 262Z" fill="#2E2E2E"/></g></g><path d="M187 238Q192 240 194 244Q196 248 197 254Q197 260 196 264Q194 268 189 270Q184 271 177 271Q170 271 165 270Q160 268 158 264Q156 260 155 254Q155 248 156 244Q158 240 163 238Q168 237 175 237Q182 237 187 238Z" fill="#E2A77E"/><path d="M158 240Q158 241 166 241Q175 241 183 242Q191 242 193 248Q196 254 194 260Q193 267 185 268Q177 270 169 268Q161 267 160 260Q158 254 159 247Q159 241 161 240Q164 239 166 240Q169 241 169 240Q169 240 166 239Q164 238 160 239Q157 240 156 247Q155 254 157 262Q159 270 168 272Q177 275 187 273Q196 271 198 262Q199 254 196 246Q193 238 184 237Q175 236 166 238Q158 240 158 240Z" fill="#2E2E2E"/><path d="M205 267Q218 269 224 272Q230 275 233 281Q236 286 238 295Q240 305 244 323Q248 341 252 363Q255 385 250 401Q246 417 226 424Q207 430 179 431Q152 431 132 425Q112 419 107 403Q103 387 105 364Q108 341 112 323Q116 305 118 296Q119 287 122 282Q124 277 130 274Q136 271 148 269Q161 267 177 266Q193 266 205 267Z" fill="#FF8FC7"/><path d="M130 266Q130 267 150 266Q170 266 190 267Q211 268 219 272Q226 276 229 288Q232 300 238 329Q244 358 241 384Q238 410 205 417Q173 424 140 418Q108 412 105 386Q102 359 107 330Q112 301 116 289Q120 277 125 272Q131 267 138 266Q145 265 151 266Q157 266 157 266Q157 265 151 264Q145 263 137 264Q130 265 124 270Q118 275 113 287Q108 300 102 329Q96 359 100 388Q104 416 139 424Q173 432 209 424Q244 416 247 387Q250 358 243 329Q236 299 233 287Q229 274 221 268Q213 261 191 261Q170 261 150 263Q130 265 130 266Z" fill="#2E2E2E"/><path d="M170 300Q170 300 170 326Q170 352 171 378Q172 404 172 404Q172 404 173 378Q173 352 172 326Q170 300 170 300Z" fill="#2E2E2E"/><ellipse cx="176" cy="318" rx="3" ry="3" fill="#2E2E2E"/><ellipse cx="177" cy="340" rx="3" ry="3" fill="#2E2E2E"/><ellipse cx="178" cy="362" rx="3" ry="3" fill="#2E2E2E"/><g data-part="head" data-j="176 250" transform="translate(176 250)"><g transform="translate(-176 -250)"><g data-part="hair" data-j="150 120" transform="translate(150 120)"><g transform="translate(-150 -120)"><path d="M123 58Q130 52 139 48Q148 45 159 43Q169 41 180 40Q190 40 200 42Q210 43 219 46Q229 49 236 54Q244 58 249 64Q254 70 257 77Q260 84 261 90Q262 96 262 100Q261 104 259 106Q257 109 254 110Q250 110 244 107Q238 104 230 98Q223 93 214 90Q206 86 197 85Q187 85 177 86Q167 87 159 90Q150 92 143 95Q136 99 131 103Q125 107 120 114Q116 120 113 129Q110 138 108 148Q106 159 105 169Q104 180 105 190Q106 200 108 210Q110 221 111 230Q112 240 111 250Q109 261 107 270Q105 280 101 286Q98 292 93 292Q89 293 84 289Q78 285 74 279Q70 272 68 262Q65 251 64 238Q63 225 62 213Q62 200 63 189Q63 179 65 168Q67 158 69 149Q72 140 75 132Q79 124 83 117Q87 110 91 103Q96 96 101 88Q106 80 111 72Q116 64 123 58Z" fill="#2E2E2E"/></g></g><path d="M157 84Q165 82 174 81Q182 80 191 81Q201 82 209 84Q217 86 224 90Q231 93 237 99Q244 104 248 110Q253 116 256 123Q258 131 260 139Q261 147 261 156Q261 164 260 172Q259 181 257 189Q255 197 252 205Q249 212 244 219Q240 225 234 231Q228 237 221 242Q215 246 208 249Q202 251 195 253Q188 254 182 254Q175 254 169 253Q163 251 157 249Q151 246 146 242Q141 238 137 233Q133 227 129 221Q126 214 124 207Q121 200 119 193Q118 185 117 178Q116 170 115 162Q115 154 115 145Q115 137 115 128Q116 119 118 111Q121 104 127 99Q133 94 140 90Q148 86 157 84Z" fill="#E2A77E"/><ellipse cx="150" cy="198" rx="14" ry="10" fill="#FF8FC7"/><ellipse cx="244" cy="186" rx="10" ry="8" fill="#FF8FC7"/><path d="M116 100Q117 101 126 96Q136 90 148 86Q161 82 173 82Q186 83 198 85Q210 87 220 92Q230 97 238 105Q246 113 249 124Q252 135 252 148Q253 160 251 172Q249 184 245 195Q241 207 234 216Q226 225 217 232Q208 239 199 242Q189 245 180 246Q170 247 162 244Q153 242 146 237Q138 232 132 224Q126 216 123 205Q119 195 116 184Q114 173 113 162Q112 150 113 136Q114 123 115 112Q117 100 121 97Q124 94 128 94Q131 94 131 93Q131 92 127 92Q123 93 119 96Q115 100 113 111Q110 122 109 136Q108 150 109 162Q109 174 111 185Q113 197 118 207Q122 218 128 227Q133 236 142 243Q150 249 160 252Q169 256 180 256Q191 256 202 252Q214 248 224 240Q234 232 241 221Q248 210 253 198Q257 186 259 173Q261 160 259 147Q258 134 254 123Q250 111 242 101Q235 92 224 85Q213 79 200 76Q187 73 173 75Q160 76 147 82Q134 88 125 94Q116 99 116 100Z" fill="#2E2E2E"/><path d="M166 75Q176 72 186 72Q195 72 205 74Q215 76 224 79Q232 82 238 87Q245 92 250 98Q255 104 256 108Q258 112 255 112Q252 111 246 109Q240 106 234 105Q228 104 223 106Q218 109 213 113Q208 116 204 118Q200 120 197 118Q194 115 192 111Q190 107 187 104Q184 102 179 104Q174 107 167 111Q161 116 156 118Q150 120 145 118Q139 116 134 111Q130 107 129 103Q128 98 133 93Q139 88 148 83Q157 78 166 75Z" fill="#2E2E2E"/><path d="M105 178Q107 180 119 166Q130 153 141 138Q152 124 150 122Q149 121 137 135Q125 148 114 163Q103 177 105 178Z" fill="#5813F8"/><path d="M150 122Q151 123 155 121Q160 120 160 115Q161 111 160 110Q160 110 156 112Q152 114 151 118Q150 122 150 122Z" fill="#2E2E2E"/><path d="M104 178Q104 178 117 165Q129 152 140 137Q150 122 150 122Q150 122 138 135Q126 149 115 163Q104 178 104 178Z" fill="#2E2E2E"/><path d="M154 128Q154 129 159 128Q164 126 168 124Q172 122 177 123Q181 124 185 125Q190 125 190 125Q190 125 187 122Q183 119 177 117Q172 116 166 118Q161 120 157 124Q154 128 154 128Z" fill="#2E2E2E"/><path d="M210 121Q210 122 215 121Q220 121 224 119Q228 118 232 119Q237 120 241 121Q246 122 246 122Q246 122 243 118Q239 115 234 113Q228 110 222 112Q217 114 213 117Q210 121 210 121Z" fill="#2E2E2E"/><path d="M204 160Q204 160 206 166Q207 172 209 178Q211 184 209 185Q207 186 205 187Q202 189 202 189Q202 190 206 191Q210 192 213 188Q216 184 214 178Q211 171 208 165Q204 160 204 160Z" fill="#2E2E2E"/><path d="M203 205Q208 205 213 203Q218 202 222 199Q227 197 229 197Q232 196 232 199Q233 201 231 206Q230 210 227 214Q225 218 222 221Q218 223 214 226Q210 228 206 229Q202 230 199 230Q195 230 192 229Q189 228 186 226Q184 224 182 221Q180 218 178 214Q177 210 177 207Q178 204 182 204Q186 203 191 204Q197 205 203 205Z" fill="#2E2E2E"/><path d="M204 208Q208 208 212 207Q216 205 220 203Q225 201 227 200Q230 199 231 200Q232 200 231 202Q230 203 229 204Q227 206 224 208Q221 209 217 211Q214 213 210 214Q206 215 202 215Q199 215 196 215Q192 214 190 214Q187 213 185 212Q184 211 183 210Q182 209 183 208Q184 207 187 207Q190 207 195 208Q199 208 204 208Z" fill="#FFFFFF"/><path d="M178 204Q178 205 185 206Q191 208 200 209Q209 210 217 207Q224 204 227 201Q230 198 230 202Q229 205 226 210Q223 216 218 220Q213 223 207 225Q202 227 197 227Q193 226 189 224Q186 223 183 218Q180 213 180 209Q179 204 181 204Q183 204 185 205Q188 205 188 204Q188 204 185 203Q183 202 180 203Q177 204 178 209Q178 214 180 220Q182 226 186 230Q190 233 197 234Q203 235 210 233Q217 231 223 226Q229 221 232 214Q235 207 234 200Q233 194 227 195Q221 197 214 199Q208 202 200 203Q192 203 185 203Q178 203 178 204Z" fill="#2E2E2E"/><ellipse cx="126" cy="224" rx="6" ry="6" fill="#C1FF72"/><path d="M132 224Q132 224 131 225Q131 226 130 227Q129 227 128 228Q128 228 127 228Q126 228 125 228Q124 228 124 228Q123 227 122 227Q121 226 122 225Q122 224 122 223Q123 223 123 222Q124 222 124 222Q125 221 125 221Q126 221 127 221Q127 221 128 221Q129 221 130 221Q131 222 131 223Q132 224 132 224Q132 225 131 225Q131 225 131 225Q132 226 132 225Q132 225 132 225Q132 224 132 223Q132 222 131 220Q131 219 130 218Q129 217 127 217Q126 216 125 217Q123 217 122 218Q121 219 120 220Q119 221 119 223Q119 224 119 225Q120 227 120 228Q121 229 122 231Q123 232 124 232Q126 233 128 233Q129 232 131 231Q132 230 132 228Q132 226 132 225Q132 224 132 224Z" fill="#2E2E2E"/><g data-part="eyes-open" data-j="0 0" transform="translate(0 0)"><path d="M182 155Q182 157 181 158Q180 159 179 160Q177 161 176 162Q175 162 174 163Q172 163 171 163Q170 163 168 163Q167 162 166 162Q165 161 163 160Q162 159 161 158Q160 157 160 155Q159 154 159 153Q158 151 158 150Q158 148 158 146Q158 145 159 143Q159 142 160 141Q160 139 161 138Q162 137 163 136Q165 135 166 134Q167 134 168 133Q170 133 171 133Q172 133 174 133Q175 134 176 134Q177 135 179 136Q180 137 181 138Q182 139 182 141Q183 142 183 143Q184 145 184 146Q184 148 184 150Q184 151 183 153Q183 154 182 155Z" fill="#FFFFFF"/><path d="M184 148Q184 148 183 150Q183 152 181 154Q180 156 179 157Q177 158 176 159Q174 160 173 160Q171 161 169 161Q168 160 166 160Q165 159 163 157Q162 156 161 154Q160 152 160 150Q160 148 161 146Q162 144 162 143Q163 141 165 140Q166 139 167 138Q168 137 170 137Q171 136 173 136Q174 136 176 137Q177 137 179 139Q181 140 182 142Q183 144 183 146Q184 148 184 149Q183 150 183 150Q183 151 183 151Q184 151 184 151Q184 150 184 149Q184 148 184 146Q184 144 183 141Q182 139 181 137Q180 135 178 133Q176 132 173 132Q171 131 169 132Q166 132 164 133Q162 134 160 136Q159 138 158 140Q157 143 156 145Q156 148 157 151Q157 153 158 155Q159 158 161 160Q162 162 164 164Q166 165 168 166Q171 167 174 167Q177 166 179 165Q181 163 182 161Q184 158 184 155Q184 152 184 150Q184 148 184 148Z" fill="#2E2E2E"/><ellipse cx="174" cy="149" rx="6" ry="7" fill="#2E2E2E"/><ellipse cx="176" cy="145" rx="2" ry="2" fill="#FFFFFF"/><path d="M236 151Q236 153 235 154Q234 155 233 156Q231 157 230 158Q229 158 228 159Q226 159 225 159Q224 159 222 159Q221 158 220 158Q219 157 217 156Q216 155 215 154Q214 153 214 151Q213 150 213 149Q212 147 212 146Q212 144 212 142Q212 141 213 139Q213 138 214 137Q214 135 215 134Q216 133 217 132Q219 131 220 130Q221 130 222 129Q224 129 225 129Q226 129 228 129Q229 130 230 130Q231 131 233 132Q234 133 235 134Q236 135 236 137Q237 138 237 139Q238 141 238 142Q238 144 238 146Q238 147 237 149Q237 150 236 151Z" fill="#FFFFFF"/><path d="M238 144Q238 144 237 146Q237 148 235 150Q234 152 233 153Q231 154 230 155Q228 156 227 156Q225 157 223 157Q222 156 220 156Q219 155 217 153Q216 152 215 150Q214 148 214 146Q214 144 215 142Q216 140 216 139Q217 137 219 136Q220 135 221 134Q222 133 224 133Q225 132 227 132Q228 132 230 133Q231 133 233 135Q235 136 236 138Q237 140 237 142Q238 144 238 145Q237 146 237 146Q237 147 237 147Q238 147 238 147Q238 146 238 145Q238 144 238 142Q238 140 237 137Q236 135 235 133Q234 131 232 129Q230 128 227 128Q225 127 223 128Q220 128 218 129Q216 130 214 132Q213 134 212 136Q211 139 210 141Q210 144 211 147Q211 149 212 151Q213 154 215 156Q216 158 218 160Q220 161 222 162Q225 163 228 163Q231 162 233 161Q235 159 236 157Q238 154 238 151Q238 148 238 146Q238 144 238 144Z" fill="#2E2E2E"/><ellipse cx="228" cy="145" rx="6" ry="7" fill="#2E2E2E"/><ellipse cx="230" cy="141" rx="2" ry="2" fill="#FFFFFF"/><path d="M155 138Q155 138 158 138Q160 137 160 135Q160 132 160 132Q160 132 158 133Q156 134 156 136Q155 138 155 138Z" fill="#2E2E2E"/><path d="M240 133Q240 133 242 134Q244 134 245 132Q246 131 246 130Q246 130 244 130Q242 130 241 131Q240 133 240 133Z" fill="#2E2E2E"/></g><g data-part="eyes-closed" data-j="0 0" transform="translate(0 0)" opacity="0"><path d="M158 154Q159 155 163 154Q167 153 169 151Q171 149 174 150Q177 151 181 152Q185 154 185 153Q185 153 183 149Q180 145 176 143Q171 141 166 143Q162 146 160 150Q158 154 158 154Z" fill="#2E2E2E"/><path d="M212 150Q213 151 217 150Q221 149 223 147Q225 146 228 146Q231 147 235 148Q239 149 239 149Q239 149 237 145Q234 141 230 139Q225 137 220 139Q216 142 214 146Q212 150 212 150Z" fill="#2E2E2E"/><path d="M185 153Q185 153 187 154Q190 154 191 152Q192 151 192 150Q192 150 190 150Q188 150 186 151Q185 153 185 153Z" fill="#2E2E2E"/><path d="M239 149Q239 149 241 150Q244 150 245 148Q246 147 246 146Q246 146 244 146Q242 146 240 147Q239 149 239 149Z" fill="#2E2E2E"/></g></g></g><g data-part="arm-near-upper" data-j="124 288" data-rest="-19.80" transform="translate(124 288) rotate(-19.80)"><path d="M-2 -14Q0 -13 2 -14Q5 -14 7 -14Q10 -14 11 -11Q13 -8 13 0Q14 9 13 20Q13 32 12 40Q11 49 10 53Q8 57 6 59Q4 61 2 61Q0 61 -2 61Q-4 61 -6 59Q-8 57 -10 53Q-11 49 -12 40Q-13 32 -13 20Q-14 9 -13 0Q-13 -8 -11 -11Q-10 -14 -7 -14Q-5 -14 -2 -14Z" fill="#FF8FC7"/><path d="M-13 -8Q-13 -7 -10 -8Q-7 -10 -3 -10Q1 -11 4 -11Q6 -12 9 -10Q11 -8 11 6Q12 20 10 34Q9 49 6 53Q4 58 2 58Q0 58 -2 58Q-4 58 -7 53Q-9 49 -10 34Q-11 20 -11 6Q-12 -8 -11 -10Q-11 -11 -10 -10Q-9 -9 -9 -10Q-8 -10 -10 -11Q-11 -13 -12 -10Q-14 -8 -14 6Q-15 20 -14 35Q-13 49 -10 55Q-8 61 -4 64Q0 66 5 64Q10 63 12 56Q14 50 15 35Q16 20 16 6Q15 -8 12 -12Q8 -16 4 -15Q0 -14 -4 -13Q-8 -11 -10 -10Q-13 -8 -13 -8Z" fill="#2E2E2E"/><g data-part="arm-near-fore" data-j="0 53.1413" data-rest="-41.15" transform="translate(0 53.1413) rotate(-41.15)"><g transform="rotate(60.95) translate(-142 -338)"><path d="M186 280Q191 280 200 281Q210 281 223 281Q236 281 249 281Q262 282 275 282Q288 283 302 284Q315 284 325 285Q335 286 340 286Q344 286 345 285Q346 285 347 286Q347 286 347 286Q348 287 348 288Q347 289 347 293Q347 297 347 306Q347 315 347 328Q347 340 347 352Q346 364 346 376Q346 388 345 400Q344 412 344 420Q343 429 343 433Q343 437 344 438Q344 439 343 440Q343 440 343 440Q342 441 341 441Q340 440 336 440Q331 440 321 439Q311 439 298 438Q284 437 271 437Q258 436 245 436Q232 436 219 436Q206 436 196 436Q187 436 182 436Q178 437 177 437Q176 437 175 436Q175 436 175 436Q174 435 174 434Q175 433 175 429Q175 425 176 416Q176 407 177 395Q178 384 178 372Q178 360 179 347Q179 335 179 322Q179 310 179 300Q179 291 179 287Q178 283 178 282Q178 281 179 280Q179 280 179 280Q180 279 181 280Q182 280 186 280Z" fill="#C1FF72"/><path d="M177 272Q182 272 191 273Q201 273 214 273Q227 273 240 273Q252 274 266 274Q279 275 293 276Q306 276 316 277Q326 278 331 278Q335 278 336 277Q337 277 338 278Q338 278 338 278Q339 279 339 280Q338 281 338 285Q338 289 338 298Q338 307 338 320Q338 332 338 344Q338 356 337 368Q337 380 336 392Q335 404 335 412Q334 421 334 425Q334 429 335 430Q335 431 334 432Q334 432 334 432Q333 433 332 433Q331 432 327 432Q322 432 312 431Q302 431 289 430Q275 429 262 429Q248 428 236 428Q223 428 210 428Q197 428 187 428Q178 428 173 428Q169 429 168 429Q167 429 166 428Q166 428 166 428Q165 427 165 426Q166 425 166 421Q166 417 167 408Q167 399 168 387Q169 376 169 364Q170 352 170 339Q170 327 170 314Q170 302 170 292Q170 283 170 279Q169 275 169 274Q169 273 170 272Q170 272 170 272Q171 271 172 272Q173 272 177 272Z" fill="#FFFFFF"/><path d="M170 272Q170 273 171 273Q171 273 177 273Q182 274 197 275Q213 276 233 277Q252 278 273 280Q293 281 309 283Q326 284 331 284Q337 284 336 282Q335 281 335 280Q335 279 335 284Q334 289 335 304Q335 319 335 338Q334 356 333 374Q333 392 332 407Q332 421 332 426Q332 431 332 430Q331 430 332 429Q333 429 328 429Q322 428 306 427Q289 426 269 426Q249 425 229 425Q209 425 193 425Q178 424 173 425Q168 425 168 426Q168 426 169 426Q169 427 170 422Q170 417 171 403Q171 388 172 370Q172 352 172 333Q171 314 171 298Q170 283 170 278Q170 273 171 273Q171 273 171 273Q172 272 173 273Q174 273 174 272Q174 272 173 271Q172 271 171 271Q170 271 169 272Q169 273 169 278Q169 283 169 298Q169 314 168 333Q167 351 166 370Q165 388 164 402Q163 417 163 422Q162 427 163 429Q164 431 165 433Q167 435 173 435Q178 435 194 435Q209 434 229 434Q248 434 269 436Q289 437 305 437Q322 438 327 438Q333 439 336 438Q338 436 338 434Q338 431 338 426Q338 421 339 407Q340 393 341 375Q342 357 342 338Q341 319 342 304Q342 289 342 284Q343 279 342 278Q340 276 339 275Q337 273 332 274Q326 274 310 273Q293 272 273 272Q253 271 233 271Q213 271 198 271Q182 272 177 272Q171 272 171 271Q170 271 170 272Z" fill="#2E2E2E"/><path d="M39 10Q28 10 20 7Q12 3 7 -3Q3 -9 3 -16Q3 -22 5 -28Q7 -33 11 -36Q14 -39 19 -40Q19 -41 19 -40Q19 -40 19 -39Q14 -36 11 -30Q8 -24 8 -17Q8 -10 12 -4Q16 1 23 4Q30 7 39 7Q46 7 53 5Q60 2 66 -3Q71 -7 76 -13Q80 -19 83 -25Q84 -27 85 -28Q86 -30 86 -31Q84 -31 82 -31Q80 -31 79 -31Q76 -31 73 -31Q70 -31 68 -30Q65 -29 63 -26Q63 -26 63 -25Q62 -25 62 -25Q62 -25 61 -26Q61 -26 62 -27Q64 -32 68 -34Q72 -36 77 -36Q78 -36 82 -36Q85 -35 88 -35Q92 -44 96 -51Q100 -58 103 -63Q96 -65 88 -67Q80 -69 70 -69Q63 -69 58 -67Q52 -65 48 -62Q44 -59 42 -55Q40 -51 40 -47Q40 -43 42 -40Q43 -38 46 -36Q49 -35 52 -35Q56 -35 59 -37Q62 -39 64 -42Q66 -45 66 -46Q67 -48 67 -48Q69 -48 68 -47Q68 -42 65 -39Q63 -36 59 -34Q56 -32 52 -32Q48 -32 44 -34Q40 -36 38 -40Q35 -44 35 -50Q35 -54 37 -58Q39 -63 43 -66Q47 -70 53 -72Q59 -74 67 -74Q73 -74 80 -73Q86 -72 92 -70Q98 -68 105 -65Q107 -68 109 -69Q110 -71 112 -71Q113 -71 114 -71Q114 -70 114 -70Q114 -70 114 -69Q113 -68 112 -68Q109 -68 106 -65Q113 -62 120 -61Q127 -59 132 -59Q137 -59 138 -60Q140 -61 140 -62Q140 -63 140 -63Q141 -63 141 -63Q142 -62 142 -61Q142 -59 139 -57Q136 -56 132 -56Q126 -56 119 -58Q112 -60 105 -62Q102 -58 99 -51Q97 -43 93 -34Q98 -34 102 -34Q107 -33 110 -33Q111 -33 111 -33Q111 -32 109 -31Q107 -31 104 -31Q100 -31 96 -31Q96 -31 94 -31Q93 -31 92 -31Q91 -28 90 -26Q89 -24 88 -21Q84 -11 78 -5Q72 1 65 4Q58 8 51 9Q44 10 39 10ZM114 0Q113 0 111 0Q110 -1 109 -2Q108 -4 108 -6Q108 -9 109 -12Q111 -16 112 -18Q111 -18 111 -19Q111 -20 112 -21Q113 -23 114 -25Q115 -27 116 -29Q117 -31 118 -32Q119 -35 122 -35H128Q126 -33 125 -32Q123 -30 121 -26Q121 -26 121 -25Q120 -23 119 -21Q118 -19 117 -17Q116 -15 115 -13Q114 -10 113 -9Q113 -7 113 -6Q113 -2 115 -2Q118 -2 121 -6Q124 -10 127 -14Q129 -19 132 -24Q134 -28 136 -32Q137 -35 140 -35H145Q143 -33 141 -29Q139 -26 136 -20Q135 -18 134 -16Q133 -14 132 -11Q131 -9 131 -6Q131 -3 134 -3Q137 -3 140 -7Q144 -12 147 -19Q148 -19 148 -19Q148 -19 148 -18Q147 -16 145 -13Q144 -9 142 -6Q140 -4 138 -2Q135 0 132 0Q130 0 128 -2Q127 -4 127 -7Q127 -10 128 -13Q126 -10 124 -7Q122 -4 119 -2Q117 0 114 0ZM137 1Q141 -6 144 -14Q147 -21 151 -27Q153 -31 154 -32Q156 -34 158 -34Q159 -34 160 -34Q161 -33 162 -33Q162 -33 162 -33Q161 -33 159 -29Q156 -26 154 -22Q152 -18 150 -14Q152 -17 154 -19Q156 -21 159 -24Q161 -26 164 -28Q168 -30 171 -32Q174 -33 176 -33Q177 -33 177 -33Q177 -33 176 -31Q175 -29 173 -26Q172 -23 170 -19Q168 -16 167 -12Q166 -9 165 -7Q165 -6 165 -5Q165 -3 165 -2Q166 -2 167 -2Q169 -2 171 -4Q173 -5 174 -8Q176 -11 178 -14Q180 -17 181 -19Q182 -19 182 -18Q181 -16 179 -12Q177 -9 175 -6Q173 -3 171 -2Q168 0 165 0Q163 0 161 -1Q159 -2 159 -6Q159 -7 159 -9Q160 -10 160 -11Q161 -13 162 -16Q163 -18 166 -22Q166 -23 166 -24Q166 -24 166 -25Q166 -26 165 -26Q164 -26 163 -25Q161 -24 158 -21Q156 -19 152 -15Q149 -10 144 -2Q144 0 143 0Q142 0 141 0Q140 0 139 0Q138 0 137 1ZM168 35Q166 35 164 34Q163 33 163 30Q163 25 166 16Q169 8 173 -3Q172 -5 172 -7Q172 -10 174 -12Q176 -13 177 -13Q181 -21 185 -29Q188 -37 192 -44Q195 -51 198 -56Q200 -59 202 -61Q204 -63 207 -63Q207 -63 209 -63Q210 -62 211 -62Q209 -60 205 -55Q202 -50 198 -43Q194 -36 190 -27Q185 -19 182 -11Q183 -9 184 -7Q184 -5 185 -2Q188 -2 191 -4Q194 -7 196 -11Q198 -15 200 -19Q201 -19 201 -18Q200 -14 197 -10Q195 -6 192 -3Q189 0 185 0V3Q185 8 184 14Q183 20 180 24Q178 29 175 32Q172 35 168 35ZM182 -1H183Q183 -3 182 -5Q181 -7 181 -8L178 -3Q179 -1 182 -1ZM170 32Q171 32 172 31Q174 30 175 28Q177 25 179 20Q181 15 182 10Q183 5 183 1Q181 1 180 0Q178 0 177 -1Q175 6 172 12Q170 19 169 24Q169 26 168 27Q168 28 168 29Q168 32 170 32ZM206 0Q202 0 200 -3Q198 -6 198 -10Q198 -14 200 -18Q201 -23 204 -27Q207 -30 210 -33Q214 -35 217 -35Q221 -35 223 -32Q225 -30 225 -25Q225 -22 224 -19Q223 -16 221 -12Q223 -11 225 -11Q228 -11 230 -13Q232 -15 234 -19Q235 -19 235 -18Q233 -14 231 -12Q228 -10 224 -10Q222 -10 221 -11Q218 -6 214 -3Q210 0 206 0ZM207 -2Q210 -2 212 -4Q214 -6 216 -9Q218 -11 219 -13Q217 -16 217 -17Q217 -19 217 -19Q217 -21 218 -22Q219 -23 220 -23Q221 -23 222 -22Q222 -23 223 -24Q223 -25 223 -26Q223 -29 222 -30Q221 -32 219 -32Q217 -32 214 -30Q212 -28 210 -25Q208 -22 206 -19Q205 -16 204 -13Q204 -10 204 -8Q204 -5 205 -4Q206 -2 207 -2ZM238 0Q235 0 233 -2Q231 -4 231 -7Q231 -10 232 -14Q233 -17 234 -20Q235 -25 238 -32Q240 -38 243 -44Q246 -50 249 -55Q251 -59 254 -61Q257 -63 259 -63Q260 -63 261 -62Q262 -61 262 -58Q262 -57 262 -54Q261 -52 260 -50Q256 -42 251 -34Q247 -26 239 -19Q238 -16 237 -13Q236 -10 236 -8Q236 -2 241 -2Q244 -2 248 -7Q252 -11 255 -19Q256 -19 256 -19Q256 -19 256 -18Q255 -16 254 -12Q252 -9 250 -6Q248 -3 245 -2Q242 0 238 0ZM240 -22Q244 -26 247 -31Q250 -36 253 -41Q256 -46 258 -51Q259 -53 259 -54Q260 -56 260 -57Q260 -59 259 -59Q259 -59 258 -58Q257 -57 256 -56Q254 -53 252 -49Q250 -44 247 -40Q245 -35 243 -30Q241 -26 240 -22ZM258 0Q254 0 253 -2Q251 -4 251 -7Q251 -9 252 -10Q252 -12 252 -13L259 -30Q259 -31 259 -32Q259 -32 259 -33Q258 -34 258 -34L264 -34Q265 -35 266 -34Q266 -34 266 -33Q266 -32 266 -31Q265 -28 263 -25Q261 -21 260 -18Q258 -14 257 -10Q256 -7 256 -5Q256 -4 256 -3Q257 -2 259 -2Q261 -2 263 -4Q265 -6 267 -8Q268 -11 270 -14Q272 -17 273 -19Q274 -19 274 -18Q273 -16 271 -13Q270 -10 268 -7Q266 -4 263 -2Q261 0 258 0ZM267 -41Q266 -41 265 -42Q264 -43 264 -44Q264 -46 265 -47Q266 -48 268 -48Q270 -48 270 -48Q272 -47 272 -45Q272 -44 270 -42Q269 -41 267 -41ZM279 0Q275 0 273 -3Q271 -6 271 -10Q271 -14 272 -18Q274 -23 277 -27Q280 -30 283 -33Q286 -35 290 -35Q294 -35 296 -32Q298 -30 298 -25Q298 -22 297 -19Q296 -16 294 -12Q295 -11 298 -11Q301 -11 303 -13Q305 -15 306 -19Q308 -19 308 -18Q306 -14 303 -12Q301 -10 297 -10Q295 -10 293 -11Q290 -6 287 -3Q283 0 279 0ZM280 -2Q282 -2 285 -4Q287 -6 289 -9Q291 -11 292 -13Q290 -16 290 -17Q290 -19 290 -19Q290 -21 290 -22Q292 -23 292 -23Q294 -23 295 -22Q295 -23 295 -24Q295 -25 295 -26Q295 -29 294 -30Q293 -32 291 -32Q289 -32 287 -30Q285 -28 283 -25Q281 -22 279 -19Q278 -16 277 -13Q276 -10 276 -8Q276 -5 277 -4Q278 -2 280 -2Z" fill="#2E2E2E" transform="translate(192 344) rotate(2) scale(0.4)"/><path d="M33 6Q22 6 15 3Q9 0 5 -5Q2 -9 2 -15Q2 -21 5 -26Q8 -30 13 -34Q18 -38 25 -40Q31 -42 37 -42Q31 -44 28 -47Q25 -51 25 -55Q25 -59 27 -63Q30 -66 34 -69Q39 -73 44 -75Q50 -77 55 -78Q61 -80 67 -80Q76 -80 81 -77Q86 -74 86 -69Q86 -65 82 -60Q77 -56 69 -54Q67 -54 67 -54Q66 -54 66 -55Q66 -55 66 -56Q66 -56 68 -56Q73 -58 77 -62Q80 -65 80 -70Q80 -73 77 -75Q74 -77 67 -77Q61 -77 55 -76Q49 -74 44 -71Q39 -68 36 -64Q32 -60 32 -55Q32 -52 34 -50Q36 -47 40 -46Q43 -45 46 -44Q49 -43 52 -42Q53 -42 53 -42Q54 -41 54 -41Q54 -39 52 -38Q51 -38 48 -38Q47 -38 45 -38Q43 -38 40 -38Q37 -38 34 -37Q30 -37 26 -36Q21 -34 17 -31Q14 -27 11 -23Q9 -19 9 -15Q9 -10 12 -6Q14 -2 19 1Q24 3 33 3Q41 3 48 1Q55 -1 62 -4Q68 -7 72 -10Q76 -13 78 -16Q80 -19 80 -22Q80 -24 76 -25Q75 -25 75 -26Q75 -26 77 -26Q80 -26 82 -24Q84 -22 84 -20Q84 -14 76 -8Q71 -4 64 -1Q57 2 49 4Q41 6 33 6ZM91 1Q88 1 87 -1Q86 -2 86 -5Q86 -8 86 -11Q87 -14 89 -18Q88 -18 88 -19Q89 -21 90 -24Q90 -26 90 -30Q90 -31 90 -32Q90 -33 89 -34Q89 -34 90 -34Q91 -34 92 -34Q93 -34 94 -34Q94 -34 95 -35Q95 -35 96 -35Q97 -35 97 -34Q98 -33 97 -30Q97 -28 96 -24Q96 -21 94 -18Q93 -15 92 -11Q91 -8 91 -5Q91 -3 92 -3Q93 -2 94 -2Q96 -2 98 -5Q100 -7 102 -10Q104 -13 105 -16Q105 -18 105 -22Q105 -25 106 -28Q106 -32 108 -34Q110 -37 112 -37Q114 -37 114 -35Q114 -35 113 -32Q112 -29 111 -24Q110 -20 108 -17Q107 -16 107 -15Q108 -13 109 -12Q110 -11 111 -11Q113 -11 115 -13Q117 -15 119 -19Q120 -19 120 -18Q118 -14 116 -12Q114 -10 111 -10Q108 -10 106 -13Q104 -10 102 -6Q100 -3 97 -1Q94 1 91 1ZM126 0Q122 0 119 -2Q116 -4 116 -9Q116 -13 118 -18Q120 -23 123 -27Q126 -31 130 -33Q134 -36 137 -36Q139 -36 141 -35Q143 -34 143 -31Q143 -28 141 -25Q139 -22 136 -20Q134 -19 132 -18Q130 -17 127 -16Q125 -15 123 -15Q123 -14 122 -12Q122 -10 122 -8Q122 -6 123 -4Q124 -2 127 -2Q130 -2 133 -4Q136 -5 138 -8Q140 -11 142 -14Q143 -17 144 -19Q146 -19 146 -18Q144 -16 143 -12Q141 -9 139 -6Q136 -3 133 -1Q130 0 126 0ZM124 -17Q126 -17 129 -18Q132 -19 135 -22Q137 -24 139 -27Q140 -29 140 -31Q140 -34 139 -34Q137 -34 135 -32Q133 -30 130 -26Q128 -24 127 -21Q125 -18 124 -17ZM135 1Q138 -6 142 -14Q145 -21 148 -27Q150 -31 152 -32Q153 -34 156 -34Q156 -34 157 -34Q158 -33 159 -33Q160 -33 160 -33Q158 -33 156 -29Q154 -26 152 -22Q149 -18 148 -14Q150 -17 152 -19Q154 -21 156 -24Q159 -26 162 -28Q165 -30 168 -32Q172 -33 174 -33Q174 -33 175 -33Q175 -33 174 -31Q172 -29 171 -26Q169 -23 167 -19Q166 -16 164 -12Q163 -9 163 -7Q162 -6 162 -5Q162 -3 163 -2Q164 -2 164 -2Q166 -2 168 -4Q170 -5 172 -8Q174 -11 175 -14Q177 -17 178 -19Q179 -19 179 -18Q178 -16 177 -12Q175 -9 173 -6Q171 -3 168 -2Q166 0 163 0Q161 0 159 -1Q157 -2 157 -6Q157 -7 157 -9Q157 -10 158 -11Q158 -13 159 -16Q160 -18 163 -22Q164 -23 164 -24Q164 -24 164 -25Q164 -26 163 -26Q162 -26 160 -25Q158 -24 156 -21Q153 -19 150 -15Q146 -10 142 -2Q141 0 140 0Q140 0 138 0Q137 0 136 0Q135 0 135 1ZM199 -53Q198 -51 196 -48Q194 -45 193 -42Q192 -40 191 -38H200Q200 -38 200 -37Q199 -36 198 -36H190Q189 -33 187 -29Q185 -25 184 -21Q183 -17 182 -14Q181 -10 181 -8Q181 -5 181 -3Q182 -2 184 -2Q187 -2 190 -5Q192 -7 194 -11Q197 -15 198 -19Q199 -19 199 -18Q198 -16 197 -12Q195 -9 193 -6Q191 -3 188 -2Q186 0 183 0Q179 0 177 -2Q176 -4 176 -8Q176 -11 177 -15Q178 -18 179 -23Q181 -27 182 -30Q183 -34 184 -36H178Q178 -36 178 -37Q179 -38 180 -38H185Q186 -40 187 -42Q188 -45 190 -48Q191 -50 194 -51Q196 -53 199 -53ZM200 0Q196 0 194 -2Q191 -5 191 -8Q191 -10 192 -12Q193 -14 195 -14L195 -14Q198 -18 200 -22Q202 -26 204 -31Q206 -35 209 -37Q211 -40 214 -40Q215 -40 217 -39Q218 -39 218 -38Q218 -37 217 -37Q216 -37 216 -38Q215 -38 214 -38Q212 -38 211 -36Q210 -34 210 -31Q210 -28 211 -26Q212 -24 213 -22Q214 -20 215 -18Q216 -16 216 -14Q216 -9 214 -6Q212 -3 209 -1H209Q214 -1 218 -6Q221 -11 225 -19Q226 -19 226 -18Q224 -14 222 -10Q220 -5 216 -3Q213 0 209 0Q207 0 205 0Q203 0 200 0ZM199 -10Q199 -8 200 -6Q201 -3 204 -2Q206 -4 208 -7Q209 -10 209 -14Q209 -16 209 -19Q208 -22 208 -25Q207 -28 207 -30Q207 -31 207 -31Q207 -32 207 -32Q205 -30 203 -26Q202 -22 200 -19Q198 -16 197 -14Q199 -13 199 -10ZM196 -5Q196 -4 197 -2Q198 -1 200 -1Q201 -1 202 -1Q200 -3 198 -5Q197 -7 197 -9Q196 -8 196 -7Q196 -6 196 -5Z" fill="#2E2E2E" transform="translate(208 390) rotate(2) scale(0.4)"/><path d="M194 408Q194 409 202 412Q209 415 220 416Q230 418 239 418Q249 417 258 415Q267 414 276 412Q285 411 293 408Q301 406 307 401Q312 397 315 394Q319 391 318 390Q318 390 314 392Q311 395 305 397Q299 400 291 402Q284 404 275 406Q266 408 257 409Q248 410 239 411Q230 412 220 410Q210 409 202 408Q194 408 194 408Z" fill="#5813F8"/><g transform="rotate(-14 196 302)"><path d="M192 303Q192 302 191 301Q191 300 191 299Q190 298 191 297Q191 296 191 296Q192 295 192 294Q193 294 194 294Q194 293 195 294Q196 294 196 295Q197 296 197 296Q198 296 198 296Q198 296 199 295Q199 294 200 294Q200 293 201 294Q202 294 203 294Q203 295 204 296Q204 296 204 297Q205 298 204 299Q204 300 204 301Q204 302 203 303Q202 304 201 305Q200 306 199 307Q198 308 196 307Q195 306 194 305Q193 304 192 303Z" fill="#FF6B5B"/><path d="M196 307Q196 306 195 305Q193 303 192 302Q191 300 190 299Q190 298 191 297Q191 296 192 296Q192 295 193 295Q193 294 193 294Q194 295 195 296Q196 298 198 296Q199 295 199 295Q199 295 200 295Q200 294 201 295Q202 296 202 297Q202 298 201 299Q201 300 200 302Q198 303 197 305Q196 306 195 306Q195 306 194 305Q194 304 194 304Q194 305 194 305Q194 306 195 307Q196 307 198 306Q200 305 202 303Q204 302 204 300Q205 298 204 296Q204 295 203 294Q202 292 200 292Q199 291 198 292Q197 293 196 293Q196 294 196 293Q195 293 194 292Q193 291 192 292Q190 292 189 293Q188 295 188 296Q188 298 189 299Q189 301 191 303Q193 304 194 305Q196 307 196 307Z" fill="#2E2E2E"/></g><path d="M339 288Q338 289 337 290Q336 291 334 291Q333 292 331 292Q330 292 329 292Q327 292 326 291Q324 291 323 290Q322 289 321 288Q321 287 320 286Q319 285 319 283Q319 282 319 281Q319 279 320 278Q321 277 321 276Q322 275 323 274Q324 273 326 273Q327 272 329 272Q330 272 331 272Q333 272 334 273Q336 273 337 274Q338 275 339 276Q339 277 340 278Q341 279 341 281Q341 282 341 283Q341 285 340 286Q339 287 339 288Z" fill="#E2A77E"/><path d="M341 282Q341 282 340 283Q339 285 338 286Q336 288 335 288Q333 289 332 289Q330 289 328 289Q327 289 325 288Q324 288 322 286Q321 285 321 284Q322 282 322 281Q323 280 324 279Q325 278 326 278Q328 277 329 277Q330 276 331 276Q333 276 335 276Q337 276 338 277Q339 279 340 280Q341 282 340 283Q340 283 340 284Q340 284 340 284Q340 285 341 284Q341 284 341 283Q341 282 341 280Q341 278 340 276Q339 274 337 272Q335 271 332 270Q330 270 327 270Q325 270 323 272Q321 273 319 275Q318 277 317 280Q317 282 318 284Q319 286 320 289Q321 291 323 293Q325 295 327 295Q330 296 333 296Q336 296 338 294Q340 291 341 289Q341 286 341 284Q342 282 341 282Z" fill="#2E2E2E"/></g><path d="M-2 -12Q0 -12 2 -12Q5 -13 7 -13Q9 -13 11 -10Q12 -8 12 -1Q13 5 12 14Q12 23 11 30Q10 37 9 41Q7 44 5 45Q4 47 2 47Q0 47 -2 47Q-4 47 -5 45Q-7 44 -9 41Q-10 37 -11 30Q-12 23 -12 14Q-13 5 -12 -1Q-12 -8 -11 -10Q-9 -13 -7 -13Q-5 -13 -2 -12Z" fill="#FF8FC7"/><path d="M-12 -8Q-12 -7 -9 -8Q-6 -9 -3 -9Q1 -9 3 -10Q6 -10 8 -9Q10 -8 10 3Q10 14 9 25Q8 37 6 40Q4 44 2 44Q0 45 -2 45Q-4 44 -6 41Q-8 37 -9 25Q-9 14 -10 3Q-11 -8 -10 -9Q-10 -11 -9 -10Q-8 -9 -8 -9Q-8 -10 -9 -11Q-10 -12 -11 -10Q-13 -8 -13 3Q-14 14 -13 26Q-12 38 -9 42Q-7 47 -4 49Q0 51 4 50Q8 49 11 43Q13 38 14 26Q15 14 15 3Q14 -8 11 -12Q8 -15 4 -14Q0 -13 -4 -12Q-7 -11 -10 -10Q-12 -8 -12 -8Z" fill="#2E2E2E"/><path d="M9 52Q8 53 7 54Q6 55 5 55Q3 56 2 56Q0 56 -2 56Q-3 56 -5 55Q-6 55 -7 54Q-8 53 -9 52Q-10 51 -11 49Q-12 48 -12 47Q-12 45 -12 44Q-12 42 -11 41Q-10 40 -9 39Q-8 37 -7 37Q-6 36 -5 35Q-3 35 -2 34Q0 34 2 34Q3 35 5 35Q6 36 7 37Q8 37 9 39Q10 40 11 41Q12 42 12 44Q12 45 12 47Q12 48 11 49Q10 51 9 52Z" fill="#E2A77E"/><path d="M12 45Q12 45 11 47Q10 49 9 50Q7 52 5 52Q4 53 2 53Q0 54 -2 53Q-4 53 -5 52Q-7 52 -8 50Q-10 49 -10 47Q-10 45 -9 44Q-8 42 -7 41Q-6 40 -4 40Q-3 39 -2 39Q0 38 2 38Q3 38 5 38Q7 39 9 40Q10 42 11 43Q12 45 11 46Q11 47 11 47Q11 48 11 48Q11 48 12 48Q12 47 12 46Q12 45 12 43Q11 41 10 39Q9 36 7 35Q5 33 3 33Q0 32 -3 32Q-5 33 -8 34Q-10 36 -11 38Q-13 40 -13 43Q-14 45 -13 48Q-12 50 -11 52Q-10 55 -8 57Q-6 59 -3 60Q0 61 3 60Q6 60 9 58Q11 55 11 52Q12 49 12 47Q13 45 12 45Z" fill="#2E2E2E"/><path d="M-5 43Q-5 44 -2 44Q1 45 3 43Q5 41 5 40Q5 40 2 40Q0 40 -3 41Q-5 43 -5 43Z" fill="#2E2E2E"/></g></g><g data-part="hearts" data-j="62 250" transform="translate(62 250)"><g transform="translate(-62 -250)"><g transform="rotate(-10 62 250)"><path d="M58 251Q57 250 56 248Q56 247 55 246Q55 245 56 244Q56 243 56 242Q57 242 58 241Q59 240 59 240Q60 240 61 240Q61 241 62 241Q63 242 63 243Q64 243 64 243Q65 242 66 241Q66 241 67 240Q67 240 68 240Q69 240 70 241Q71 242 71 242Q72 243 72 244Q72 245 72 246Q72 247 71 248Q71 250 70 251Q69 252 68 254Q66 255 65 256Q64 257 62 256Q61 255 60 254Q59 252 58 251Z" fill="#FF8FC7"/><path d="M62 255Q62 255 60 254Q59 252 57 250Q56 248 55 246Q55 245 55 244Q56 243 57 242Q58 242 58 241Q58 241 59 241Q59 241 61 243Q62 244 64 243Q66 242 66 241Q66 241 67 241Q67 241 68 242Q69 242 69 243Q69 245 68 246Q68 247 66 249Q65 251 63 253Q62 255 61 255Q61 254 60 254Q60 253 60 253Q59 253 60 254Q60 255 61 256Q62 256 65 255Q67 254 69 252Q72 250 72 247Q72 245 72 243Q71 242 70 240Q69 238 67 238Q65 237 64 238Q63 239 62 240Q62 240 62 240Q61 239 60 238Q59 237 57 238Q55 238 54 240Q53 241 53 243Q53 245 53 247Q54 249 56 251Q58 253 60 254Q62 256 62 255Z" fill="#2E2E2E"/></g></g></g></g></g></svg>
+        <svg class="walker walker--blob" data-walker="blob" viewBox="-20 -10 240 238.7" preserveAspectRatio="xMidYMax meet" data-rig='{"type":"blob","Tc":1.0,"phase":0.5,"stride":34,"lift":11,"heel":4,"stance":0.6,"T":22,"S":22,"ankle0":206,"hmid":36,"A":2.5,"hips":[118,80],"blink":[3,5],"scale":1.5}' aria-hidden="true"><g data-part="shadow" data-j="100 218" transform="translate(100 218)"><ellipse rx="92.04" ry="11" fill="#2E2E2E" opacity=".07"/><ellipse rx="78" ry="7" fill="#2E2E2E" opacity=".13"/></g><g data-part="thigh-far" data-j="80 170" transform="translate(80 170)"><path d="M0 -4Q-2 -4 -2 0Q-2 3 -2 7Q-1 11 -2 14Q-2 17 -2 19Q-2 22 0 22Q3 22 3 20Q4 18 4 14Q4 11 4 7Q4 3 3 -1Q3 -4 0 -4Z" fill="#2E2E2E"/><g data-part="shin-far" data-j="0 22" transform="translate(0 22)"><path d="M0 -4Q-2 -4 -2 0Q-2 3 -1 7Q-1 11 -1 14Q-2 17 -2 20Q-2 22 0 22Q2 22 3 20Q3 18 4 14Q4 11 4 7Q3 3 3 -1Q2 -4 0 -4Z" fill="#2E2E2E"/><g data-part="foot-far" data-j="0 22" transform="translate(0 22)"><path d="M16 8Q15 9 14 10Q13 10 12 11Q11 11 10 11Q8 12 7 12Q6 12 4 12Q2 12 1 12Q0 12 -2 11Q-3 11 -4 11Q-5 10 -6 10Q-7 9 -8 8Q-9 8 -9 7Q-10 6 -10 6Q-10 5 -10 4Q-10 4 -9 3Q-9 2 -8 2Q-7 1 -6 0Q-5 0 -4 -1Q-3 -1 -2 -1Q0 -2 1 -2Q2 -2 4 -2Q6 -2 7 -2Q8 -2 10 -1Q11 -1 12 -1Q13 0 14 0Q15 1 16 2Q17 2 17 3Q18 4 18 4Q18 5 18 6Q18 6 17 7Q17 8 16 8Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="thigh-near" data-j="118 170" transform="translate(118 170)"><path d="M0 -4Q-2 -4 -2 0Q-2 3 -2 7Q-1 11 -2 14Q-2 17 -2 19Q-2 22 0 22Q3 22 4 20Q4 18 4 14Q4 11 4 7Q4 3 3 -1Q3 -4 0 -4Z" fill="#2E2E2E"/><g data-part="shin-near" data-j="0 22" transform="translate(0 22)"><path d="M0 -4Q-2 -4 -2 0Q-2 3 -2 7Q-1 11 -2 14Q-2 17 -2 19Q-2 22 0 22Q3 22 3 20Q4 18 4 14Q4 11 4 7Q4 3 3 -1Q3 -4 0 -4Z" fill="#2E2E2E"/><g data-part="foot-near" data-j="0 22" transform="translate(0 22)"><path d="M16 8Q15 9 14 10Q13 10 12 11Q11 11 10 11Q8 12 7 12Q6 12 4 12Q2 12 1 12Q0 12 -2 11Q-3 11 -4 11Q-5 10 -6 10Q-7 9 -8 8Q-9 8 -9 7Q-10 6 -10 6Q-10 5 -10 4Q-10 4 -9 3Q-9 2 -8 2Q-7 1 -6 0Q-5 0 -4 -1Q-3 -1 -2 -1Q0 -2 1 -2Q2 -2 4 -2Q6 -2 7 -2Q8 -2 10 -1Q11 -1 12 -1Q13 0 14 0Q15 1 16 2Q17 2 17 3Q18 4 18 4Q18 5 18 6Q18 6 17 7Q17 8 16 8Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="torso" data-j="100 178" transform="translate(100 178)"><g transform="translate(-100 -178)"><g data-part="arm-far" data-j="28 108" data-rest="8.00" transform="translate(28 108) rotate(8.00)"><path d="M0 0Q-1 -1 -4 4Q-7 9 -11 15Q-14 21 -15 28Q-17 34 -17 39Q-18 44 -16 44Q-14 44 -13 40Q-12 35 -10 29Q-9 23 -6 17Q-3 11 -1 6Q2 1 0 0Z" fill="#2E2E2E"/><ellipse cx="-16" cy="44" rx="6.5" ry="6.5" fill="#2E2E2E"/></g><use href="#ff-logo" x="10" y="0" width="180" height="180"/><path d="M78 122Q78 123 82 127Q86 132 93 136Q100 139 108 136Q116 133 120 127Q125 122 124 121Q124 121 118 123Q112 126 106 128Q100 131 94 129Q89 127 84 124Q78 122 78 122Z" fill="#2E2E2E"/><g data-part="arm-near" data-j="172 108" data-rest="-8.00" transform="translate(172 108) rotate(-8.00)"><path d="M0 0Q-2 1 1 6Q3 11 6 17Q10 23 11 29Q13 35 13 39Q14 44 16 44Q18 44 18 39Q17 34 16 27Q15 21 11 15Q8 8 5 4Q2 -1 0 0Z" fill="#2E2E2E"/><ellipse cx="16" cy="44" rx="6.5" ry="6.5" fill="#2E2E2E"/></g></g></g></svg>
+        <svg class="walker walker--cat-brush" data-walker="cat-brush" viewBox="-80 -30 410 242.3" preserveAspectRatio="xMidYMax meet" data-rig='{"type":"cat","Tc":0.9,"phase":0.18,"stride":42,"lift":16,"heel":4,"stance":0.64,"T":30,"S":32,"ankle0":188,"hmid":55,"A":3,"body":[140,128],"legs":{"near-back":[104,0.0,1],"near-front":[200,0.25,-1],"far-back":[86,0.5,1],"far-front":[182,0.75,-1]},"blink":[3.0,6.0],"scale":1.3,"sleepy":false}' aria-hidden="true"><g data-part="shadow" data-j="142 200" transform="translate(142 200)"><ellipse rx="108.56" ry="11" fill="#2E2E2E" opacity=".07"/><ellipse rx="92" ry="7" fill="#2E2E2E" opacity=".13"/></g><g data-part="marks" data-j="0 0" transform="translate(0 0)"><path d="M36 160Q36 160 27 159Q19 158 10 160Q2 162 2 162Q2 163 11 164Q19 166 28 163Q36 161 36 160Z" fill="#2E2E2E"/><path d="M30 184Q30 184 21 183Q13 183 4 184Q-4 186 -4 186Q-4 187 5 188Q13 189 22 187Q30 185 30 184Z" fill="#2E2E2E"/><path d="M24 208Q24 208 15 207Q7 207 -2 208Q-10 210 -10 210Q-10 211 -1 212Q7 213 16 211Q24 209 24 208Z" fill="#2E2E2E"/></g><g data-part="thigh-far-back" data-j="86 133" transform="translate(86 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#EDE6FF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q0 -7 3 -7Q5 -8 7 -7Q8 -6 8 2Q8 10 8 18Q7 26 6 29Q6 31 6 32Q5 32 4 33Q2 34 1 35Q0 35 -1 35Q-3 34 -4 33Q-5 32 -6 32Q-6 31 -6 29Q-6 26 -7 18Q-8 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -11 29Q-10 32 -10 34Q-9 36 -7 38Q-6 40 -3 41Q0 43 3 42Q6 41 8 39Q10 37 11 35Q12 33 12 29Q12 26 12 18Q13 10 12 2Q12 -6 9 -9Q6 -12 3 -12Q0 -11 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-far-back" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#EDE6FF"/><path d="M-8 -4Q-8 -3 -6 -4Q-4 -5 -2 -5Q0 -6 2 -6Q3 -6 5 -5Q6 -4 6 4Q6 11 5 18Q5 26 5 28Q5 30 5 30Q5 29 3 30Q0 30 -3 30Q-5 29 -5 30Q-5 30 -4 28Q-4 26 -5 18Q-6 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -6Q-9 -4 -9 3Q-9 11 -9 18Q-9 26 -9 29Q-9 31 -8 34Q-7 36 -4 37Q0 38 4 37Q7 37 9 34Q11 31 10 29Q10 26 11 19Q11 11 11 3Q10 -4 8 -7Q5 -10 3 -9Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-far-back" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#EDE6FF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -5Q8 -4 10 -3Q12 -3 14 -2Q16 0 18 1Q19 3 19 4Q19 6 19 7Q19 8 18 9Q17 10 10 10Q4 11 -1 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 1Q-9 -1 -9 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -7 -8 -7Q-10 -6 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-12 9 -11 12Q-9 15 -2 16Q4 17 11 16Q18 16 21 14Q24 12 24 9Q24 6 23 4Q22 1 21 -1Q20 -3 17 -5Q15 -8 12 -9Q8 -10 4 -10Q-1 -9 -5 -8Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="thigh-far-front" data-j="182 133" transform="translate(182 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#EDE6FF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q1 -7 2 -7Q4 -7 6 -6Q8 -6 8 2Q8 10 8 18Q7 26 7 29Q6 31 6 32Q5 32 4 34Q3 35 1 35Q0 36 -1 35Q-3 35 -4 34Q-6 33 -6 32Q-7 31 -6 29Q-6 26 -7 18Q-7 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -11 29Q-10 32 -9 34Q-9 35 -7 37Q-5 39 -3 41Q0 42 3 41Q6 41 8 39Q10 37 11 35Q12 33 12 29Q12 26 12 18Q13 10 13 2Q12 -7 9 -9Q7 -12 3 -12Q0 -12 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-far-front" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#EDE6FF"/><path d="M-8 -4Q-8 -3 -6 -4Q-4 -5 -2 -5Q1 -5 2 -6Q3 -6 5 -5Q6 -4 6 4Q6 11 6 18Q5 26 5 28Q5 30 5 30Q5 29 3 30Q0 30 -3 30Q-5 30 -5 30Q-5 31 -5 28Q-4 26 -5 18Q-5 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -6Q-9 -4 -9 3Q-10 11 -10 18Q-9 26 -9 29Q-9 31 -8 34Q-7 36 -4 37Q0 37 4 37Q7 37 9 34Q10 31 10 29Q10 26 10 19Q11 11 10 3Q10 -4 8 -7Q5 -10 3 -10Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-far-front" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#EDE6FF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -5Q8 -4 10 -4Q12 -3 15 -2Q17 -1 18 1Q19 3 19 4Q19 6 19 7Q19 8 18 9Q16 9 10 10Q4 10 -1 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 2Q-9 -1 -8 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -7 -8 -7Q-10 -6 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-13 9 -11 12Q-9 16 -2 16Q4 17 11 17Q18 17 21 14Q24 12 24 9Q23 6 23 4Q22 1 21 -1Q19 -3 17 -5Q15 -7 12 -9Q8 -10 3 -9Q-1 -9 -5 -7Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="body" data-j="140 128" transform="translate(140 128)"><g transform="translate(-140 -128)"><g data-part="tail-1" data-j="70 112" transform="translate(70 112)"><path d="M0 1Q1 -3 -3 -7Q-7 -11 -12 -14Q-18 -17 -22 -21Q-25 -25 -29 -29Q-32 -33 -34 -32Q-36 -31 -35 -26Q-34 -20 -30 -13Q-27 -6 -21 -1Q-15 4 -8 4Q-2 4 0 1Z" fill="#2E2E2E"/><path d="M0 0Q0 0 -5 -3Q-9 -6 -15 -10Q-21 -13 -24 -18Q-28 -23 -31 -28Q-33 -32 -34 -32Q-35 -32 -33 -27Q-31 -22 -27 -16Q-24 -10 -18 -6Q-12 -2 -6 -1Q0 1 0 0Z" fill="#FFFFFF"/><g data-part="tail-2" data-j="-34 -32" transform="translate(-34 -32)"><path d="M0 0Q2 -1 3 -5Q4 -10 5 -15Q5 -19 8 -24Q10 -29 9 -34Q9 -40 5 -42Q1 -43 -3 -39Q-7 -35 -9 -28Q-11 -21 -10 -14Q-8 -7 -5 -3Q-2 1 0 0Z" fill="#2E2E2E"/><path d="M0 0Q1 0 0 -5Q0 -9 -1 -14Q-2 -20 0 -26Q1 -32 3 -37Q5 -42 4 -42Q4 -42 1 -37Q-1 -33 -4 -26Q-6 -20 -5 -14Q-4 -8 -2 -4Q-1 0 0 0Z" fill="#FFFFFF"/><g data-part="tail-3" data-j="4 -42" transform="translate(4 -42)"><path d="M1 1Q5 4 10 3Q16 3 18 -1Q21 -4 22 -6Q24 -8 26 -10Q27 -13 26 -17Q25 -21 22 -21Q19 -22 15 -21Q10 -20 6 -16Q1 -12 -1 -7Q-3 -2 1 1Z" fill="#2E2E2E"/><path d="M0 0Q1 0 4 -2Q8 -5 12 -8Q15 -12 18 -14Q21 -16 24 -16Q26 -17 26 -18Q26 -18 23 -18Q21 -18 17 -16Q13 -15 9 -11Q5 -8 2 -4Q0 0 0 0Z" fill="#FFFFFF"/><path d="M0 1Q2 3 10 -2Q17 -6 25 -12Q32 -17 31 -19Q29 -22 21 -17Q14 -12 6 -7Q-1 -2 0 1Z" fill="#2E2E2E"/><path d="M0 0Q1 2 9 -3Q16 -8 24 -13Q31 -18 30 -20Q29 -21 22 -16Q14 -11 7 -6Q-1 -1 0 0Z" fill="#FFD84D"/><path d="M39 -31Q42 -32 44 -32Q46 -32 47 -31Q49 -30 50 -29Q50 -28 49 -26Q47 -24 45 -21Q43 -19 40 -17Q38 -16 36 -17Q34 -17 32 -19Q29 -21 29 -22Q28 -24 30 -26Q31 -27 34 -29Q37 -30 39 -31Z" fill="#5813F8"/><path d="M28 -24Q28 -24 32 -25Q36 -26 39 -27Q43 -29 45 -29Q47 -29 48 -29Q49 -28 46 -25Q44 -22 41 -20Q38 -18 35 -19Q33 -20 31 -22Q28 -24 29 -25Q30 -25 31 -26Q33 -26 33 -27Q33 -27 31 -27Q29 -26 29 -25Q28 -24 29 -21Q31 -18 35 -15Q39 -13 43 -16Q47 -19 50 -23Q52 -27 50 -30Q48 -33 45 -33Q42 -34 38 -32Q34 -29 31 -27Q28 -24 28 -24Z" fill="#2E2E2E"/><ellipse cx="52" cy="-8" rx="4" ry="4" fill="#5813F8"/><ellipse cx="58" cy="6" rx="2.6" ry="2.6" fill="#5813F8"/></g></g></g><path d="M102 86Q110 84 120 83Q129 82 140 81Q150 81 160 81Q170 82 179 84Q187 86 195 89Q203 92 208 96Q214 100 217 105Q220 109 221 115Q222 120 222 125Q222 130 221 135Q220 140 218 144Q215 149 211 152Q206 156 198 158Q190 160 180 161Q170 162 160 162Q150 162 140 162Q130 162 120 161Q109 160 101 158Q92 156 85 153Q79 150 73 145Q68 141 65 137Q62 132 61 127Q61 121 62 116Q64 110 67 105Q70 100 75 96Q80 93 87 90Q94 88 102 86Z" fill="#FFFFFF"/><path d="M136 90Q143 91 147 94Q151 97 153 101Q155 105 155 109Q155 113 152 116Q149 119 143 122Q138 125 132 126Q127 127 121 126Q116 125 110 123Q105 121 101 118Q97 115 96 112Q94 108 95 105Q96 101 98 98Q101 95 107 93Q113 92 122 91Q130 90 136 90Z" fill="#FF6B5B"/><path d="M84 106Q86 106 88 109Q90 112 92 117Q93 122 94 126Q94 130 92 133Q89 135 86 137Q82 138 79 138Q76 138 74 135Q73 132 72 127Q71 122 72 118Q72 114 74 111Q76 109 78 107Q81 106 84 106Z" fill="#FF6B5B"/><path d="M70 100Q71 101 79 98Q87 94 99 91Q111 88 125 88Q140 88 155 88Q169 88 181 91Q193 94 203 98Q212 102 215 109Q219 115 219 122Q219 130 217 136Q215 143 210 148Q205 153 192 155Q180 158 165 158Q150 158 135 158Q120 157 106 155Q93 153 84 148Q74 144 69 138Q64 132 64 123Q65 115 68 108Q71 101 74 99Q78 97 81 96Q83 96 83 95Q83 94 80 94Q77 95 73 97Q69 99 66 107Q62 114 61 123Q61 132 66 140Q71 148 81 154Q91 161 105 164Q119 167 134 168Q150 169 166 168Q181 167 195 165Q209 162 216 155Q223 148 225 139Q227 131 226 122Q225 114 220 106Q216 98 206 92Q196 86 183 82Q171 78 155 78Q140 77 125 79Q110 82 98 86Q86 91 78 95Q70 99 70 100Z" fill="#2E2E2E"/><g data-part="head" data-j="214 112" transform="translate(214 112)"><g transform="translate(-214 -112)"><path d="M200 30Q202 24 207 26Q211 28 217 34Q223 40 225 45Q228 50 224 54Q220 58 213 62Q206 65 201 66Q196 66 195 60Q194 54 196 44Q197 35 200 30Z" fill="#FFFFFF"/><path d="M196 66Q197 66 199 55Q201 44 203 37Q205 30 210 33Q215 35 220 43Q225 50 219 54Q212 58 204 61Q196 64 196 62Q196 60 198 56Q199 52 198 52Q197 52 196 56Q194 60 195 65Q196 69 206 67Q216 65 224 58Q232 51 225 41Q219 32 210 26Q200 21 198 32Q195 43 195 54Q196 66 196 66Z" fill="#2E2E2E"/><path d="M202 31Q203 27 206 29Q208 31 212 36Q215 40 217 44Q219 49 217 51Q215 54 211 56Q207 58 204 58Q201 58 201 54Q200 49 200 42Q201 35 202 31Z" fill="#FF8FC7"/><path d="M265 20Q270 18 273 25Q276 31 278 42Q280 54 280 61Q280 68 275 67Q270 67 262 62Q255 58 250 53Q246 48 248 42Q250 36 256 29Q261 22 265 20Z" fill="#FFFFFF"/><path d="M246 48Q247 49 254 41Q261 33 265 27Q268 21 272 32Q277 43 277 54Q278 66 271 63Q265 59 256 53Q247 47 248 45Q249 43 252 41Q255 39 254 38Q254 38 250 39Q247 41 246 45Q245 49 253 57Q261 66 272 68Q284 71 283 57Q281 42 276 29Q271 16 263 22Q255 28 250 38Q245 48 246 48Z" fill="#2E2E2E"/><path d="M269 23Q271 21 273 26Q274 30 276 38Q277 46 277 52Q277 57 274 57Q272 57 267 54Q263 52 261 48Q259 45 260 40Q261 36 263 30Q266 25 269 23Z" fill="#FF8FC7"/><path d="M281 106Q279 110 277 113Q274 116 271 118Q268 121 265 123Q261 125 257 127Q253 128 249 129Q245 130 240 131Q236 131 232 131Q227 130 223 129Q219 128 215 127Q211 125 207 123Q204 121 201 118Q198 116 195 113Q193 110 191 106Q189 103 188 99Q187 95 186 92Q186 88 186 84Q187 81 188 77Q189 73 191 70Q193 67 195 63Q198 60 201 58Q204 55 207 53Q211 51 215 49Q219 48 223 47Q227 46 232 45Q236 45 240 45Q245 46 249 47Q253 48 257 49Q261 51 265 53Q268 55 271 58Q274 60 277 63Q279 66 281 70Q283 73 284 77Q285 81 286 84Q286 88 286 92Q285 95 284 99Q283 103 281 106Z" fill="#FFFFFF"/><ellipse cx="210" cy="102" rx="11" ry="8" fill="#FF8FC7"/><ellipse cx="266" cy="100" rx="9" ry="7" fill="#FF8FC7"/><path d="M286 88Q285 88 284 93Q283 98 280 103Q278 109 274 112Q269 116 264 119Q259 122 254 124Q248 125 242 126Q236 127 230 127Q224 126 218 124Q212 122 207 119Q202 116 199 112Q195 108 193 103Q190 98 190 93Q190 88 191 83Q193 78 196 74Q198 70 202 66Q205 63 209 60Q214 56 219 55Q225 53 230 52Q236 51 242 51Q248 52 253 53Q259 55 264 58Q269 60 274 64Q278 67 281 73Q283 78 284 83Q285 88 285 90Q285 93 284 94Q283 95 284 95Q285 96 285 94Q286 93 286 91Q287 88 286 83Q285 78 283 72Q280 66 277 61Q273 56 268 52Q263 48 256 46Q250 43 243 43Q236 42 229 42Q222 43 216 45Q210 48 204 51Q198 55 194 60Q189 64 187 70Q184 76 184 82Q183 88 184 94Q185 100 188 105Q191 111 195 116Q198 121 204 125Q209 129 215 132Q222 135 229 136Q236 137 243 137Q251 137 257 134Q264 131 269 127Q275 122 278 117Q282 111 283 105Q285 98 286 93Q287 88 286 88Z" fill="#2E2E2E"/><path d="M240 100Q242 100 242 101Q241 102 240 104Q239 105 237 106Q236 107 235 106Q233 105 232 104Q231 102 230 101Q230 100 232 100Q233 99 236 99Q239 99 240 100Z" fill="#FF8FC7"/><path d="M230 100Q230 100 233 101Q236 102 239 102Q241 101 240 102Q239 103 237 104Q236 105 235 104Q233 103 232 101Q231 100 231 100Q232 101 233 101Q234 100 234 100Q234 100 233 99Q232 99 230 100Q229 100 230 102Q231 105 234 107Q236 110 239 108Q242 106 243 103Q243 99 240 99Q236 98 233 99Q230 100 230 100Z" fill="#2E2E2E"/><path d="M226 113Q226 113 226 115Q227 117 229 119Q232 121 234 119Q236 117 236 116Q236 115 237 115Q237 116 239 118Q241 120 243 119Q245 117 246 115Q246 113 246 113Q246 113 244 114Q243 115 242 116Q241 116 240 115Q239 114 238 112Q236 110 234 112Q232 114 231 115Q231 116 230 116Q229 115 228 114Q226 113 226 113Z" fill="#2E2E2E"/><path d="M202 104Q202 104 195 102Q188 100 181 99Q174 98 174 98Q174 98 181 101Q188 103 195 104Q202 104 202 104Z" fill="#2E2E2E"/><path d="M202 112Q202 112 195 112Q189 113 182 114Q176 116 176 116Q176 116 183 117Q189 117 196 114Q202 112 202 112Z" fill="#2E2E2E"/><path d="M270 104Q270 104 277 104Q284 103 291 101Q298 98 298 98Q298 98 291 99Q284 100 277 102Q270 104 270 104Z" fill="#2E2E2E"/><path d="M270 112Q270 112 276 114Q283 116 289 116Q296 116 296 116Q296 116 290 114Q283 113 277 112Q270 112 270 112Z" fill="#2E2E2E"/><g data-part="eyes-open" data-j="0 0" transform="translate(0 0)"><path d="M224 92Q223 93 222 94Q221 95 220 96Q219 96 218 96Q217 96 216 96Q215 96 214 96Q213 95 212 94Q211 93 210 92Q210 91 209 90Q209 89 209 87Q208 86 209 85Q209 83 209 82Q210 81 210 80Q211 79 212 78Q213 77 214 76Q215 76 216 76Q217 76 218 76Q219 76 220 76Q221 77 222 78Q223 79 224 80Q224 81 225 82Q225 83 225 85Q226 86 225 87Q225 89 225 90Q224 91 224 92Z" fill="#FFFFFF"/><path d="M226 86Q225 86 225 88Q224 89 223 91Q222 92 220 93Q219 94 218 94Q217 94 216 94Q215 94 213 93Q212 92 211 91Q211 90 211 88Q211 86 211 84Q212 83 213 82Q214 81 214 80Q215 80 216 79Q217 79 218 79Q219 79 220 79Q222 79 223 81Q224 83 225 84Q225 86 225 87Q225 88 225 88Q224 88 225 89Q225 89 225 88Q226 88 226 87Q226 86 226 84Q225 82 225 80Q224 78 223 76Q221 75 219 74Q217 74 215 74Q213 75 211 76Q210 77 209 79Q208 81 207 84Q207 86 207 88Q208 90 209 92Q210 95 211 96Q212 98 215 99Q217 100 219 100Q222 99 224 97Q225 95 225 92Q226 90 226 88Q226 86 226 86Z" fill="#2E2E2E"/><ellipse cx="219" cy="88" rx="4.2" ry="5" fill="#2E2E2E"/><ellipse cx="220.5" cy="85" rx="1.6" ry="1.6" fill="#FFFFFF"/><path d="M262 92Q261 93 260 94Q259 95 258 96Q257 96 256 96Q255 96 254 96Q253 96 252 96Q251 95 250 94Q249 93 248 92Q248 91 247 90Q247 89 247 87Q246 86 247 85Q247 83 247 82Q248 81 248 80Q249 79 250 78Q251 77 252 76Q253 76 254 76Q255 76 256 76Q257 76 258 76Q259 77 260 78Q261 79 262 80Q262 81 263 82Q263 83 263 85Q264 86 263 87Q263 89 263 90Q262 91 262 92Z" fill="#FFFFFF"/><path d="M264 86Q263 86 263 88Q262 89 261 91Q260 92 258 93Q257 94 256 94Q255 94 254 94Q253 94 251 93Q250 92 249 91Q249 90 249 88Q249 86 249 84Q250 83 251 82Q252 81 252 80Q253 80 254 79Q255 79 256 79Q257 79 258 79Q260 79 261 81Q262 83 263 84Q263 86 263 87Q263 88 263 88Q262 88 263 89Q263 89 263 88Q264 88 264 87Q264 86 264 84Q263 82 263 80Q262 78 261 76Q259 75 257 74Q255 74 253 74Q251 75 249 76Q248 77 247 79Q246 81 245 84Q245 86 245 88Q246 90 247 92Q248 95 249 96Q250 98 253 99Q255 100 257 100Q260 99 262 97Q263 95 263 92Q264 90 264 88Q264 86 264 86Z" fill="#2E2E2E"/><ellipse cx="257" cy="88" rx="4.2" ry="5" fill="#2E2E2E"/><ellipse cx="258.5" cy="85" rx="1.6" ry="1.6" fill="#FFFFFF"/></g><g data-part="eyes-closed" data-j="0 0" transform="translate(0 0)" opacity="0"><path d="M206 90Q207 91 211 89Q214 88 216 87Q217 86 219 86Q221 87 224 89Q228 90 228 90Q228 90 227 86Q225 82 221 80Q217 77 213 79Q209 82 207 86Q206 90 206 90Z" fill="#2E2E2E"/><path d="M244 88Q245 89 249 88Q253 87 254 85Q255 83 257 84Q259 84 262 86Q266 88 266 88Q266 88 264 84Q263 81 259 78Q255 75 251 77Q247 80 245 84Q244 88 244 88Z" fill="#2E2E2E"/></g></g></g></g></g><g data-part="thigh-near-back" data-j="104 133" transform="translate(104 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#FFFFFF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q0 -7 3 -7Q5 -7 6 -6Q8 -6 8 2Q8 10 7 18Q7 26 6 28Q6 31 6 32Q5 32 4 33Q2 34 1 35Q0 35 -1 35Q-3 35 -4 34Q-6 33 -6 32Q-7 31 -7 29Q-7 26 -7 18Q-8 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -10 29Q-10 32 -9 34Q-9 36 -7 38Q-5 40 -3 41Q0 43 3 42Q6 41 8 39Q10 37 11 35Q12 33 12 29Q12 26 13 18Q13 10 13 2Q12 -6 9 -9Q6 -12 3 -12Q0 -11 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-near-back" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#FFFFFF"/><path d="M-8 -4Q-7 -3 -6 -4Q-4 -5 -2 -5Q1 -5 2 -5Q3 -6 5 -5Q6 -4 6 4Q6 11 5 18Q5 26 5 28Q5 31 5 30Q5 30 3 30Q0 30 -3 30Q-5 30 -5 30Q-5 31 -5 28Q-4 26 -5 18Q-5 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -6Q-9 -4 -9 3Q-10 11 -9 18Q-9 26 -9 29Q-9 31 -8 33Q-7 36 -3 36Q0 37 4 37Q7 36 9 34Q10 31 10 29Q10 26 10 19Q11 11 11 3Q10 -4 8 -7Q5 -10 3 -10Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-near-back" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#FFFFFF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -5Q8 -4 10 -4Q12 -3 14 -2Q17 -1 18 1Q19 2 19 4Q19 6 19 7Q19 8 18 9Q17 10 11 10Q4 10 -1 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 2Q-9 -1 -8 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -8 -8 -7Q-10 -7 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-13 9 -11 12Q-9 16 -2 16Q4 17 11 16Q18 16 21 14Q24 11 23 9Q23 6 22 4Q22 2 20 -1Q19 -3 17 -5Q15 -7 12 -9Q8 -10 3 -9Q-1 -9 -5 -8Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g><g data-part="thigh-near-front" data-j="200 133" transform="translate(200 133)"><path d="M-2 -10Q0 -10 2 -10Q4 -10 6 -10Q7 -10 9 -8Q10 -6 10 -1Q11 3 10 10Q10 16 9 21Q9 26 9 28Q9 31 8 32Q8 33 8 33Q7 34 6 35Q5 36 4 37Q3 37 1 38Q0 38 -1 38Q-3 37 -4 37Q-5 36 -6 35Q-7 34 -8 33Q-8 33 -8 32Q-9 31 -9 28Q-9 26 -9 21Q-10 16 -10 10Q-11 3 -10 -1Q-10 -6 -9 -8Q-7 -10 -6 -10Q-4 -10 -2 -10Z" fill="#FFFFFF"/><path d="M-10 -6Q-10 -5 -7 -6Q-5 -7 -2 -7Q0 -7 3 -7Q5 -7 6 -7Q8 -6 8 2Q8 10 7 18Q7 26 6 28Q6 31 5 32Q5 32 4 33Q2 34 1 35Q0 35 -1 35Q-3 35 -4 34Q-5 33 -6 32Q-6 31 -6 29Q-6 26 -7 18Q-8 10 -8 2Q-9 -6 -9 -7Q-8 -8 -8 -7Q-7 -7 -7 -7Q-6 -8 -8 -8Q-9 -9 -10 -8Q-11 -6 -11 2Q-12 10 -11 18Q-11 26 -11 29Q-10 32 -10 34Q-9 36 -7 38Q-6 40 -3 41Q0 43 3 42Q6 41 8 39Q11 37 11 35Q12 33 12 29Q12 26 13 18Q13 10 12 2Q12 -6 9 -9Q6 -12 3 -12Q0 -11 -3 -10Q-6 -9 -8 -8Q-10 -6 -10 -6Z" fill="#2E2E2E"/><g data-part="shin-near-front" data-j="0 30" transform="translate(0 30)"><path d="M-2 -8Q0 -8 2 -8Q3 -8 4 -8Q6 -8 7 -6Q8 -4 8 0Q8 5 8 11Q8 17 7 21Q7 26 7 28Q7 30 7 31Q7 31 7 32Q6 32 4 32Q2 33 0 33Q-2 33 -4 32Q-6 32 -7 32Q-7 31 -7 31Q-7 30 -7 28Q-7 26 -7 21Q-8 17 -8 11Q-8 5 -8 0Q-8 -4 -7 -6Q-6 -8 -4 -8Q-3 -8 -2 -8Z" fill="#FFFFFF"/><path d="M-8 -4Q-8 -3 -6 -4Q-4 -5 -2 -5Q1 -5 2 -5Q3 -6 5 -5Q6 -4 6 4Q6 11 5 18Q5 26 5 28Q5 30 5 30Q5 29 3 30Q0 30 -3 30Q-5 30 -5 30Q-5 31 -5 28Q-4 26 -5 18Q-5 11 -6 3Q-7 -4 -7 -5Q-6 -6 -6 -5Q-6 -5 -5 -5Q-5 -6 -6 -6Q-7 -7 -8 -5Q-9 -4 -9 3Q-10 11 -9 18Q-9 26 -9 29Q-9 31 -8 33Q-7 36 -3 36Q0 37 4 37Q7 37 9 34Q11 31 10 29Q10 26 11 19Q11 11 11 3Q10 -4 8 -7Q5 -10 3 -10Q0 -9 -3 -8Q-5 -7 -7 -6Q-8 -4 -8 -4Z" fill="#2E2E2E"/><g data-part="foot-near-front" data-j="0 32" transform="translate(0 32)"><path d="M5 -8Q8 -8 10 -7Q12 -7 14 -6Q15 -4 17 -3Q18 -2 19 -1Q20 1 20 2Q21 3 21 5Q21 6 21 7Q21 8 21 9Q20 11 19 11Q17 12 13 12Q9 13 4 13Q-1 13 -4 12Q-8 12 -9 11Q-11 10 -11 9Q-11 7 -11 6Q-11 4 -11 2Q-11 1 -11 -1Q-11 -3 -10 -5Q-9 -6 -7 -7Q-4 -8 -1 -8Q2 -8 5 -8Z" fill="#FFFFFF"/><path d="M-9 -6Q-9 -5 -5 -5Q-1 -5 3 -4Q8 -4 10 -4Q12 -3 14 -2Q16 -1 18 1Q19 3 19 4Q19 6 19 7Q19 8 18 9Q17 10 10 10Q4 11 -2 10Q-7 10 -9 9Q-10 8 -9 6Q-9 4 -9 2Q-9 -1 -8 -3Q-8 -5 -7 -6Q-6 -6 -5 -6Q-3 -6 -3 -7Q-3 -7 -5 -7Q-6 -7 -8 -7Q-10 -6 -11 -4Q-12 -2 -12 1Q-13 4 -13 7Q-13 9 -11 12Q-9 15 -2 16Q4 16 11 16Q18 16 21 14Q24 12 24 9Q23 6 23 4Q22 1 21 -1Q19 -3 17 -5Q15 -7 12 -9Q8 -10 3 -10Q-1 -9 -5 -8Q-9 -6 -9 -6Z" fill="#2E2E2E"/><path d="M10 4Q10 4 10 6Q10 8 10 9Q11 11 11 11Q11 11 11 9Q12 7 11 6Q10 4 10 4Z" fill="#2E2E2E"/><path d="M15 3Q15 3 15 5Q15 7 15 8Q16 10 16 10Q16 10 16 8Q17 6 16 5Q15 3 15 3Z" fill="#2E2E2E"/><circle data-ankle="1" r="0.6" fill="none"/></g></g></g></svg>
+      </div>
+      <!-- walkers:end -->
+    </section>
+
+    <!-- ============ Marquee band (§7.3) ============ -->
+    <section class="marquee" aria-label="Our services">
+      <p class="visually-hidden">Live caricature, live doodle art, copper plate calligraphy, live calligraphy, glitter and gem bar, live wedding paintings.</p>
+      <span class="path-anchor path-anchor--center" data-path-anchor="marquee"></span>
+      <div class="marquee__arc" aria-hidden="true">
+      <div class="marquee__band" data-marquee-band>
+        <div class="marquee__track" data-marquee>
+          <div class="marquee__group">
+            <span>Live Caricature</span><i></i>
+            <span>Live Doodle Art</span><i></i>
+            <span>Copper Plate Calligraphy</span><i></i>
+            <span>Live Calligraphy</span><i></i>
+            <span>Glitter + Gem Bar</span><i></i>
+            <span>Live Wedding Paintings</span><i></i>
+          </div>
+          <!-- second copy is cloned by JS for a seamless loop -->
+        </div>
+        <svg class="marquee__edges" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 .2Q.5 -.2 1 .2"/><path d="M0 1Q.5 .62 1 1"/></svg>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ Founder and story (§7.4) ============ -->
+    <section class="founder" id="about" aria-labelledby="founder-title">
+      <div class="founder__inner">
+        <div class="founder__media">
+          <span class="path-anchor path-anchor--founder" data-path-anchor="founder" data-loop="over" data-r="300" data-r-m="160"></span>
+      <span class="path-anchor path-anchor--founder-end" data-path-anchor="founder-end"></span>
+          <svg class="founder__outline" viewBox="-10 -10 445 445" aria-hidden="true"><use href="#ff-shape" fill="none" stroke="#C1FF72" stroke-width="10" stroke-linejoin="round"/></svg>
+          <div class="founder__photo">
+            <!-- TODO: replace this placeholder with the founder photo, e.g.
+                 <img src="assets/founder/vanshika-800.webp" width="800" height="800" loading="lazy"
+                      alt="Vanshika Singla, founder of Funfolio Events, sketching at a live stall"> -->
+            <div class="founder__placeholder" role="img" aria-label="Placeholder for a photo of Vanshika Singla (photo coming soon)">
+              <svg viewBox="0 0 425 425" aria-hidden="true"><use href="#ff-face"/></svg>
+              <span>Photo coming soon</span>
+            </div>
+          </div>
+          <svg class="doodle founder__heart" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 52C12 40 4 30 6 19c2-10 15-13 24-2 9-11 22-8 24 2 2 11-6 21-24 33z" fill="#FF8FC7" stroke="#2E2E2E" stroke-width="3" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="founder__text">
+          <p class="label">Meet the founder</p>
+          <h2 class="founder__name rise" id="founder-title"><span class="rise__in">Vanshika Singla</span></h2>
+          <p class="founder__role">Founder and Artist</p>
+
+          <!-- TODO: client to confirm the story text. Words are split for the scroll reveal by js/reveal.js.
+               data-pop on a word makes the matching pill tag pop in when that word lights up. -->
+          <p class="founder__story" data-word-reveal>
+            Funfolio began with a simple idea: events are more memorable when guests get to take something home that was made just for them. Vanshika Singla started as an <b data-pop="artist">artist</b> who loved sketching people's faces and quirks, and soon realised nothing lights up a party like seeing yourself turned into art in minutes. What began at friends' celebrations grew into a team of artists bringing live caricatures, doodles, calligraphy, glitter and gem makeovers and wedding paintings to events across India. Every stall is built around one belief: art is better when it happens in front of you, with a <b data-pop="smile">smile.</b>
+          </p>
+
+          <ul class="founder__tags" aria-label="About Vanshika">
+            <li class="tag tag--lime" data-pop-tag="artist"><span>Artist</span></li>
+            <li class="tag tag--pink" data-pop-tag="artist"><span>Storyteller</span></li>
+            <li class="tag tag--purple" data-pop-tag="smile"><span>Event lover</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 2 / 3 anchors. TODO: replaced by the real sections in later phases. -->
+    <!-- ============ Services (addendum §4): six stops on the scroll line ============ -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__head">
+        <p class="label">What we do</p>
+        <h2 class="services__title rise" id="services-title"><span class="rise__in">Six ways to wow your guests</span></h2>
+      </div>
+      <div class="services__road">
+      <article class="service service--left" data-service="caricature" aria-labelledby="svc-caricature">
+        <div class="service__pin" data-path-anchor="service-1" data-loop="over" data-r="95" data-r-m="34">
+          <div class="service__sticker" data-service-sticker>
+            <svg viewBox="-30 -30 485 485" aria-hidden="true"><use href="#ff-shape" fill="#C1FF72" stroke="#2E2E2E" stroke-width="13" stroke-linejoin="round"/><use href="#icon-caricature" x="62" y="62" width="300" height="300"/></svg>
+          </div>
+        </div>
+        <div class="service__body">
+          <h3 class="service__title" id="svc-caricature" data-service-title>Live Caricature Art</h3>
+          <div class="service__bubble" data-service-bubble>
+            <p>Guests get a fun, exaggerated portrait drawn in minutes while they watch.</p>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="caricature">Book this<span class="visually-hidden"> – Live Caricature Art</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="service service--right" data-service="doodle" aria-labelledby="svc-doodle">
+        <div class="service__pin" data-path-anchor="service-2" data-loop="under" data-r="95" data-r-m="34">
+          <div class="service__sticker" data-service-sticker>
+            <svg viewBox="-30 -30 485 485" aria-hidden="true"><use href="#ff-shape" fill="#FF8FC7" stroke="#2E2E2E" stroke-width="13" stroke-linejoin="round"/><use href="#icon-doodle" x="62" y="62" width="300" height="300"/></svg>
+          </div>
+        </div>
+        <div class="service__body">
+          <h3 class="service__title" id="svc-doodle" data-service-title>Live Doodle Art</h3>
+          <div class="service__bubble" data-service-bubble>
+            <p>Quirky hand-drawn doodles personalised for each guest or couple.</p>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="doodle">Book this<span class="visually-hidden"> – Live Doodle Art</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="service service--left" data-service="copperplate" aria-labelledby="svc-copperplate">
+        <div class="service__pin" data-path-anchor="service-3" data-loop="over" data-r="95" data-r-m="34">
+          <div class="service__sticker" data-service-sticker>
+            <svg viewBox="-30 -30 485 485" aria-hidden="true"><use href="#ff-shape" fill="#EDE6FF" stroke="#2E2E2E" stroke-width="13" stroke-linejoin="round"/><use href="#icon-copperplate" x="62" y="62" width="300" height="300"/></svg>
+          </div>
+        </div>
+        <div class="service__body">
+          <h3 class="service__title" id="svc-copperplate" data-service-title>Copper Plate Calligraphy</h3>
+          <div class="service__bubble" data-service-bubble>
+            <p>Elegant, classic lettering for names, invitations and keepsakes.</p>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="copperplate">Book this<span class="visually-hidden"> – Copper Plate Calligraphy</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="service service--right" data-service="calligraphy" aria-labelledby="svc-calligraphy">
+        <div class="service__pin" data-path-anchor="service-4" data-loop="under" data-r="95" data-r-m="34">
+          <div class="service__sticker" data-service-sticker>
+            <svg viewBox="-30 -30 485 485" aria-hidden="true"><use href="#ff-shape" fill="#C1FF72" stroke="#2E2E2E" stroke-width="13" stroke-linejoin="round"/><use href="#icon-calligraphy" x="62" y="62" width="300" height="300"/></svg>
+          </div>
+        </div>
+        <div class="service__body">
+          <h3 class="service__title" id="svc-calligraphy" data-service-title>Live Calligraphy</h3>
+          <div class="service__bubble" data-service-bubble>
+            <p>Names and wishes written in beautiful script on the spot.</p>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="calligraphy">Book this<span class="visually-hidden"> – Live Calligraphy</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="service service--left" data-service="glitter" aria-labelledby="svc-glitter">
+        <div class="service__pin" data-path-anchor="service-5" data-loop="over" data-r="95" data-r-m="34">
+          <div class="service__sticker" data-service-sticker>
+            <svg viewBox="-30 -30 485 485" aria-hidden="true"><use href="#ff-shape" fill="#FF8FC7" stroke="#2E2E2E" stroke-width="13" stroke-linejoin="round"/><use href="#icon-glitter" x="62" y="62" width="300" height="300"/></svg>
+          </div>
+        </div>
+        <div class="service__body">
+          <h3 class="service__title" id="svc-glitter" data-service-title>Live Glitter and Gem Bar</h3>
+          <div class="service__bubble" data-service-bubble>
+            <p>Sparkling glitter and gem art for faces, with safe, skin-friendly materials. <!-- TODO: client to confirm safety wording --></p>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="glitter">Book this<span class="visually-hidden"> – Live Glitter and Gem Bar</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="service service--right" data-service="painting" aria-labelledby="svc-painting">
+        <div class="service__pin" data-path-anchor="service-6" data-loop="under" data-r="95" data-r-m="34">
+          <div class="service__sticker" data-service-sticker>
+            <svg viewBox="-30 -30 485 485" aria-hidden="true"><use href="#ff-shape" fill="#EDE6FF" stroke="#2E2E2E" stroke-width="13" stroke-linejoin="round"/><use href="#icon-painting" x="62" y="62" width="300" height="300"/></svg>
+          </div>
+        </div>
+        <div class="service__body">
+          <h3 class="service__title" id="svc-painting" data-service-title>Live Wedding Paintings</h3>
+          <div class="service__bubble" data-service-bubble>
+            <p>An artist paints the ceremony or couple live, a one-of-a-kind keepsake.</p>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="painting">Book this<span class="visually-hidden"> – Live Wedding Paintings</span></a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <!-- ============ Galleries (§7.6): one tab per service + lightbox. Content: js/gallery-data.js ============ -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <span class="path-anchor path-anchor--center" data-path-anchor="gallery"></span>
+      <div class="gallery__head">
+        <p class="label">Our work</p>
+        <h2 class="gallery__title rise" id="gallery-title"><span class="rise__in">See it live</span></h2>
+      </div>
+      <div class="gallery__pin" data-gallery-pin>
+        <div class="gallery__tabs" role="tablist" aria-label="Gallery categories" data-gallery-tabs></div>
+        <div class="wash" id="gallery-panel" role="tabpanel" tabindex="0" data-wash>
+          <div class="wash__scroller" data-wash-scroller><div class="wash__track" data-wash-track></div></div>
+          <div class="wash__wipe" data-wash-wipe aria-hidden="true"></div>
+        </div>
+      </div>
+      <noscript><p class="gallery__nojs">Turn on JavaScript to browse the galleries.</p></noscript>
+    </section>
+
+    <!-- ============ Events and clients we've done (§7.7) ============ -->
+    <section class="clients" id="clients" aria-labelledby="clients-title">
+      <span class="path-anchor path-anchor--clients" data-path-anchor="clients"></span>
+      <div class="clients__head">
+        <p class="label">Trusted at</p>
+        <h2 class="clients__title rise" id="clients-title"><span class="rise__in">Events and clients we've done</span></h2>
+      </div>
+      <!-- TODO: names/logos come from js/gallery-data.js (CLIENTS). No stats row until the client gives real numbers. -->
+      <div class="clients__strip" data-clients aria-label="Events and clients"></div>
+    </section>
+
+    <!-- ============ Testimonials (§7.8): hidden until real quotes exist in js/config.js (TESTIMONIALS) ============ -->
+    <section class="voices" id="voices" data-live="false" aria-labelledby="voices-title" data-voices>
+      <div class="voices__panel">
+        <div class="voices__head">
+          <p class="label label--light">Kind words</p>
+          <h2 class="voices__title rise" id="voices-title"><span class="rise__in">What our guests say</span></h2>
+        </div>
+        <div class="voices__stack" data-voices-stack aria-live="polite"></div>
+        <div class="voices__controls">
+          <button type="button" class="voices__btn" data-voices-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+          <span class="voices__count" data-voices-count></span>
+          <button type="button" class="voices__btn" data-voices-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works (added in audit v2): sets expectations before the form. No facts invented. ============ -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how__head">
+        <h2 class="how__title rise" id="how-title"><span class="rise__in">How it works</span></h2>
+      </div>
+      <ol class="how__steps">
+        <li class="how__step">
+          <span class="how__num" aria-hidden="true">1</span>
+          <h3>Tell us your plan</h3>
+          <p>Pick your services, date, timing and venue in the short booking form.</p>
+        </li>
+        <li class="how__step">
+          <span class="how__num" aria-hidden="true">2</span>
+          <h3>Tap Send on WhatsApp</h3>
+          <p>The form opens WhatsApp with your details already typed in. Nothing is sent until you tap Send.</p>
+        </li>
+        <li class="how__step">
+          <span class="how__num" aria-hidden="true">3</span>
+          <h3>We reply with a quote</h3>
+          <p>Our team confirms availability and sends a quote. Then we turn up and make your guests' day.</p>
+        </li>
+      </ol>
+      <p class="how__cta"><a class="btn btn--primary" href="#book">Start your enquiry</a></p>
+    </section>
+    <!-- ============ FAQ (§7.9). Answers are drafts: TODO comments mark facts the client must confirm. ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__head">
+        <p class="label">Good to know</p>
+        <h2 class="faq__title rise" id="faq-title"><span class="rise__in">Questions, answered</span></h2>
+      </div>
+      <ul class="faq__list" data-faq>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q0" aria-expanded="false" aria-controls="faq-a0"><span>How much does it cost?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a0" role="region" aria-labelledby="faq-q0"><div class="faq__inner"><p>Every event is quoted individually, because it depends on the service, how long the stall runs, how many artists you need and where the event is. Fill in the booking form and we reply with a quote. <!-- TODO client: add starting prices here if you want to show them --></p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>How far in advance should we book?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq__inner"><p>As early as you can. Popular dates, especially in wedding season, can fill up. Send an enquiry once you have a date and we will confirm availability. <!-- TODO client: confirm ideal lead time --></p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>How long does a stall run, and how many guests can the artists cover?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq__inner"><p>It depends on the service and the number of artists. Tell us your timings and guest count in the form and we will suggest a setup that fits. <!-- TODO client: confirm typical stall duration and guests per artist per hour --></p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What space and setup do you need at the venue?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq__inner"><p>A small table area with good light and access to a power point is usually all we need. We will confirm the details for your venue when we reply. <!-- TODO client: confirm exact space, furniture and power requirements --></p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Do you travel outside my city or state?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq__inner"><p>Yes, we take live art stalls to events across India. Choose your state in the form and we will talk through travel details with your quote. <!-- TODO client: confirm travel terms --></p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Can we combine more than one service at an event?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq__inner"><p>Absolutely. Pick as many services as you like in the form, for example caricatures plus a glitter and gem bar, and we will plan them together.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>What happens after I send my enquiry?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq__inner"><p>The form opens WhatsApp with your details already typed in. Tap Send there, and our team replies with availability and a quote. Nothing is sent until you tap Send in WhatsApp.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Are the glitter and gem materials skin-safe?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
+          <div class="faq__panel" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq__inner"><p>Skin comfort matters to us. We will share the exact materials we use when we reply to your enquiry. <!-- TODO client: confirm wording and any safety claims before stating more --></p></div></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ Booking form → WhatsApp (§7.10) ============ -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <span class="path-anchor path-anchor--booking" data-path-anchor="booking" data-loop="over" data-r="46" data-r-m="20"></span>
+      <div class="book__grid">
+        <div class="book__intro">
+          <p class="label">Book your event</p>
+          <h2 class="book__title rise" id="book-title"><span class="rise__in">Let's plan something fun</span></h2>
+          <p class="book__lead">Tell us about your event and we will open WhatsApp with your details already typed in. Tap <b>Send</b> there and our team replies with availability and a quote.</p>
+          <p class="book__note">This form does not send anything by itself. It opens a pre-filled WhatsApp chat, and your enquiry only reaches us when you tap Send.</p>
+          <p class="book__alt">Prefer to just say hi? <a data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <!-- Audit v2: live preview of the exact message the form will put in WhatsApp (desktop only). -->
+          <div class="book__preview" aria-hidden="true">
+            <p class="book__preview-head"><span class="book__preview-dot"></span>Your message, as it will appear in WhatsApp</p>
+            <div class="book__bubble"><pre data-book-preview-text></pre><span class="book__bubble-meta">Not sent yet</span></div>
+          </div>
+        </div>
+
+        <form class="form" data-book-form novalidate autocomplete="on">
+          <div class="field" data-field="name">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+            <p class="field__err" id="e-name" role="alert"></p>
+          </div>
+
+          <!-- Shown only when the admin database is connected (js/config.js SUPABASE_URL): saved enquiries need a number to call back. -->
+          <div class="field" data-field="phone" data-live-only hidden>
+            <label for="f-phone">Your WhatsApp number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="e.g. 98765 43210" aria-describedby="e-phone">
+            <p class="field__err" id="e-phone" role="alert"></p>
+          </div>
+          <!-- Spam trap: hidden from people, bots tend to fill it. -->
+          <div class="visually-hidden" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+
+          <fieldset class="field field--chips" data-field="services" aria-describedby="e-services">
+            <legend>Which service(s) do you need?</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="services" value="caricature"><span>Live Caricature</span></label>
+              <label class="opt"><input type="checkbox" name="services" value="doodle"><span>Live Doodle Art</span></label>
+              <label class="opt"><input type="checkbox" name="services" value="copperplate"><span>Copper Plate Calligraphy</span></label>
+              <label class="opt"><input type="checkbox" name="services" value="calligraphy"><span>Live Calligraphy</span></label>
+              <label class="opt"><input type="checkbox" name="services" value="glitter"><span>Glitter &amp; Gem Bar</span></label>
+              <label class="opt"><input type="checkbox" name="services" value="painting"><span>Live Wedding Paintings</span></label>
+            </div>
+            <p class="field__err" id="e-services" role="alert"></p>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field" data-field="date">
+              <label for="f-date">Event date</label>
+              <input id="f-date" name="date" type="date" required aria-describedby="e-date">
+              <p class="field__err" id="e-date" role="alert"></p>
+            </div>
+            <div class="field" data-field="timing">
+              <label for="f-timing">Event timing</label>
+              <input id="f-timing" name="timing" type="text" required maxlength="60" placeholder="e.g. 7 PM – 11 PM" aria-describedby="e-timing">
+              <p class="field__err" id="e-timing" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="venue">
+            <label for="f-venue">Venue details <span class="opt-tag">(name, address and city)</span></label>
+            <textarea id="f-venue" name="venue" rows="3" required maxlength="300" placeholder="e.g. The Grand Hall, Sector 18, Noida" aria-describedby="e-venue"></textarea>
+            <p class="field__err" id="e-venue" role="alert"></p>
+          </div>
+
+          <div class="field" data-field="maps">
+            <label for="f-maps">Google Maps link <span class="opt-tag">(optional)</span></label>
+            <input id="f-maps" name="maps" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste the venue's Google Maps link" aria-describedby="e-maps h-maps">
+            <p class="field__hint" id="h-maps">In Google Maps, tap Share, then Copy link. It helps our team find the venue fast.</p>
+            <p class="field__err" id="e-maps" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field" data-field="state">
+              <label for="f-state">State</label>
+              <div class="combo">
+                <input id="f-state" name="state" type="text" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="state-list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Start typing your state" aria-describedby="e-state">
+                <ul class="combo__list" id="state-list" role="listbox" aria-label="State suggestions" hidden></ul>
+              </div>
+              <p class="field__err" id="e-state" role="alert"></p>
+            </div>
+            <div class="field" data-field="guests">
+              <label for="f-guests">Expected guests <span class="opt-tag">(optional)</span></label>
+              <input id="f-guests" name="guests" type="number" inputmode="numeric" min="1" max="100000" aria-describedby="e-guests">
+              <p class="field__err" id="e-guests" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="notes">
+            <label for="f-notes">Anything else? <span class="opt-tag">(optional)</span></label>
+            <textarea id="f-notes" name="notes" rows="3" maxlength="400"></textarea>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">Open WhatsApp with my details</button>
+          <p class="form__fine">We only use what you type to build the WhatsApp message in your browser. Nothing is stored or sent until you tap Send in WhatsApp.</p>
+
+          <div class="form__thanks" data-book-thanks hidden tabindex="-1" role="status">
+            <p class="form__thanks-title">Almost there!</p>
+            <p>WhatsApp should open with your details. Just tap <b>Send</b>! If it didn't open, <a data-book-fallback href="#" target="_blank" rel="noopener">tap here<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a>.</p>
+            <button type="button" class="form__again" data-book-again>Edit my details</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox (built once, filled by js/lightbox.js) -->
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox__backdrop" data-lb-close></div>
+    <button class="lightbox__btn lightbox__close" type="button" data-lb-close aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button class="lightbox__btn lightbox__nav lightbox__prev" type="button" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="lightbox__btn lightbox__nav lightbox__next" type="button" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    <figure class="lightbox__figure">
+      <div class="lightbox__stage" data-lb-stage></div>
+      <figcaption class="lightbox__caption">
+        <span class="lightbox__meta"><b data-lb-service></b> <span data-lb-count></span></span>
+        <span class="lightbox__alt" data-lb-alt></span>
+        <a class="btn btn--primary btn--sm" href="#book" data-lb-book data-book-service="">Book this service</a>
+      </figcaption>
+    </figure>
+    <p class="visually-hidden" aria-live="polite" data-lb-live></p>
+  </div>
+
+  <!-- ============ Footer (§7.11) ============ -->
+  <footer class="site-footer">
+    <!-- The scroll line ends here: it plugs into the footer. -->
+    <div class="site-footer__plug" aria-hidden="true">
+      <span class="path-anchor path-anchor--plug" data-path-anchor="footer"></span>
+      <svg viewBox="0 0 90 120"><g stroke="#2E2E2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M45 0v26" fill="none" stroke="#5813F8" stroke-width="16"/><rect x="12" y="24" width="66" height="54" rx="16" fill="#C1FF72"/><path d="M30 78v30M60 78v30" fill="#2E2E2E"/><path d="M33 40c4-4 9-4 12 0" fill="none" stroke-width="4"/></g></svg>
+    </div>
+    <div class="site-footer__inner">
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <p class="site-footer__heading">Explore</p>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#book">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading">Say hello</p>
+          <ul data-social>
+            <li><a data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener">WhatsApp · <span data-wa-display>+91 88601 36503</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="tel:+918860136503">Call · +91 88601 36503</a></li>
+            <!-- Instagram, Facebook and Email are filled from js/config.js (TODO: client to supply). -->
+          </ul>
+        </div>
+        <div class="site-footer__col site-footer__col--note">
+          <p class="site-footer__heading">Where</p>
+          <p>Live art stalls at weddings, birthdays, corporate events and kids' parties – anywhere in India.</p>
+          <p class="site-footer__hand">Handmade by humans ✎</p>
+        </div>
+      </div>
+
+      <div class="site-footer__stage">
+        <p class="site-footer__word" aria-hidden="true">Funfolio</p>
+        <svg class="site-footer__mascot" data-mascot viewBox="0 0 260 300" aria-hidden="true">
+          <g data-part="arm" data-pivot="214 150"><path d="M214 150c26-8 38-30 34-58" fill="none" stroke="#2E2E2E" stroke-width="12" stroke-linecap="round"/><circle cx="248" cy="88" r="12" fill="#2E2E2E"/></g>
+          <g transform="translate(20 0) scale(.43)"><use href="#ff-shape" fill="#C1FF72" stroke="#2E2E2E" stroke-width="12" stroke-linejoin="round"/></g>
+          <g data-eyes style="transform-origin:110px 80px;transform-box:view-box">
+            <circle cx="78" cy="76" r="30" fill="#FBF7F0" stroke="#2E2E2E" stroke-width="5"/><circle cx="142" cy="76" r="30" fill="#FBF7F0" stroke="#2E2E2E" stroke-width="5"/>
+            <ellipse cx="88" cy="68" rx="9" ry="15" transform="rotate(-19 88 68)" fill="#2E2E2E"/><ellipse cx="152" cy="68" rx="9" ry="15" transform="rotate(-19 152 68)" fill="#2E2E2E"/>
+          </g>
+          <path d="M84 138c12 14 40 14 52 0" fill="none" stroke="#2E2E2E" stroke-width="6" stroke-linecap="round"/>
+          <path d="M96 182v34M126 182v34" stroke="#2E2E2E" stroke-width="10" stroke-linecap="round"/><ellipse cx="94" cy="220" rx="16" ry="8" fill="#2E2E2E"/><ellipse cx="128" cy="220" rx="16" ry="8" fill="#2E2E2E"/>
+        </svg>
+      </div>
+
+      <div class="site-footer__base">
+        <p>© 2026 Funfolio Events</p>
+        <a href="#top" class="site-footer__top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.page -->
+
+  <!-- Audit v2: phone-only booking dock, sits beside the WhatsApp button once the hero is scrolled past. -->
+  <a class="dock-book" href="#book" data-dock>Book your event <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <!-- ============ Floating WhatsApp button (§7.12) ============ -->
+  <a class="wa-float" data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener" aria-label="Chat with Funfolio on WhatsApp (opens in a new tab)">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 4.5C9.6 4.5 4.5 9.4 4.5 15.6c0 2.2.6 4.2 1.8 6L4.8 27.5l6.1-1.5c1.6.9 3.3 1.3 5.1 1.3 6.4 0 11.5-4.9 11.5-11.1S22.4 4.5 16 4.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M12 10.8c.4-.3 1-.3 1.3.2l1.2 2.3c.2.4.1.9-.2 1.2l-.7.7c.7 1.5 1.9 2.7 3.4 3.4l.7-.7c.3-.3.8-.4 1.2-.2l2.3 1.2c.5.3.5.9.2 1.3-.8 1-2 1.6-3.3 1.3-3.5-.9-6.2-3.6-7.1-7.1-.3-1.3.3-2.6 1-3.6z" fill="currentColor"/>
+    </svg>
+  </a>
+
+  <!-- GSAP, ScrollTrigger and Lenis (vendored, see js/vendor/) -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

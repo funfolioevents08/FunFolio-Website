@@ -1,0 +1,7 @@
+.impeccable/
+__pycache__/
+node_modules/
+.vercel/
+.env
+*.key.json
+.claude/

@@ -1,0 +1,5 @@
+# Working files that must not be deployed (Vercel). Netlify blocks the same paths in netlify.toml.
+tools
+supabase
+*.md
+walkers-test.html
