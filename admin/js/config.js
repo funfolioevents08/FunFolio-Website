@@ -15,3 +15,6 @@ export const DEMO_PASSWORD = 'CHANGE-ME'; // TODO: client to choose (demo only)
 
 export const CURRENCY = 'INR';
 export const LOCALE = 'en-IN';
+
+// WhatsApp message for asking a client to review their event (Reviews screen). {name} = first name, {link} = their private link.
+export const REVIEW_MESSAGE = 'Hi {name}! Thank you for having Funfolio at your event 💜 Could you tell us how it went? It takes one minute:\n{link}';

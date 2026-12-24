@@ -32,7 +32,7 @@ export async function loadSiteContent(ms = 2500) {
   const [photos, clients, quotes, socials] = await Promise.all([
     get('gallery_photos?select=service,src,thumb,alt,w,h&published=eq.true&order=sort.asc,created_at.asc', ms),
     get('clients?select=name,logo&published=eq.true&order=sort.asc', ms),
-    get('testimonials?select=quote,name,event&published=eq.true&order=sort.asc', ms),
+    get('testimonials?select=*&published=eq.true&order=sort.asc', ms), // * so it keeps working before/after reviews.sql adds "verified"
     get('settings?select=value&key=eq.public.socials', ms),
   ]);
 
@@ -47,7 +47,7 @@ export async function loadSiteContent(ms = 2500) {
     CLIENTS.push(...clients.filter((c) => c.name).map((c) => ({ name: c.name, ...(safeUrl(c.logo) ? { logo: safeUrl(c.logo) } : {}) })));
   }
   if (Array.isArray(quotes) && quotes.length) {
-    TESTIMONIALS.push(...quotes.filter((q) => q.quote && q.name).map((q) => ({ quote: q.quote, name: q.name, event: q.event || '' })));
+    TESTIMONIALS.push(...quotes.filter((q) => q.quote && q.name).map((q) => ({ quote: q.quote, name: q.name, event: q.event || '', verified: q.verified === true })));
   }
   let socialChanged = false;
   const s = Array.isArray(socials) && socials[0]?.value;

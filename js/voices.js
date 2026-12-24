@@ -24,7 +24,7 @@ export function initVoices({ gsap, reducedMotion }) {
   stack.innerHTML = data.map((d) => `
     <figure class="quote${d.preview ? ' quote--ph' : ''}">
       <blockquote><p>${esc(d.quote)}</p></blockquote>
-      <figcaption><b>${esc(d.name)}</b><span>${esc(d.event)}</span></figcaption>
+      <figcaption><b>${esc(d.name)}</b><span>${esc(d.event)}</span>${d.verified ? '<small class="quote__ok">Verified client review</small>' : ''}</figcaption>
     </figure>`).join('');
   let cards = [...stack.children];
   root.querySelector('.voices__controls').hidden = cards.length < 2;

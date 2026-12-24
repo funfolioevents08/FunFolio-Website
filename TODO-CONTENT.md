@@ -17,5 +17,5 @@
 
 ## Phase 3 – to confirm / supply
 - **FAQ answers** (in `index.html`, `#faq`): lead time, stall duration and guests per artist, space and power needs, travel terms, skin-safety wording. Each has a `TODO client` comment; the current copy makes no factual claims.
-- **Real testimonials** → `TESTIMONIALS` in `js/config.js`. The section stays hidden until then.
+- **Real testimonials**: collect them with the review links (admin → Reviews, see SETUP-ADMIN.md "Client reviews"). Approved reviews appear automatically. The section stays hidden until the first one is approved.
 - **Domain**: canonical URL, absolute `og:image` / `og:url`, JSON-LD `sameAs`, sitemap line (see README).

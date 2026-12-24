@@ -427,3 +427,24 @@ tr.is-hidden, li.is-hidden { opacity: 0.55; }
   .chat.is-open .chat__list { display: none; }
   .chat__back { display: inline-grid; }
 }
+
+/* ---------------- reviews ---------------- */
+.rv-tip { margin: -0.25rem 0 0.75rem; }
+.rv-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.rv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.rv-row > div:first-child { display: grid; gap: 0.1rem; min-width: 0; }
+.rv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.rv-warn { color: var(--amber-ink); font-weight: 600; }
+.rv-cards { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.rv-card__head { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
+.rv-card__head > div { display: grid; gap: 0.1rem; }
+.rv-scores { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; }
+.rv-scores div { display: grid; gap: 0.1rem; }
+.rv-scores dt { font-size: 0.8rem; color: var(--muted); }
+.rv-scores dd { margin: 0; }
+.rv-score { font-size: 0.92rem; }
+.rv-score b { font-size: 1.15rem; }
+.rv-score--1 b, .rv-score--2 b { color: var(--red); }
+.rv-score--4 b, .rv-score--5 b { color: var(--purple); }
+.rv-quote { margin: 0; padding: 0.75rem 1rem; border-radius: var(--r); background: var(--cream); font-size: 1rem; line-height: 1.5; }
+.rv-quote footer { margin-top: 0.35rem; font-size: 0.85rem; color: var(--muted); }

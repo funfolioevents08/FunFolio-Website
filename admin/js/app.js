@@ -1,5 +1,5 @@
 // app.js – sign-in gate, navigation and hash router for the admin console.
-import { MODE, auth, ROLE_ACCESS, ROLE_LABEL, myRole } from './api.js';
+import { MODE, auth, db, ROLE_ACCESS, ROLE_LABEL, myRole } from './api.js';
 import { $, esc, icon, closeDrawer, toast } from './ui.js';
 import { watchUnread } from './chat.js';
 
@@ -9,6 +9,7 @@ const ROUTES = {
   calendar: { label: 'Calendar', icon: 'calendar', load: () => import('./views/calendar.js') },
   artists: { label: 'Artists', icon: 'brush', load: () => import('./views/artists.js') },
   chat: { label: 'Chat', icon: 'wa', load: () => import('./views/chat.js') },
+  reviews: { label: 'Reviews', icon: 'star', load: () => import('./views/reviews.js') },
   money: { label: 'Money', icon: 'wallet', load: () => import('./views/money.js') },
   website: { label: 'Website', icon: 'image', load: () => import('./views/website.js') },
   settings: { label: 'Settings', icon: 'cog', load: () => import('./views/settings.js') },
@@ -63,6 +64,9 @@ function start() {
       `<li><a href="#/${k}" data-route="${k}">${icon(r.icon)}<span>${esc(r.label)}</span></a></li>`).join('');
     if (MODE === 'live' && allowed.includes('chat')) {
       watchUnread((n) => { const s = document.querySelector('[data-route="chat"] span'); if (s) s.textContent = n ? `Chat (${n})` : 'Chat'; });
+    }
+    if (MODE === 'live' && allowed.includes('reviews')) { // "Reviews (n)": answered reviews nobody has checked yet
+      db.list('reviews', { eq: { status: 'new' } }).then((r) => { const s = document.querySelector('[data-route="reviews"] span'); if (s && r.length) s.textContent = `Reviews (${r.length})`; }).catch(() => {});
     }
     $('#mode-badge').textContent = MODE === 'live' ? `${auth.session()?.email || 'Signed in'} · ${ROLE_LABEL[myRole()] || ''}` : 'Demo mode';
     $('#mode-badge').classList.toggle('is-demo', MODE === 'demo');

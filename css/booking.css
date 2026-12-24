@@ -29,6 +29,7 @@
 .quote figcaption { display: grid; margin-top: 1rem; }
 .quote figcaption span { opacity: 0.65; font-size: 0.9rem; }
 .quote--ph { border-style: dashed; }
+.quote__ok { justify-self: start; margin-top: .5rem; padding: .15rem .6rem; border-radius: 999px; background: var(--lime); font-size: .78rem; font-weight: 700; }
 .voices__controls { display: flex; align-items: center; gap: 1rem; }
 .voices__controls[hidden] { display: none; }
 .voices__count { min-width: 4rem; text-align: center; font-weight: 700; }

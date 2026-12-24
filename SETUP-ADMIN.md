@@ -74,6 +74,23 @@ What changes on the public website once it is connected:
 
 The database enforces these roles, not just the screens. To give an artist "full website access", add them as a **Website editor**.
 
+### Client reviews
+
+After an event, ask the client for a review from the console. Good reviews can go on the website as testimonials.
+
+1. Run `supabase/reviews.sql` once: **SQL Editor** → **New query** → paste the whole file → **Run**. Running it again is safe.
+2. Optional: in **Website** → **Contact & social**, paste your **Google review link** (Google Business Profile → "Ask for reviews"). Everyone who sends a review sees it on the thank-you screen, whatever rating they gave. Google does not allow showing it only to happy clients.
+3. In the console, open **Reviews** → **To ask**. A confirmed event appears there the day after it happens. Click **Get review link**, then **Send on WhatsApp**. You still press send in WhatsApp yourself.
+4. The client rates Funfolio and each artist from 1 to 5 blobs. They can write a few words and tick "OK to show on the website".
+5. The review appears in **Reviews** → **New**. **Show on website** puts it in the testimonials section with a "Verified client review" tag. This only works if the client ticked the box and wrote something.
+
+Rules the database enforces:
+- Each link works for one event, only once, for 30 days. After 30 days you can make a new link.
+- Nobody can edit a client's words or rating.
+- Artist ratings are visible only to the owner and managers, in **Artists** → **Client rating**. They are never on the website.
+
+To see the form without a real link, open `/review/?demo`. Nothing is saved in preview.
+
 ## 6. Google Calendar sync (optional)
 
 When an enquiry is marked **Confirmed** and has a date, the console can add it to a Google Calendar automatically. It also updates the calendar event when the date changes, and removes it when the deal is no longer confirmed. Without this step, each enquiry still has an **Add to Google Calendar** button that works by hand.

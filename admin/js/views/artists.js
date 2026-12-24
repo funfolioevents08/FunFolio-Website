@@ -7,7 +7,7 @@ import { openLead } from './leads.js';
 let showInactive = false;
 
 export async function render(main) {
-  const [artists, jobs, leads, rels] = await Promise.all([db.list('artists', { order: 'name.asc' }), db.list('assignments'), db.list('leads'), db.list('artist_reliability').catch(() => [])]);
+  const [artists, jobs, leads, rels, scores] = await Promise.all([db.list('artists', { order: 'name.asc' }), db.list('assignments'), db.list('leads'), db.list('artist_reliability').catch(() => []), db.list('review_artist_ratings').catch(() => [])]);
   const relBy = Object.fromEntries(rels.map((r) => [r.artist_id, r]));
   const leadById = Object.fromEntries(leads.map((l) => [l.id, l]));
   const t = today(), month = t.slice(0, 7);
@@ -42,7 +42,7 @@ export async function render(main) {
     ${disputed.length ? `<div class="alert alert--warn" role="status"><b>Needs your attention.</b> ${disputed.map((j) => { const a = artists.find((x) => x.id === j.artist_id); const n = j.artist_dispute_note ? ` “${esc(j.artist_dispute_note)}”` : ''; return `<button type="button" class="link-btn" data-open="${j.artist_id}">${esc(a?.name || 'An artist')}</button> says they did not receive ${fmtMoney(j.fee)}.${n}`; }).join(' ')} Check, then un-mark “paid” and pay again, or call them.</div>` : ''}
     <div class="toolbar"><label class="switch"><input type="checkbox" data-inactive${showInactive ? ' checked' : ''}><span>Show inactive artists</span></label></div>
     ${visible.length ? `<table class="table table--artists">
-      <thead><tr><th scope="col">Artist</th><th scope="col">Skills</th><th scope="col" class="num">Events done</th><th scope="col" class="num">Coming up</th><th scope="col" class="num">Earned</th><th scope="col" class="num">Owed</th><th scope="col">Payment record</th></tr></thead>
+      <thead><tr><th scope="col">Artist</th><th scope="col">Skills</th><th scope="col" class="num">Events done</th><th scope="col" class="num">Coming up</th><th scope="col" class="num">Earned</th><th scope="col" class="num">Owed</th><th scope="col">Payment record</th><th scope="col">Client rating</th></tr></thead>
       <tbody>${visible.map((a) => { const s = stats(a); return `<tr class="${a.active === false ? 'is-hidden' : ''}">
         <td data-label="Artist"><button type="button" class="link-btn" data-open="${a.id}">${esc(a.name)}</button><span class="sub">${esc([a.city, a.phone].filter(Boolean).join(' · '))}</span></td>
         <td data-label="Skills">${(a.skills || []).map((k) => `<span class="tagx">${esc(SERVICES[k] || k)}</span>`).join(' ') || '<span class="muted">—</span>'}</td>
@@ -50,7 +50,8 @@ export async function render(main) {
         <td data-label="Coming up" class="num">${s.upcoming}</td>
         <td data-label="Earned" class="num">${fmtMoney(s.earned)}</td>
         <td data-label="Owed" class="num${s.owed ? ' due' : ''}">${fmtMoney(s.owed)}</td>
-        <td data-label="Payment record">${reliability(relBy[a.id])}${a.user_id ? '<span class="sub">Portal login active</span>' : ''}</td></tr>`; }).join('')}</tbody></table>`
+        <td data-label="Payment record">${reliability(relBy[a.id])}${a.user_id ? '<span class="sub">Portal login active</span>' : ''}</td>
+        <td data-label="Client rating">${clientRating(scores.filter((x) => x.artist_id === a.id))}</td></tr>`; }).join('')}</tbody></table>`
       : `<div class="empty"><h2>No artists yet</h2><p>Add the artists you work with, then assign them to events.</p></div>`}`;
 
   const reload = () => render(main);
@@ -61,6 +62,14 @@ export async function render(main) {
     const a = artists.find((x) => x.id === j.artist_id), l = leadById[j.lead_id];
     return { artist: a?.name, event_date: l?.event_date, customer: l?.name, venue: l?.venue, service: SERVICES[j.service] || j.service, fee: j.fee, paid: j.paid ? 'yes' : 'no', paid_on: j.paid_on, note: j.note };
   }));
+}
+
+/** Average of the ratings clients gave this artist in reviews (supabase/reviews.sql). Private: never on the website. */
+function clientRating(list) {
+  if (!list.length) return '<span class="muted">No reviews yet</span>';
+  const avg = list.reduce((t, x) => t + x.rating, 0) / list.length;
+  const low = list.filter((x) => x.rating <= 2).length;
+  return `<b>${avg.toFixed(1)}</b> / 5<span class="sub">${list.length} review${list.length === 1 ? '' : 's'}${low ? ` · ${low} low` : ''}</span>`;
 }
 
 /** How the artist behaves when we pay them: do they confirm "received" within 48 h? Shown only to staff. */

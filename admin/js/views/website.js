@@ -176,13 +176,15 @@ async function contact(panel) {
       <label class="field"><span>Instagram link</span><input name="instagram" type="url" placeholder="https://instagram.com/yourhandle" value="${esc(s.instagram)}"></label>
       <label class="field"><span>Facebook page link</span><input name="facebook" type="url" placeholder="https://facebook.com/yourpage" value="${esc(s.facebook)}"></label>
       <label class="field"><span>Email</span><input name="email" type="email" placeholder="hello@yourdomain.com" value="${esc(s.email)}"></label>
+      <label class="field"><span>Google review link</span><input name="google_review" type="url" placeholder="https://g.page/r/…/review" value="${esc(s.google_review)}">
+        <small class="muted">Shown on the thank-you screen after a client sends a review (to everyone, whatever rating they gave). Not in the footer. Find it in Google Business Profile → “Ask for reviews”.</small></label>
       <p class="small muted">The WhatsApp number lives in <code>js/config.js</code>, because the booking form is built around it.</p>
       <div><button class="btn btn--primary" type="submit">Save</button></div>
     </form>`;
   const f = $('[data-contact]', panel);
   f.onsubmit = async (e) => {
     e.preventDefault();
-    for (const el of [f.instagram, f.facebook, f.email]) if (el.value && !el.checkValidity()) { toast(`Check the ${el.name} value.`, 'error'); el.focus(); return; }
-    await act(f.querySelector('[type=submit]'), () => db.setSetting('public.socials', { instagram: f.instagram.value.trim(), facebook: f.facebook.value.trim(), email: f.email.value.trim() }), 'Contact links saved.');
+    for (const el of [f.instagram, f.facebook, f.email, f.google_review]) if (el.value && !el.checkValidity()) { toast(`Check the ${el.name} value.`, 'error'); el.focus(); return; }
+    await act(f.querySelector('[type=submit]'), () => db.setSetting('public.socials', { instagram: f.instagram.value.trim(), facebook: f.facebook.value.trim(), email: f.email.value.trim(), google_review: f.google_review.value.trim() }), 'Contact links saved.');
   };
 }

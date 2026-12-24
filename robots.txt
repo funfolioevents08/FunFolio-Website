@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /review/
 # TODO: add "Sitemap: https://YOUR-DOMAIN/sitemap.xml" once the domain exists.
