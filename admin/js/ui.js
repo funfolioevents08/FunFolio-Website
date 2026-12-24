@@ -184,15 +184,17 @@ const P = {
 };
 export const icon = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[name] || ''}</svg>`;
 
-/** Resize an image file in the browser → WebP blob ({ blob, w, h }). Keeps uploads small and fast. */
+/** Resize an image file in the browser → WebP blob, or JPEG where WebP is not supported ({ blob, w, h, ext }). Keeps uploads small and fast. */
 export async function resizeImage(file, maxW) {
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, maxW / bmp.width);
   const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   c.getContext('2d').drawImage(bmp, 0, 0, w, h);
-  const blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.82));
-  return { blob, w, h };
+  let blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.82));
+  // Safari cannot encode WebP and silently returns a large PNG instead: use JPEG there
+  if (!blob || blob.type !== 'image/webp') blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85));
+  return { blob, w, h, ext: blob.type === 'image/webp' ? 'webp' : 'jpg' };
 }
 
 /** Download rows as a CSV file (opens in Excel / Google Sheets). */

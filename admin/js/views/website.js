@@ -67,8 +67,8 @@ async function gallery(panel) {
         const base = `${service}/${Date.now()}-${id}`;
         const big = await resizeImage(file, MODE === 'live' ? 1600 : 900);
         const small = await resizeImage(file, 600);
-        const thumb = await storage.upload(`${base}-600.webp`, small.blob);
-        const src = MODE === 'live' ? await storage.upload(`${base}-1600.webp`, big.blob) : thumb; // demo: keep storage small
+        const thumb = await storage.upload(`${base}-600.${small.ext}`, small.blob);
+        const src = MODE === 'live' ? await storage.upload(`${base}-1600.${big.ext}`, big.blob) : thumb; // demo: keep storage small
         await db.insert('gallery_photos', { service, src, thumb, path: base, alt: `${SERVICES[service]} by Funfolio Events`, w: big.w, h: big.h, sort: sort++, published: true });
       } catch (e) { toast(`${file.name}: ${e.message}`, 'error'); }
     }
@@ -95,7 +95,7 @@ async function gallery(panel) {
     }));
     $('[data-del]', li).onclick = async (e) => {
       if (!(await confirmDialog('Delete this photo from the website?'))) return;
-      await act(e.currentTarget, async () => { await db.remove('gallery_photos', p.id); await storage.remove([`${p.path}-600.webp`, `${p.path}-1600.webp`]); }, 'Photo deleted.');
+      await act(e.currentTarget, async () => { await db.remove('gallery_photos', p.id); await storage.remove(['webp', 'jpg'].flatMap((x) => [`${p.path}-600.${x}`, `${p.path}-1600.${x}`])); }, 'Photo deleted.');
       gallery(panel);
     };
   });
