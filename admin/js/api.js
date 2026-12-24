@@ -106,12 +106,12 @@ const live = {
     remove: (user_id) => rest(`admins?user_id=eq.${user_id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }),
     /** Owner only. Creates the login (invite email or typed password), the role, and the artist link. Runs on the server. */
     async invite(payload) {
-      const r = await fetch(`${SUPABASE_URL}/functions/v1/invite-user`, {
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/clever-handler`, {
         method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, redirect_to: `${location.origin}/admin/` }),
       });
       const d = await r.json().catch(() => ({}));
-      if (r.status === 404) throw new Error('The invite function is not deployed yet (Supabase → Edge Functions → invite-user).');
+      if (r.status === 404) throw new Error('The invite function is not deployed yet (Supabase → Edge Functions → clever-handler).');
       if (!r.ok || !d.ok) throw new Error(d.error || d.message || 'Could not add this person.');
       return d;
     },
