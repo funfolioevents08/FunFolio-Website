@@ -26,8 +26,6 @@ export const SERVICES = {
 };
 export const STATUS = {
   new: { label: 'New', hint: 'Just arrived' },
-  contacted: { label: 'Contacted', hint: 'We replied' },
-  quoted: { label: 'Quoted', hint: 'Price sent' },
   won: { label: 'Confirmed', hint: 'Deal won' },
   lost: { label: 'Lost', hint: 'Did not convert' },
 };

@@ -9,7 +9,7 @@ import {
 const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'];
 const METHODS = { upi: 'UPI', cash: 'Cash', bank: 'Bank transfer', card: 'Card', other: 'Other' };
 
-let state = { filter: 'open', q: '' };
+let state = { filter: 'all', q: '' };
 
 export async function render(main, { params }) {
   main.innerHTML = `
@@ -31,7 +31,7 @@ export async function render(main, { params }) {
   $('[data-q]', main).oninput = (e) => { state.q = e.target.value; paint(); };
 
   let leads = [];
-  const load = async () => { leads = await db.list('leads', { order: 'created_at.desc' }); paint(); };
+  const load = async () => { leads = (await db.list('leads', { order: 'created_at.desc' })).map((l) => (['contacted', 'quoted'].includes(l.status) ? { ...l, status: 'new' } : l)); paint(); }; // old Contacted / Quoted rows show as New
 
   $('[data-export]', main).onclick = async () => {
     const pays = await db.list('payments');
@@ -43,17 +43,17 @@ export async function render(main, { params }) {
   };
 
   function paint() {
-    const counts = { open: 0, all: leads.length };
+    const counts = { all: leads.length };
     Object.keys(STATUS).forEach((s) => (counts[s] = 0));
-    leads.forEach((l) => { counts[l.status]++; if (['new', 'contacted', 'quoted'].includes(l.status)) counts.open++; });
-    const chips = [['open', 'Open'], ['new', 'New'], ['contacted', 'Contacted'], ['quoted', 'Quoted'], ['won', 'Confirmed'], ['lost', 'Lost'], ['all', 'All']];
+    leads.forEach((l) => { counts[l.status]++; });
+    const chips = [['new', 'New'], ['won', 'Confirmed'], ['lost', 'Lost'], ['all', 'All']];
     $('[data-filters]', main).innerHTML = chips.map(([k, label]) =>
       `<button type="button" class="chip${state.filter === k ? ' is-on' : ''}" aria-pressed="${state.filter === k}" data-f="${k}">${label}<b>${counts[k]}</b></button>`).join('');
     $$('[data-f]', main).forEach((b) => (b.onclick = () => { state.filter = b.dataset.f; paint(); }));
 
     const q = state.q.toLowerCase().trim();
     const rows = leads.filter((l) =>
-      (state.filter === 'all' || (state.filter === 'open' ? ['new', 'contacted', 'quoted'].includes(l.status) : l.status === state.filter)) &&
+      (state.filter === 'all' || l.status === state.filter) &&
       (!q || [l.name, l.phone, l.venue, l.state, l.notes].some((v) => String(v || '').toLowerCase().includes(q))));
 
     const list = $('[data-list]', main);
@@ -65,7 +65,7 @@ export async function render(main, { params }) {
     list.innerHTML = `<table class="table table--leads">
       <thead><tr><th scope="col">Customer</th><th scope="col">Services</th><th scope="col">Event date</th><th scope="col">Status</th><th scope="col" class="num">Deal</th><th scope="col">Received</th></tr></thead>
       <tbody>${rows.map((l) => `
-        <tr data-id="${l.id}" class="${l.status === 'new' ? 'is-new' : ''}">
+        <tr data-id="${l.id}" class="${l.status === 'new' ? 'is-new' : ''}${l.status === 'lost' && state.filter === 'all' ? ' is-lost' : ''}">
           <td data-label="Customer"><button type="button" class="link-btn" data-open="${l.id}">${esc(l.name)}</button><span class="sub">${esc(l.phone || SOURCES[l.source] || '')}</span></td>
           <td data-label="Services">${(l.services || []).map((s) => `<span class="tagx">${esc(SERVICES[s] || s)}</span>`).join(' ') || '<span class="muted">—</span>'}</td>
           <td data-label="Event date">${fmtDate(l.event_date)}${l.event_date && l.event_date < today() && l.status !== 'won' ? ' <span class="muted">(past)</span>' : ''}</td>

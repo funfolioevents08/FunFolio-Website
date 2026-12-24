@@ -11,8 +11,6 @@ export async function render(main) {
   const won = leads.filter((l) => l.status === 'won');
 
   const newOnes = leads.filter((l) => l.status === 'new');
-  const pipeline = leads.filter((l) => ['contacted', 'quoted'].includes(l.status));
-  const pipelineValue = sum(pipeline, 'quoted_amount');
   const bookedThisMonth = won.filter((l) => inMonth(l.event_date));
   const collected = sum(payments.filter((p) => inMonth(p.paid_on)), 'amount');
   const spent = sum(expenses.filter((e) => inMonth(e.spent_on)), 'amount');
@@ -28,7 +26,7 @@ export async function render(main) {
 
     <section class="kpis" aria-label="This month at a glance">
       <a class="kpi kpi--accent" href="#/leads"><span>New enquiries waiting</span><b>${newOnes.length}</b><small>${newOnes.length ? 'Reply to these first' : 'All caught up'}</small></a>
-      <a class="kpi" href="#/leads"><span>In discussion</span><b>${pipeline.length}</b><small>${pipelineValue ? `${fmtMoney(pipelineValue)} quoted` : 'No open quotes'}</small></a>
+      <a class="kpi" href="#/leads"><span>Confirmed deals</span><b>${won.length}</b><small>${fmtMoney(sum(won, 'final_amount'))} booked</small></a>
       <a class="kpi" href="#/calendar"><span>Events in ${monthName}</span><b>${bookedThisMonth.length}</b><small>${fmtMoney(sum(bookedThisMonth, 'final_amount'))} booked</small></a>
       <a class="kpi" href="#/money"><span>Collected in ${monthName}</span><b>${fmtMoney(collected)}</b><small>${spent ? `${fmtMoney(spent)} spent` : 'No expenses logged'}</small></a>
     </section>
@@ -69,7 +67,7 @@ export async function render(main) {
       <section class="panel">
         <header class="panel__head"><h2>Pipeline</h2></header>
         <ul class="funnel">
-          ${[['new', newOnes.length], ['contacted', leads.filter((l) => l.status === 'contacted').length], ['quoted', leads.filter((l) => l.status === 'quoted').length], ['won', won.length], ['lost', leads.filter((l) => l.status === 'lost').length]]
+          ${[['new', leads.filter((l) => ['new', 'contacted', 'quoted'].includes(l.status)).length], ['won', won.length], ['lost', leads.filter((l) => l.status === 'lost').length]]
             .map(([k, n]) => `<li><span>${statusPill(k)}</span><span class="funnel__bar"><i style="--w:${leads.length ? (n / leads.length) * 100 : 0}%"></i></span><b>${n}</b></li>`).join('')}
         </ul>
         <p class="small muted">${winRate == null ? 'Win rate shows once deals are confirmed or lost.' : `You convert <b>${winRate}%</b> of decided enquiries.`}</p>
