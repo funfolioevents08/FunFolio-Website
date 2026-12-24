@@ -10,33 +10,33 @@
 }
 .faq__title { font-size: clamp(2.2rem, 1.4rem + 4vw, 5rem); }
 
-/* ---------- Testimonials: purple panel, hidden until real quotes exist ---------- */
+/* ---------- Testimonials: no panel, the cards drift across the full page width ---------- */
 .voices[data-live="false"] { display: none; }
-.voices__panel {
-  max-width: var(--max); margin: 0 auto; padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 3.5vw, 3rem);
-  background: var(--purple); color: #fff; border: 3px solid var(--ink); border-radius: 32px; box-shadow: 8px 8px 0 var(--ink);
-  display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); overflow: hidden;
-}
+.voices { overflow-x: clip; }
+.voices__inner { max-width: var(--max); margin: 0 auto; }
 /* compact head: title left, arrows right (stacks on phones) */
-.voices__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.voices__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
 .label--light { color: var(--lime); }
 .voices__title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); }
-/* the row: native horizontal scroll + snap, so swipe / trackpad / drag all work; js/voices.js autoplays it */
+/* the row: edge to edge of the page (cancels the section's side padding), so cards slide in and out
+   past the screen edge instead of being cut off inside a box. js/voices.js places each card. */
 .voices__track {
   display: flex; gap: clamp(0.9rem, 2vw, 1.25rem); overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.25rem 0.5rem 0.9rem 0.1rem; margin-right: -0.5rem;
+  scrollbar-width: none; padding: 0.25rem var(--gutter) 0.9rem; margin-inline: calc(-1 * var(--gutter));
 }
 .voices__track::-webkit-scrollbar { display: none; }
 .voices__track.is-static { justify-content: center; }
+.voices__track:focus-visible { outline: 3px solid var(--purple); outline-offset: -3px; border-radius: 20px; }
 /* belt mode (2+ quotes): js/voices.js places each card with a transform and wraps it round, no copies */
-.voices__track.is-belt { display: block; position: relative; overflow: hidden; padding: 0 0 0.9rem; margin-right: 0; touch-action: pan-y; cursor: grab; user-select: none; }
+.voices__track.is-belt { display: block; position: relative; overflow: hidden; padding: 0 0 0.9rem; touch-action: pan-y; cursor: grab; user-select: none; }
 .voices__track.is-belt.is-dragging { cursor: grabbing; }
-.voices__track.is-belt .quote { position: absolute; top: 0.25rem; left: 0; width: min(86%, 24rem); will-change: transform; }
+.voices__track.is-belt .quote { position: absolute; top: 0.25rem; left: 0; width: min(80vw, 24rem); will-change: transform; }
+.quote { position: absolute; top: 0.25rem; left: 0; width: min(86%, 24rem); will-change: transform; }
 .voices__track:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; border-radius: 20px; }
 .quote {
   flex: 0 0 min(86%, 24rem); scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.75rem;
   margin: 0; padding: clamp(1.1rem, 2.2vw, 1.5rem); color: var(--ink);
-  background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.25);
+  background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink);
 }
 .quote blockquote { margin: 0; flex: 1; }
 .quote blockquote p { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem); line-height: 1.5; font-weight: 500;
@@ -52,7 +52,7 @@
 .voices__controls[hidden] { display: none; }
 .voices__btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); cursor: pointer; transition: transform .2s ease; }
 .voices__btn:hover { transform: scale(1.08); }
-.voices__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.voices__btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 .voices__btn svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- FAQ accordion ---------- */

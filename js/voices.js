@@ -1,6 +1,7 @@
-// voices.js – testimonials: the real cards drift slowly from right to left on a purple panel, like a
-// conveyor belt. Each card leaves on the left and comes back in on the right, so there are NO copies:
-// two approved reviews means exactly two cards going round, spread evenly along the belt.
+// voices.js – testimonials: the real cards drift slowly from right to left across the full page width,
+// like a conveyor belt. They travel together, side by side; each card slides out past the left edge of
+// the screen and comes back in from the right, so there are NO copies: two approved reviews means
+// exactly two cards going round.
 // Visitors can drag / swipe / scroll it sideways, or use the arrow buttons and arrow keys.
 // The drift pauses while the visitor hovers, focuses or touches it, when it is off screen, and with
 // prefers-reduced-motion (then it only moves when the visitor moves it).
@@ -63,11 +64,11 @@ export function initVoices({ reducedMotion }) {
   if (!belt) { markLong(); document.fonts?.ready.then(markLong); return; }
 
   /* ---------- the belt ----------
-     Every card sits on a loop of length L. offset grows over time; card i is drawn at
-     (i * spacing - offset) wrapped into [-step, L - step), so it slides off the left edge and
-     re-enters from the right. L is at least the track width plus one card, so a card is always
-     fully out of view before it jumps round. */
-  let step = 0, L = 0, spacing = 0, offset = 0;
+     Every card sits on a loop of length L, one card width (step) apart, so the cards stay together.
+     offset grows over time; card i is drawn at (i * step - offset) wrapped into [-step, L - step), so
+     it slides off the left edge and re-enters from the right. L is at least the track (page) width
+     plus one card, so a card is always fully off screen before it jumps round. */
+  let step = 0, L = 0, offset = 0, inset = 0;
   // tallest card + room for its top offset and drop shadow (the track has border-box sizing)
   const tallest = () => Math.max(...cards.map((c) => c.offsetHeight)) + 24;
   function measure() {
@@ -76,27 +77,32 @@ export function initVoices({ reducedMotion }) {
     step = w + gap;
     const first = !L;
     L = Math.max(n * step, track.clientWidth + step);
-    spacing = L / n;
-    if (first) offset = -step; // start with the first card at the left edge
+    // where the page content starts (the heading's left edge): cards line up there when they stop
+    inset = Math.max(0, root.querySelector('.voices__head').getBoundingClientRect().left - track.getBoundingClientRect().left);
+    if (first) offset = -step - inset; // start with the first card under the heading
     track.style.height = `${tallest()}px`;
     markLong();
     paint();
   }
+  const xOf = (i) => mod(i * step - offset, L) - step;
   function paint() {
     cards.forEach((c, i) => {
-      const x = mod(i * spacing - offset, L) - step;
+      const x = xOf(i);
       c.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
     });
   }
 
   /* ---------- moving it by hand ---------- */
   let glide = null; // { from, to, t0 }
+  // bring the next card (dir 1) or the previous one (dir -1) to the content edge
   function stepBy(dir) {
-    const from = offset;
-    // land on the nearest card position in that direction
-    const to = (Math.round((offset + step) / spacing) + dir) * spacing - step;
+    const d = cards.map((_, i) => xOf(i) - inset);
+    const move = dir > 0
+      ? Math.min(...d.filter((x) => x > 8).concat(L))
+      : Math.max(...d.map((x) => (x < -8 ? x : x - L)));
+    const to = offset + move;
     if (reducedMotion) { offset = to; paint(); return; }
-    glide = { from, to, t0: performance.now() };
+    glide = { from: offset, to, t0: performance.now() };
   }
   root.querySelector('[data-voices-next]').addEventListener('click', () => { stepBy(1); hold(); });
   root.querySelector('[data-voices-prev]').addEventListener('click', () => { stepBy(-1); hold(); });
@@ -142,10 +148,9 @@ export function initVoices({ reducedMotion }) {
   // keyboard users: a focused card glides to the left edge so it is fully visible
   track.addEventListener('focusin', (e) => {
     const c = e.target.closest('.quote'); if (!c) return;
-    const i = cards.indexOf(c);
-    const x = mod(i * spacing - offset, L) - step;
+    const x = xOf(cards.indexOf(c));
     if (x >= 0 && x + step <= track.clientWidth + 1) return;
-    glide = { from: offset, to: offset + x, t0: performance.now() };
+    glide = { from: offset, to: offset + x - inset, t0: performance.now() };
   });
 
   /* ---------- drift ---------- */
