@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Funfolio Admin Console – Poori Guide</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('../../assets/fonts/anton-latin-400.woff2') format('woff2'); }
+  @font-face { font-family: 'SF'; font-weight: 400; src: url('../../assets/fonts/SF-Pro-Display-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'SF'; font-weight: 500; src: url('../../assets/fonts/SF-Pro-Display-Medium.woff2') format('woff2'); }
+  @font-face { font-family: 'SF'; font-weight: 700; src: url('../../assets/fonts/SF-Pro-Display-Bold.woff2') format('woff2'); }
+  @font-face { font-family: 'SF'; font-weight: 100; font-style: italic; src: url('../../assets/fonts/SF-Pro-Display-UltralightItalic.woff2') format('woff2'); }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root { --purple: #5813F8; --lime: #C1FF72; --ink: #2E2E2E; --cream: #FBF7F0; --pink: #FF8FC7; --lilac: #EDE6FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 400 10.4pt/1.55 'SF', 'DM Sans', system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+  h2 { font-size: 24pt; line-height: 1; color: var(--ink); margin: 0 0 4pt; break-after: avoid; }
+  h2 .no { display: inline-block; min-width: 30pt; margin-right: 6pt; padding: 2pt 7pt; border: 2px solid var(--ink); border-radius: 99pt; background: var(--lime); font-size: 16pt; text-align: center; vertical-align: 3pt; box-shadow: 2px 2px 0 var(--ink); }
+  h3 { font-size: 12.5pt; font-weight: 700; margin: 13pt 0 3pt; break-after: avoid; color: var(--purple); }
+  h4 { font-size: 10.8pt; font-weight: 700; margin: 9pt 0 2pt; break-after: avoid; }
+  p { margin: 3pt 0 6pt; }
+  ol, ul { padding-left: 15pt; margin: 3pt 0 7pt; }
+  li { margin: 2pt 0; }
+  b, strong { font-weight: 700; }
+  .lede { font-family: 'SF'; font-style: italic; font-weight: 100; font-size: 12.5pt; color: #444; margin-bottom: 10pt; }
+  .ui { display: inline-block; padding: 0 5pt; border: 1.3px solid var(--ink); border-radius: 99pt; background: #fff; font-weight: 500; font-size: 9.4pt; line-height: 1.45; white-space: nowrap; }
+  .ui--p { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .ui--l { background: var(--lime); }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #f1ece3; padding: 0 3pt; border-radius: 3pt; }
+  .chapter { break-before: page; }
+  .chapter > .kicker { font-weight: 700; font-size: 8.5pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 2pt; }
+  .box { border: 2px solid var(--ink); border-radius: 12pt; padding: 7pt 11pt; margin: 9pt 0; box-shadow: 4px 4px 0 var(--ink); break-inside: avoid; }
+  .box--lime { background: var(--lime); }
+  .box--pink { background: #FFE3F1; }
+  .box--lilac { background: var(--lilac); }
+  .box--cream { background: var(--cream); }
+  .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+  .box .t { font-weight: 700; display: block; margin-bottom: 2pt; }
+  figure { margin: 9pt 0 11pt; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 2px solid var(--ink); border-radius: 10pt; box-shadow: 4px 4px 0 var(--ink); }
+  figure.half { width: 62%; margin-inline: auto; }
+  figcaption { margin-top: 5pt; font-size: 8.8pt; color: #666; text-align: center; font-style: italic; font-weight: 100; }
+  .row { display: flex; gap: 10pt; align-items: flex-start; break-inside: avoid; }
+  .row figure { flex: 1; margin: 6pt 0; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 6pt 0 10pt; font-size: 9.4pt; border: 1.5px solid var(--ink); border-radius: 9pt; overflow: hidden; }
+  th, td { padding: 4pt 6pt; text-align: left; vertical-align: top; border-bottom: 1px solid #d9d2c5; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--ink); color: #fff; font-weight: 700; font-size: 8.8pt; letter-spacing: 0.04em; }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 500; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 26pt; margin: 6pt 0; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: -1pt; width: 18pt; height: 18pt; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--purple); color: #fff; font-weight: 700; font-size: 9pt; display: grid; place-items: center; }
+  .check { list-style: none; padding-left: 0; }
+  .check li::before { content: '☐ '; font-size: 11pt; }
+  .muted { color: #666; font-size: 9pt; }
+  /* cover */
+  .cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; padding: 14mm 12mm; border: 3px solid var(--ink); border-radius: 22pt; background: var(--purple); color: #fff; box-shadow: 8px 8px 0 var(--ink); position: relative; overflow: hidden; }
+  .cover .logo { display: flex; align-items: center; gap: 10pt; font-family: Anton; font-size: 26pt; color: #fff; }
+  .cover .logo img { width: 54pt; height: 54pt; }
+  .cover h1 { font-size: 64pt; line-height: 0.92; margin: 0; color: #fff; }
+  .cover h1 span { color: var(--lime); }
+  .cover .sub { font-style: italic; font-weight: 100; font-size: 16pt; max-width: 135mm; margin-top: 12pt; }
+  .cover .chips span { display: inline-block; margin: 0 5pt 6pt 0; padding: 3pt 10pt; border: 2px solid var(--ink); border-radius: 99pt; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 10pt; box-shadow: 2px 2px 0 var(--ink); }
+  .cover .foot { font-size: 9.5pt; opacity: 0.9; }
+  .cover .blob { position: absolute; right: -40pt; top: 120pt; width: 230pt; opacity: 0.18; }
+  .toc { columns: 2; column-gap: 18pt; padding-left: 0; list-style: none; }
+  .toc li { break-inside: avoid; padding: 3pt 0; border-bottom: 1px dashed #ccc; }
+  .toc li b { display: inline-block; min-width: 20pt; color: var(--purple); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="logo"><img src="../../assets/logo.svg" alt="">Funfolio</div>
+  <div>
+    <h1>Admin console<br><span>poori guide</span></h1>
+    <p class="sub">Enquiry aane se lekar artist ko payment aur client ke review tak – website ke admin panel mein kya kya hota hai, step by step. Hinglish mein, screenshots ke saath.</p>
+    <div class="chips"><span>Dashboard</span><span>Enquiries</span><span>Calendar</span><span>Artists</span><span>Chat</span><span>Reviews</span><span>Money</span><span>Website</span><span>Settings</span><span>Artist portal</span></div>
+  </div>
+  <div class="foot">Funfolio Events · Admin address: <b>/admin/</b> (e.g. funfolio-website.vercel.app/admin/) · Version: 25 Dec 2026<br>Screenshots “Demo mode” ke sample data se liye gaye hain (Demo customer, Demo artist). Asli console bilkul aisa hi dikhta hai, bas aapka data hota hai.</div>
+  <img class="blob" src="../../assets/logo.svg" alt="">
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="chapter">
+  <div class="kicker">Andar kya hai</div>
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><b>1</b> Admin console kya hai (shuruaat)</li>
+    <li><b>2</b> Login, password aur sign out</li>
+    <li><b>3</b> Roles: kaun kya dekh sakta hai</li>
+    <li><b>4</b> Dashboard</li>
+    <li><b>5</b> Enquiries – list</li>
+    <li><b>6</b> Enquiry panel – andar ki har cheez</li>
+    <li><b>7</b> Ek booking ka poora safar (A to Z)</li>
+    <li><b>8</b> Calendar</li>
+    <li><b>9</b> Artists</li>
+    <li><b>10</b> Artist payment aur 48-ghante wala rule</li>
+    <li><b>11</b> Chat</li>
+    <li><b>12</b> Reviews</li>
+    <li><b>13</b> Client ka review form</li>
+    <li><b>14</b> Money</li>
+    <li><b>15</b> Website – photos, clients, testimonials</li>
+    <li><b>16</b> Website – contact links aur price list</li>
+    <li><b>17</b> Settings – team, password, backup</li>
+    <li><b>18</b> Artist portal (artist kya dekhta hai)</li>
+    <li><b>19</b> Phone pe admin + keyboard shortcuts</li>
+    <li><b>20</b> Chhupi hui par kaam ki baatein</li>
+    <li><b>21</b> Error messages ka matlab</li>
+    <li><b>22</b> Weekly routine checklist</li>
+  </ul>
+
+  <div class="box box--lilac" style="margin-top:16pt">
+    <span class="t">Is guide ko kaise padhein</span>
+    <p>Buttons aur labels <span class="ui">aise</span> dikhaye gaye hain – screen pe exactly yahi text likha hota hai. Purple wale <span class="ui ui--p">main buttons</span> hain. Lime box = kaam ki tip. Pink box = dhyaan rakho / warning.</p>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 1</div>
+  <h2><span class="no">1</span>Admin console kya hai</h2>
+  <p class="lede">Funfolio ka private back-office. Website pe jo bhi enquiry aati hai, woh yahan aati hai – aur poora business (artists, paisa, reviews, website ka content) yahin se chalta hai.</p>
+  <h3>Kahan khulta hai</h3>
+  <p>Website ke address ke peeche <code>/admin/</code> lagao, jaise <code>funfolio-website.vercel.app/admin/</code>. Phone aur laptop dono pe chalta hai. Ye page Google pe search mein nahi aata.</p>
+  <h3>Left side ka menu (9 screens)</h3>
+  <table>
+    <tr><th>Screen</th><th>Kis kaam ka</th></tr>
+    <tr><td>Dashboard</td><td>Aaj ka summary: nayi enquiries, aane wale events, baaki payment, conversion.</td></tr>
+    <tr><td>Enquiries</td><td>Har enquiry – website se aayi ya haath se daali. Status, price, payment, artist, sab yahin.</td></tr>
+    <tr><td>Calendar</td><td>Mahine ka calendar: confirmed aur baat-cheet wale events.</td></tr>
+    <tr><td>Artists</td><td>Artists ki list, unka kaam, kitna kamaya, kitna baaki, payment record, client rating.</td></tr>
+    <tr><td>Chat</td><td>Artists ke saath private chat (24 ghante baad message delete).</td></tr>
+    <tr><td>Reviews</td><td>Event ke baad client ko review link bhejna, aur kaunsa review website pe dikhe ye chunna.</td></tr>
+    <tr><td>Money</td><td>Mahine ka hisaab: booked, collected, kharcha, net. Expenses yahan daalte hain.</td></tr>
+    <tr><td>Website</td><td>Website pe photos, clients, testimonials, contact links badalna. Internal price list.</td></tr>
+    <tr><td>Settings</td><td>Team ko access dena, roles, apna password, backup download.</td></tr>
+  </table>
+  <p>Menu mein number bhi dikhte hain: <span class="ui">Chat (2)</span> = 2 unread messages, <span class="ui">Reviews (1)</span> = 1 naya review aaya hai.</p>
+  <p>Neeche left mein aapka email aur role dikhta hai (jaise <i>owner@… · Owner</i>) aur <span class="ui">Sign out</span> button.</p>
+  <h3>Demo mode vs Live mode</h3>
+  <p>Agar console Supabase (database) se connected nahi hai, to <b>Demo mode</b> mein chalta hai: sirf password maangta hai, sample data (Demo customer 1–6, Demo artist 1–3) browser mein hi save hota hai, aur website pe kuch nahi jaata. Chat, Reviews aur Team add karna demo mein nahi chalta.</p>
+  <div class="box box--lime"><span class="t">Aapka console abhi LIVE hai</span>Supabase connected hai, isliye login email + password se hota hai aur har change asli database mein jaata hai.</div>
+  <div class="box box--pink"><span class="t">Dhyaan rakho</span>Admin mein customers ke phone number aur paise ki details hoti hain. Apna password kisi ke saath share mat karo – har insaan ka apna login banao (Chapter 17).</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 2</div>
+  <h2><span class="no">2</span>Login, password aur sign out</h2>
+  <div class="row">
+    <figure><img src="img/login.jpg" alt="Login screen"><figcaption>Login screen (demo mode mein sirf password; live mein Email + Password).</figcaption></figure>
+  </div>
+  <h3>Login kaise karein</h3>
+  <ol class="steps">
+    <li><code>/admin/</code> kholo. Heading <b>“Funfolio admin”</b> aur likha hoga “Sign in with your admin account.”</li>
+    <li><b>Email</b> aur <b>Password</b> daalo. Aankh wala button <span class="ui">👁</span> password dikhata / chhupata hai.</li>
+    <li><span class="ui ui--p">Sign in</span> dabao (button pe “Signing in…” aayega).</li>
+    <li>Agar aap <b>Artist</b> ho, to aap seedha <b>Artist portal</b> (<code>/artist/</code>) pe chale jaoge (Chapter 18).</li>
+  </ol>
+  <h3>Pehli baar: invite link se password banana</h3>
+  <p>Jab owner aapko team mein add karta hai, aapko email aata hai. Link kholne pe screen aati hai <b>“Choose your password”</b> – “Welcome to Funfolio. Pick a password to finish setting up your login.”</p>
+  <ol class="steps">
+    <li><b>New password (min. 10 characters)</b> – kam se kam 10 characters.</li>
+    <li><b>Repeat the password</b> – wahi dobara.</li>
+    <li><span class="ui ui--p">Save and continue</span>. Aap automatic login ho jaoge.</li>
+  </ol>
+  <p>Link ek hi baar chalta hai. Purana / use ho chuka link khologe to likha aayega: <i>“That link has expired or was already used. Ask the owner to send a new invite.”</i> Tab owner aapko dobara add kare – naya link chala jaayega (agar aapne kabhi password set nahi kiya tha).</p>
+  <h3>Password badalna</h3>
+  <p>Login ke baad: <b>Settings → Your password</b> → naya password (10+ characters) → <span class="ui ui--p">Change password</span>. Message aayega “Password changed.”</p>
+  <h3>Password bhool gaye?</h3>
+  <p>Login screen pe “forgot password” link <b>nahi</b> hai. Do tareeke:</p>
+  <ul>
+    <li>Owner Supabase dashboard mein jaaye: <b>Authentication → Users</b> → us user pe <b>Send password recovery</b>. Email ka link “Choose your password” wali screen kholta hai.</li>
+    <li>Agar us insaan ne kabhi password set hi nahi kiya, to owner Settings mein usse dobara add kare – fresh link chala jaata hai.</li>
+  </ul>
+  <h3>Sign out aur session</h3>
+  <ul>
+    <li><span class="ui">Sign out</span> (menu ke neeche) dabane pe logout. Phone pe ye sirf ek icon hai (upar right).</li>
+    <li>Login browser band karne ke baad bhi yaad rehta hai. Isliye kisi aur ke computer pe kaam karo to Sign out zaroor karo.</li>
+    <li>Agar login expire ho jaaye: “Your sign-in has expired. Reload the page and sign in again.” – page reload karke dobara login karo.</li>
+  </ul>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 3</div>
+  <h2><span class="no">3</span>Roles: kaun kya dekh sakta hai</h2>
+  <p class="lede">Har insaan ko sirf utna access do jitna kaam ke liye chahiye. Ye rules database khud lagata hai – sirf screen chhupane wali baat nahi hai.</p>
+  <table>
+    <tr><th>Role</th><th>Kya kar sakta hai</th><th>Kya nahi kar sakta</th></tr>
+    <tr><td>Owner</td><td>Sab kuch: saare 9 screens, paisa, team mein log add / remove, roles badalna.</td><td>Apna khud ka role nahi badal sakta. Aakhri owner ko hataya nahi ja sakta (hamesha kam se kam 1 owner).</td></tr>
+    <tr><td>Manager</td><td>Saare 9 screens: enquiries, calendar, artists, chat, reviews, money, website, price list, backup.</td><td>Team mein kisi ko add / remove ya role change nahi kar sakta (list dekh sakta hai).</td></tr>
+    <tr><td>Website editor</td><td>Sirf <b>Website</b> aur <b>Settings</b>: photos, clients, testimonials, contact links.</td><td>Enquiries, paisa, artists, price list, chat, backup – kuch nahi dikhta.</td></tr>
+    <tr><td>Artist</td><td>Sirf <b>Artist portal</b>: apne events, apni fee, payment confirm karna, team se chat.</td><td>Admin console nahi khulta. Client ka paisa, dusre artists, enquiries – kuch nahi dikhta.</td></tr>
+  </table>
+  <p>Settings screen pe har role ka ek line ka explanation bhi likha hota hai:</p>
+  <ul>
+    <li><b>Owner</b> – “Everything, including money and who has access.”</li>
+    <li><b>Manager</b> – “Enquiries, calendar, artists, money and website. Cannot change team access.”</li>
+    <li><b>Website editor</b> – “Website content only: photos, clients, testimonials and contact links.”</li>
+    <li><b>Artist</b> – “Opens only the artist portal: their own events, the fee they are owed and whether it was paid. No client money, no other artists.”</li>
+  </ul>
+  <div class="box box--cream"><span class="t">Website visitor (public)</span>Website pe aane wala koi bhi insaan sirf enquiry bhej sakta hai, published photos / clients / testimonials dekh sakta hai, aur apne private link se review de sakta hai. Database mein kuch aur nahi dekh sakta.</div>
+  <p>Agar kisi role ko koi cheez badalne ki permission nahi, to message aayega: <i>“Your role cannot change this. Ask the owner.”</i></p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 4</div>
+  <h2><span class="no">4</span>Dashboard</h2>
+  <p class="lede">Login karte hi yahi khulta hai (Owner / Manager ke liye). “Hello!” aur aaj ki date. Ek nazar mein poora business.</p>
+  <figure><img src="img/dashboard.jpg" alt="Dashboard"><figcaption>Dashboard: upar 4 cards, neeche “Reply to these”, “Coming up”, “Payments due” aur “Pipeline”.</figcaption></figure>
+  <h3>Backup reminder (peeli patti)</h3>
+  <p>Agar kabhi backup nahi liya, ya aakhri backup 7 din ya usse purana hai, to upar likha aata hai: “You have not taken a backup yet.” / “Your last backup was N days ago.” – link dabao, Settings mein backup lo (Chapter 17). Backup lete hi ye patti chali jaati hai.</p>
+  <h3>4 cards (har card pe click karke us screen pe jaate ho)</h3>
+  <table>
+    <tr><th>Card</th><th>Number ka matlab</th></tr>
+    <tr><td>New enquiries waiting</td><td>Kitni enquiries abhi “New” hain (kabhi ki bhi). Neeche “Reply to these first” ya “All caught up”.</td></tr>
+    <tr><td>Confirmed deals</td><td>Total kitne deals Confirmed hain. Neeche “₹X booked” = sabka Final price (na ho to Quoted price) jod ke.</td></tr>
+    <tr><td>Events in &lt;Month&gt;</td><td>Is mahine ki date wale Confirmed events, aur unka total booked amount.</td></tr>
+    <tr><td>Collected in &lt;Month&gt;</td><td>Is mahine clients se aaya paisa (payment date ke hisaab se). Neeche “₹X spent” = is mahine ke expenses jo Money screen pe haath se daale.</td></tr>
+  </table>
+  <div class="box box--pink"><span class="t">Note</span>Dashboard ka “spent” sirf haath se daale expenses dikhata hai. Artists ko di gayi fees Money screen ke “Spent” mein judti hain, Dashboard ke card mein nahi. Poora hisaab hamesha Money screen pe dekho.</div>
+  <h3>Neeche ke 4 panels</h3>
+  <ul>
+    <li><b>Reply to these</b> – 6 tak nayi enquiries: naam, service, date, kitni der pehle aayi. Green WhatsApp icon dabao – chat khulegi “Hi {naam}, this is Funfolio Events. Thank you for your enquiry!” likha hua. Khaali ho to “No new enquiries. Nice work.”</li>
+    <li><b>Coming up</b> – aaj ya aage ke 6 Confirmed events (date, naam, service, venue).</li>
+    <li><b>Payments due</b> – Confirmed deals jinka paisa abhi baaki hai (deal − mila hua), event date ke order mein. Event ho chuka ho to “· event done”. Red mein baaki amount. Sab clear: “Nothing outstanding.”</li>
+    <li><b>Pipeline</b> – New / Confirmed / Lost ke bars. Win rate = Confirmed ÷ (Confirmed + Lost): “You convert N% of decided enquiries.”</li>
+  </ul>
+  <p>Kisi bhi naam pe click karo to us enquiry ka panel khul jaata hai.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 5</div>
+  <h2><span class="no">5</span>Enquiries – list</h2>
+  <p class="lede">“Every query from the website, plus any you add by hand.” Website ka booking form bhara gaya = yahan nayi line.</p>
+  <figure><img src="img/enquiries.jpg" alt="Enquiries list"><figcaption>Enquiries: search, filter chips, aur table. Nayi enquiries ke aage purple line.</figcaption></figure>
+  <h3>Upar ke buttons</h3>
+  <ul>
+    <li><span class="ui">Export CSV</span> – saari enquiries ek Excel file mein (<code>funfolio-enquiries-YYYY-MM-DD.csv</code>). Columns: received, name, phone, status, source, services, event_date, timing, venue, state, guests, quoted, final, paid, notes, internal_notes. Filter chahe kuch bhi laga ho, <b>sab</b> export hoti hain.</li>
+    <li><span class="ui ui--p">Add enquiry</span> – phone / Instagram / referral se aayi enquiry haath se daalna (Chapter 6).</li>
+  </ul>
+  <h3>Search aur filter</h3>
+  <ul>
+    <li>Search box “Search name, phone, venue…” – naam, phone, venue, state aur customer ke message mein dhoondhta hai. (Internal notes mein nahi.)</li>
+    <li>Chips: <span class="ui">New 3</span> <span class="ui">Confirmed 2</span> <span class="ui">Lost 1</span> <span class="ui ui--p">All 6</span> – number = kitni hain. Default “All”.</li>
+  </ul>
+  <h3>Table ke columns</h3>
+  <table>
+    <tr><th>Column</th><th>Kya dikhata hai</th></tr>
+    <tr><td>Customer</td><td>Naam (click = panel khulega) aur neeche phone (ya source).</td></tr>
+    <tr><td>Services</td><td>Jo services chuni.</td></tr>
+    <tr><td>Event date</td><td>Date. Agar date nikal gayi aur abhi Confirmed nahi, to “(past)”.</td></tr>
+    <tr><td>Status</td><td>Dropdown – yahin se New / Confirmed / Lost badal sakte ho.</td></tr>
+    <tr><td>Deal</td><td>Final price, na ho to Quoted price.</td></tr>
+    <tr><td>Received</td><td>Kab aayi: “just now”, “5 min ago”, “3 h ago”, “2 d ago”; 7 din baad date. Mouse rakho to poori date-time.</td></tr>
+  </table>
+  <p>Ek baar mein 100 lines dikhti hain, baaki ke liye <span class="ui">Show more (N left)</span>.</p>
+  <h3>3 status</h3>
+  <table>
+    <tr><th>Status</th><th>Matlab</th></tr>
+    <tr><td><span class="ui">New</span></td><td>“Just arrived” – abhi reply / decide karna hai. (Purane “Contacted / Quoted” bhi New dikhte hain.)</td></tr>
+    <tr><td><span class="ui ui--l">Confirmed</span></td><td>“Deal won” – booking pakki.</td></tr>
+    <tr><td><span class="ui">Lost</span></td><td>“Did not convert” – nahi hui. “All” mein halki (faded) dikhti hai.</td></tr>
+  </table>
+  <div class="box box--lime"><span class="t">Automatic</span>List se status <b>Confirmed</b> karte hi: agar Final price khaali hai to Quoted price usmein copy ho jaata hai. Aur Google Calendar sync set hai to event calendar mein chala jaata hai (Confirmed se hataoge to calendar se bhi hat jaayega).</div>
+  <h3>Website se aayi enquiry ke baare mein</h3>
+  <ul>
+    <li>Hamesha source = Website, status = New, aur price khaali aati hai.</li>
+    <li>Spam se bachne ke liye: ek connection se ek ghante mein 5 se zyada enquiry nahi, aur poori website pe ek ghante mein 100 tak. Usse zyada pe visitor ko WhatsApp karne ko kaha jaata hai.</li>
+  </ul>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 6</div>
+  <h2><span class="no">6</span>Enquiry panel – andar ki har cheez</h2>
+  <p class="lede">Kisi enquiry ke naam pe click karo – right side se panel khulta hai. Band karne ke liye ✕, bahar click, ya <b>Esc</b>.</p>
+  <div class="row">
+    <figure><img src="img/lead-1.jpg" alt="Enquiry panel top"><figcaption>Upar: WhatsApp / Call / Google Calendar, Status, Deal aur Payments.</figcaption></figure>
+  </div>
+  <h3>Sabse upar</h3>
+  <ul>
+    <li><span class="ui" style="background:#157A3F;color:#fff;border-color:#157A3F">WhatsApp</span> – chat kholta hai “Hi {naam}, this is Funfolio Events.” ke saath. 10-digit number ke aage 91 khud lag jaata hai.</li>
+    <li><span class="ui">Call</span> – phone se call.</li>
+    <li><span class="ui">Add to Google Calendar</span> (date ho tab) – Google Calendar mein poore din ka event “Funfolio · services · naam”, details mein client, timing, guests, deal; location mein venue + state.</li>
+    <li>“Received 16 Dec 2026 · Referral” – kab aur kahan se aayi.</li>
+  </ul>
+  <h3>Status</h3>
+  <p><span class="ui">New</span> <span class="ui ui--l">Confirmed</span> <span class="ui">Lost</span>. Lost chunoge to ek box aata hai <b>“Why was it lost?”</b> (jaise Budget, date taken, went with another vendor) – likh do, baad mein samajh aata hai kyun deals jaa rahe hain.</p>
+  <h3>Deal</h3>
+  <ul>
+    <li><b>Quoted price (₹)</b> – jo quote diya. <b>Final price (₹)</b> – jo final hua.</li>
+    <li>Agar Website → Price list mein rates daale hain, to yahan reminder dikhta hai: “Price list: Caricature, 1 artist, 3 hours ₹X · …”.</li>
+    <li><b>Received</b> (kitna mila) aur <b>Still due</b> (Final − mila hua) – Final price type karte hi live update.</li>
+  </ul>
+  <h3>Payments received + Record a payment</h3>
+  <ol class="steps">
+    <li><span class="ui">+ Record a payment</span> dabao.</li>
+    <li><b>Amount (₹)</b> (zaroori), <b>Date</b> (aaj ki pehle se), <b>Method</b>: UPI / Cash / Bank transfer / Card / Other, <b>Note</b> (Advance, balance…).</li>
+    <li><span class="ui ui--p">Save payment</span> → “Payment saved.” Galat daala? Payment ke aage 🗑 → “Delete this payment?”.</li>
+  </ol>
+  <div class="row">
+    <figure><img src="img/lead-2.jpg" alt="Artists and event"><figcaption>Artists card (assign + fee + Paid switch) aur Event details.</figcaption></figure>
+    <figure><img src="img/lead-3.jpg" alt="Event details bottom"><figcaption>Neeche: State, Guests, Came from, message, Internal notes.</figcaption></figure>
+  </div>
+  <h3>Artists (enquiry save hone ke baad dikhta hai)</h3>
+  <ol class="steps">
+    <li><b>Artist</b> dropdown – sirf active artists jo is event pe abhi nahi hain; jiski skill match kare woh upar. Agar us din woh kahin aur booked hai to “· busy that day” likha aata hai.</li>
+    <li><b>Doing</b> – kaunsi service (ya Any). Pehli service khud select hoti hai.</li>
+    <li><b>Fee (₹)</b> – artist ki usual fee khud bhar jaati hai, badal sakte ho.</li>
+    <li><span class="ui ui--p">+ Assign</span> → “Artist assigned.” Double booking ho to warning: “{Artist} is already booked on {date} for {naam}.”</li>
+  </ol>
+  <p>Har assigned artist ke aage <b>Paid / Unpaid switch</b>. Paid karte hi artist ko 48 ghante milte hain confirm karne ke (Chapter 10). Hatane ke liye 🗑 → “Remove {naam} from this event?”. Koi artist hi nahi bana: “Add artists first (Artists page).”</p>
+  <h3>Event details</h3>
+  <p><b>Customer name *</b> (zaroori), Phone / WhatsApp, Services (6 options), Event date, Timing (7 PM – 11 PM), Venue, State (saare 36 states/UTs), Guests, <b>Came from</b> (Website, Added by hand, WhatsApp, Instagram, Referral, Other), Customer's message.</p>
+  <p><b>Internal notes</b> – “only your team sees these”. Client ko kabhi nahi dikhte.</p>
+  <h3>Save aur Delete</h3>
+  <ul>
+    <li><span class="ui ui--p">Save changes</span> (nayi pe <span class="ui ui--p">Add enquiry</span>) → “Saved.” / “Enquiry added.” Naye enquiry pe Payments aur Artists ek baar save karne ke baad dikhte hain.</li>
+    <li><span class="ui">Delete</span> → “Delete the enquiry from {naam}? Its payments and artist bookings are deleted too.” Google Calendar se bhi hat jaata hai.</li>
+    <li><b>Delete nahi hoga</b> agar is event pe kisi artist ko Paid mark kiya hai: “…cannot be deleted. Mark it Lost instead.”</li>
+  </ul>
+  <div class="box box--lime"><span class="t">Tip</span>Payment ya Assign wali row mein <b>Enter</b> dabaoge to wahi row ka button dabega (pura form save nahi hoga).</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 7</div>
+  <h2><span class="no">7</span>Ek booking ka poora safar</h2>
+  <p class="lede">Enquiry aane se lekar review website pe aane tak – asli kaam isi order mein hota hai.</p>
+  <ol class="steps">
+    <li><b>Enquiry aati hai.</b> Client website pe form bharta hai → WhatsApp khulta hai uske details ke saath, aur admin mein <b>New</b> enquiry aa jaati hai (Dashboard pe “Reply to these”).</li>
+    <li><b>Reply karo.</b> Panel mein <span class="ui">WhatsApp</span> dabao, availability aur quote bhejo. <b>Quoted price</b> daal ke Save.</li>
+    <li><b>Deal pakki.</b> Status <b>Confirmed</b>. Final price khaali tha to Quoted copy ho jaayega – zaroorat ho to badlo. Calendar mein event aa jaata hai.</li>
+    <li><b>Advance aaya.</b> <span class="ui">Record a payment</span> – amount, UPI, note “Advance”.</li>
+    <li><b>Artist lagao.</b> Artists card mein artist, service, fee → <span class="ui ui--p">Assign</span>. Artist ko apne portal mein event dikhne lagta hai.</li>
+    <li><b>Kharche.</b> Cab, material vagaira Money screen pe expense mein daalo (event chuno).</li>
+    <li><b>Event ke baad balance.</b> Dobara <span class="ui">Record a payment</span> – note “Balance”. Still due ₹0 ho jaana chahiye.</li>
+    <li><b>Artist ko payment.</b> Paisa bhejo, phir artist ke aage switch <b>Paid</b>. Artist 48 ghante mein confirm karta hai (Chapter 10).</li>
+    <li><b>Review maango.</b> Event ke agle din Reviews → <b>To ask</b> → <span class="ui">Get review link</span> → <span class="ui">Send on WhatsApp</span>.</li>
+    <li><b>Review aaya.</b> Reviews → <b>New</b>. Client ne allow kiya ho aur kuch likha ho to <span class="ui ui--p">Show on website</span> – website ke “What our guests say” mein “Verified client review” tag ke saath aa jaata hai.</li>
+  </ol>
+  <div class="box box--lilac"><span class="t">Deal nahi hui?</span>Status <b>Lost</b> karo aur “Why was it lost?” bhar do. Dashboard ka win rate isi se banta hai.</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 8</div>
+  <h2><span class="no">8</span>Calendar</h2>
+  <p class="lede">“Confirmed events are filled in. Outlined ones are still being discussed.”</p>
+  <figure><img src="img/calendar.jpg" alt="Calendar"><figcaption>Mahine ka calendar. Bhara hua purple = Confirmed. Sirf outline = New (date di hai, abhi pakka nahi).</figcaption></figure>
+  <ul>
+    <li><span class="ui">‹</span> <span class="ui">›</span> se pichhla / agla mahina, <span class="ui">Today</span> se is mahine pe wapas.</li>
+    <li>Week Monday se shuru. Aaj ki date highlight, beete din halke.</li>
+    <li>Sirf woh enquiries jinki date hai aur status Confirmed ya New hai. <b>Lost calendar mein nahi dikhti.</b></li>
+    <li>Kisi event pe click = enquiry panel.</li>
+    <li>Neeche <b>This month</b> list: date, naam, service · timing, aur pill “Confirmed” / “Not confirmed”. Khaali: “No events this month.”</li>
+    <li>Phone pe events patli rangeen line ban jaate hain (tap karne layak).</li>
+  </ul>
+  <h3>Google Calendar sync</h3>
+  <p>Agar setup kiya hai (SETUP-ADMIN.md step 6): enquiry <b>Confirmed</b> karte hi shared Google Calendar mein event ban jaata hai, details badlo to update, Confirmed hatao ya delete karo to hat jaata hai. Message aata hai “Added to Google Calendar.” / “Removed from Google Calendar.” Setup nahi hai to kuch nahi dikhta – tab har enquiry pe <span class="ui">Add to Google Calendar</span> button use karo. Ye sync sirf Owner / Manager se chalta hai.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 9</div>
+  <h2><span class="no">9</span>Artists</h2>
+  <p class="lede">“Assign artists to a confirmed event from its enquiry. Their work and pay add up here.”</p>
+  <figure><img src="img/artists.jpg" alt="Artists"><figcaption>Upar 4 numbers, neeche har artist ka hisaab.</figcaption></figure>
+  <h3>4 cards</h3>
+  <ul>
+    <li><b>Active artists</b> (aur total kitne).</li>
+    <li><b>Jobs assigned</b> (kitne aane wale).</li>
+    <li><b>Paid to artists</b> – ab tak kitna diya.</li>
+    <li><b>Still owed to artists</b> – kitna dena baaki (unpaid jobs ki fees).</li>
+  </ul>
+  <p>Agar kisi artist ne bola “paisa nahi mila”, to upar pink box: <b>“Needs your attention.”</b> {Artist} says they did not receive ₹X. … Check karo, phir “paid” hatao aur dobara bhejo, ya call karo.</p>
+  <h3>Table</h3>
+  <table>
+    <tr><th>Column</th><th>Matlab</th></tr>
+    <tr><td>Artist</td><td>Naam (click = panel), city · phone.</td></tr>
+    <tr><td>Skills</td><td>Kaunsi services karta hai.</td></tr>
+    <tr><td>Events done / Coming up</td><td>Beete events / aaj ya aage ke.</td></tr>
+    <tr><td>Earned / Owed</td><td>Total fees / abhi dena baaki.</td></tr>
+    <tr><td>Payment record</td><td>Reliable / Watch / Often slow to confirm / Open dispute (neeche dekho). “Portal login active” = artist ka login bana hai.</td></tr>
+    <tr><td>Client rating</td><td>Clients ki di hui average rating “X.X / 5”, kitne reviews, kitne low (2 ya kam). <b>Private</b> – website pe kabhi nahi.</td></tr>
+  </table>
+  <h4>Payment record ka matlab</h4>
+  <ul>
+    <li><b>Open dispute</b> – abhi koi payment pe artist ne “not received” bola hua hai.</li>
+    <li><b>Often slow to confirm</b> – 2+ baar late / reply nahi kiya, ya 2+ baar kabhi dispute kiya.</li>
+    <li><b>Watch</b> – ek baar aisa hua.  <b>Reliable</b> – sab time pe.</li>
+    <li>Details: “N on time · N late · N no reply · N said “not received””. “No reply” = 48 ghante mein confirm nahi kiya.</li>
+  </ul>
+  <p><span class="ui">Show inactive artists</span> – band kiye hue artists bhi dikhao. <span class="ui">Export CSV</span> – har job: artist, date, customer, venue, service, fee, paid, paid_on, note.</p>
+  <figure class="half"><img src="img/artist-panel.jpg" alt="Artist panel"><figcaption>Artist panel: WhatsApp / Call, Events · Earned · Owed, Work history, Details.</figcaption></figure>
+  <h3>Artist add / edit</h3>
+  <ol class="steps">
+    <li><span class="ui ui--p">+ Add artist</span> (ya naam pe click).</li>
+    <li><b>Name *</b>, Phone / WhatsApp, City, <b>Usual fee per event (₹)</b> (assign karte waqt khud bhar jaati hai), Skills, Notes.</li>
+    <li>Switch <b>Active (can be assigned to new events)</b>.</li>
+    <li><span class="ui ui--p">Save changes</span>.</li>
+  </ol>
+  <p><b>Work history</b> mein har event (click = enquiry) aur Paid switch. Artist ka admin login banana Settings → Team mein hota hai (Chapter 17).</p>
+  <div class="box box--pink"><span class="t">Delete ka rule</span>Jis artist ka koi bhi kaam history mein hai, usse delete nahi kar sakte: “…cannot be deleted. Untick “Active” instead.” Active hata do – list se chala jaayega, hisaab safe rahega.</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 10</div>
+  <h2><span class="no">10</span>Artist payment aur 48-ghante wala rule</h2>
+  <p class="lede">Artist ko paisa diya – ye baat dono taraf se pakki ho, isliye ek simple system hai. Koi bhi payment baad mein chupke se badla nahi ja sakta.</p>
+  <ol class="steps">
+    <li>Aap artist ko paisa bhejte ho, phir enquiry ya artist panel mein switch <b>Paid</b> karte ho. Message: “Marked as paid. The artist has 48 hours to confirm.”</li>
+    <li>Artist ke portal mein dikhta hai “Paid · please confirm”. Woh <b>“I received it”</b> ya <b>“Not received”</b> dabata hai.</li>
+    <li>48 ghante mein jawab nahi diya to payment <b>automatic confirm</b> ho jaata hai.</li>
+    <li>Confirm hone ke baad payment <b>lock</b> – na fee badlegi, na unpaid hoga, na delete.</li>
+  </ol>
+  <table>
+    <tr><th>Admin mein label</th><th>Matlab</th></tr>
+    <tr><td>Unpaid</td><td>Abhi paisa nahi diya.</td></tr>
+    <tr><td>Paid · awaiting artist</td><td>Paid mark kiya, artist ke confirm ka intezaar (mouse rakho: kab tak).</td></tr>
+    <tr><td>Artist says not received</td><td>Artist ne bola nahi mila. Check karo; zaroorat ho to “paid” hatao aur dobara bhejo.</td></tr>
+    <tr><td>Verified by artist</td><td>Artist ne confirm kiya. Locked (ya “confirmed late”).</td></tr>
+    <tr><td>Auto-verified (48 h)</td><td>Artist ne 48 ghante mein jawab nahi diya, khud confirm. Locked.</td></tr>
+    <tr><td>Paid</td><td>Ye system aane se pehle paid mark hua tha.</td></tr>
+  </table>
+  <h3>Rules jo database khud lagata hai</h3>
+  <ul>
+    <li>Paid time server khud likhta hai – koi peeche ki date nahi daal sakta.</li>
+    <li>48 ghante ke andar fee nahi badal sakte: “Undo “paid” before changing the fee.” “Paid” hatane se dispute bhi saaf ho jaata hai.</li>
+    <li>Confirm ke baad: “This payment is verified and locked. It cannot be changed.”</li>
+    <li>Paid job delete nahi hota: pehle “paid” hatao (verified ke baad ye bhi possible nahi).</li>
+    <li>Sirf artist hi confirm ya dispute kar sakta hai – staff nahi.</li>
+    <li>Har step ek permanent log mein jaata hai (marked paid, unmarked, verified, late, disputed). Ye log koi edit / delete nahi kar sakta; isi se “Payment record” banta hai.</li>
+  </ul>
+  <div class="box box--lime"><span class="t">Money screen pe asar</span>Artist ki fee jis din Paid mark hoti hai, us din ke hisaab se Money → Spent mein “Artist fees” ki line khud jud jaati hai. Use alag se expense mat daalo, warna do baar gin jaayega.</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 11</div>
+  <h2><span class="no">11</span>Chat</h2>
+  <p class="lede">“Private messages with your artists. Only you and the artist can read a message, and it is deleted after 24 hours.”</p>
+  <ul>
+    <li>Left mein artists ki list: naam, aakhri message, aur red number = unread. Sirf ek artist ho to chat seedhi khul jaati hai.</li>
+    <li>Artist list mein tabhi aata hai jab uska <b>login</b> bana ho aur woh Active ho. Koi nahi: “No artist can chat yet … Add one in Settings → Team and access.”</li>
+    <li>Neeche box “Write a message” (1000 characters tak) → <span class="ui ui--p">Send</span>. <b>Enter = send</b>, <b>Shift + Enter = nayi line</b>.</li>
+    <li>Messages pe din (Today / date) aur time. Na bheja ja sake to “Could not send.”</li>
+    <li>Khula ho to har 5 second mein naye messages, warna har 30 second. Menu mein <span class="ui">Chat (n)</span>.</li>
+  </ul>
+  <h3>Rules</h3>
+  <ul>
+    <li>Sirf <b>artist ↔ owner / manager</b>. Artists aapas mein chat nahi kar sakte. Website editor ke paas chat nahi.</li>
+    <li>Ek owner/manager ki chat dusra owner/manager nahi padh sakta.</li>
+    <li>Message edit / delete nahi hota. 24 ghante baad gayab.</li>
+    <li>“Seen” har device pe alag yaad rehta hai – phone pe padha to laptop pe abhi unread dikh sakta hai.</li>
+  </ul>
+  <div class="box box--pink"><span class="t">Zaroori baat</span>24 ghante baad message chala jaata hai. Payment, address jaisi zaroori baat enquiry ke Internal notes mein bhi likh lo.</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 12</div>
+  <h2><span class="no">12</span>Reviews</h2>
+  <p class="lede">“Send a review link after an event. Choose which reviews appear on the website. Artist ratings stay private to you.”</p>
+  <p>Upar <span class="ui">Preview the form</span> – client ko kya dikhega, sample ke saath (Chapter 13).</p>
+  <h3>5 tabs</h3>
+  <table>
+    <tr><th>Tab</th><th>Kya hai</th></tr>
+    <tr><td>To ask</td><td>Confirmed events jinki date nikal chuki aur abhi link nahi bheja. Naye pehle. Tip: “Send the link within a day or two of the event.”</td></tr>
+    <tr><td>Waiting</td><td>Link bana, client ne abhi review nahi diya. “Link made … · works until …” ya “Link expired”.</td></tr>
+    <tr><td>New</td><td>Client ka review aa gaya – aapko decide karna hai. (Menu mein Reviews (n).)</td></tr>
+    <tr><td>On website</td><td>Jo website pe dikh rahe hain.</td></tr>
+    <tr><td>Hidden</td><td>Jo aapne chhupa diye.</td></tr>
+  </table>
+  <h3>Review link bhejna</h3>
+  <ol class="steps">
+    <li><b>To ask</b> mein event → <span class="ui ui--p">Get review link</span>.</li>
+    <li>Ban jaate hain <span class="ui" style="background:#157A3F;color:#fff;border-color:#157A3F">Send on WhatsApp</span> aur <span class="ui">Copy link</span>.</li>
+    <li>WhatsApp pe ye message jaata hai: “Hi {first name}! Thank you for having Funfolio at your event 💜 Could you tell us how it went? It takes one minute: {link}”.</li>
+  </ol>
+  <ul>
+    <li>Artist assign nahi tha to warning: form sirf Funfolio ke baare mein poochhega.</li>
+    <li>Phone number nahi hai: “No phone number saved.” – Copy link karke khud bhejo.</li>
+    <li>Link 30 din chalta hai, ek event ka ek hi link, ek hi baar use. Expire ho gaya to Waiting mein <span class="ui">Make a new link</span> (30 din aur).</li>
+  </ul>
+  <h3>Review aane ke baad</h3>
+  <p>Card pe: naam, date, services, pill <b>“OK to show”</b> (client ne website pe dikhane ki permission di) ya <b>“Private”</b>. Scores: Funfolio ka “N/5 · Loved it!” aur har artist ka “(private)”. Neeche client ke words.</p>
+  <ul>
+    <li><span class="ui ui--p">Show on website</span> – review testimonials mein chala jaata hai, sabse upar, “Verified client review” tag ke saath. Ye button tabhi chalta hai jab client ne permission di ho <b>aur</b> kuch likha ho.</li>
+    <li><span class="ui">Hide</span> → Hidden tab. <span class="ui">Remove from website</span> → website se hata. <span class="ui">Move back to New</span>.</li>
+    <li>Client ke words ya rating koi edit nahi kar sakta.</li>
+    <li>Website → Testimonials se aisa testimonial delete karo to review wapas <b>New</b> mein aa jaata hai.</li>
+  </ul>
+  <div class="box box--lime"><span class="t">Google review bhi lo</span>Website → Contact &amp; social mein “Google review link” daal do – review dene ke baad client ko “Review us on Google” button dikhega.</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 13</div>
+  <h2><span class="no">13</span>Client ka review form</h2>
+  <p class="lede">Client jab aapka link kholta hai to ye dikhta hai – phone pe bhi bilkul saaf.</p>
+  <div class="row">
+    <figure style="flex:1.6"><img src="img/review-form-1.jpg" alt="Review form"><figcaption>Upar: service · date, “How did it go, Priya?”, aur cute faces se rating.</figcaption></figure>
+    <figure style="flex:1"><img src="img/m-review.jpg" alt="Review form on phone"><figcaption>Phone pe.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Your experience with Funfolio</b> – 5 faces: Not good / Could be better / Okay / Good / Loved it! (zaroori).</li>
+    <li>Har assigned artist ke liye “Your artist, {naam}” – “Only the Funfolio team sees this. It is never shown on the website.”</li>
+    <li><b>Tell us about it (optional)</b> – 1000 characters tak, counter ke saath.</li>
+    <li><b>Your name, as you'd like it shown</b> (first name pehle se bhara) aur <b>City (optional)</b>.</li>
+    <li>Checkbox: “Funfolio may show my words, first name and city on their website.”</li>
+    <li><span class="ui ui--l">Send my review</span> → “Thank you, {naam}!” screen, Google review button (agar link daala hai) aur “Visit Funfolio Events”.</li>
+  </ul>
+  <figure class="half"><img src="img/review-form-2.jpg" alt="Review form bottom"><figcaption>Neeche: likhne ka box, naam, city, permission checkbox aur Send.</figcaption></figure>
+  <p>Galat / purana link: “This link doesn't work”, “This link has expired” (WhatsApp button ke saath), ya “We already have your review”.</p>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 14</div>
+  <h2><span class="no">14</span>Money</h2>
+  <p class="lede">“Payments are recorded on each enquiry. Log costs here.” Mahine ka poora hisaab, cash basis pe.</p>
+  <figure><img src="img/money-1.jpg" alt="Money"><figcaption>Upar month chuno, 4 numbers, 6 mahine ka chart.</figcaption></figure>
+  <h3>4 cards (jo mahina chuna hai)</h3>
+  <table>
+    <tr><th>Card</th><th>Kaise banta hai</th></tr>
+    <tr><td>Booked (events this month)</td><td>Is mahine ki date wale Confirmed events ka total deal + kitne events.</td></tr>
+    <tr><td>Collected</td><td>Is mahine aaye client payments (payment date se).</td></tr>
+    <tr><td>Spent</td><td>Haath se daale expenses + is mahine Paid mark hui artist fees (“incl. ₹X artist fees”).</td></tr>
+    <tr><td>Net (collected − spent)</td><td>Collected − Spent. “Cash basis”.</td></tr>
+  </table>
+  <p><b>Last 6 months</b> chart: Collected (purple) vs Spent (pink). <span class="ui">Export</span> = us mahine ki CSV (<code>funfolio-money-YYYY-MM.csv</code>): payments aur expenses (expense minus mein).</p>
+  <figure><img src="img/money-2.jpg" alt="Payments and expenses"><figcaption>Payments received, Expenses form + list, aur Still to collect.</figcaption></figure>
+  <h3>Expense daalna</h3>
+  <ol class="steps">
+    <li><b>Amount (₹)</b> (zaroori), <b>Date</b> (aaj ki, ya purana mahina dekh rahe ho to us mahine ki 1 tareekh).</li>
+    <li><b>Type</b>: Artist fees / Travel / Materials / Marketing / Other.</li>
+    <li><b>For event</b>: General ya koi Confirmed enquiry.  <b>Note</b>: “Cab, glitter stock”.</li>
+    <li><span class="ui ui--p">+ Add expense</span> → “Expense added.” Galat ho to 🗑.</li>
+  </ol>
+  <p>Artist fee wali auto lines ke aage 🗑 nahi, “Artists” link hota hai – unhe Artists / enquiry se hi badla jaata hai.</p>
+  <p><b>Still to collect</b> – saare Confirmed deals jinka paisa baaki: customer, event (“Event done” agar ho chuka), deal, due. Sab clear: “Everyone has paid in full.”</p>
+  <p>Client ka payment yahan nahi, <b>enquiry ke andar</b> record hota hai (Chapter 6).</p>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 15</div>
+  <h2><span class="no">15</span>Website – photos, clients, testimonials</h2>
+  <p class="lede">“Changes show on the website the next time a page loads.” Koi coding nahi – yahin se website ka content badlo.</p>
+  <p>Tabs: <span class="ui">Gallery photos</span> <span class="ui">Clients</span> <span class="ui">Testimonials</span> <span class="ui">Contact &amp; social</span> <span class="ui">Price list</span> (Price list sirf Owner/Manager). Keyboard pe ← → se tab badlo.</p>
+  <figure><img src="img/web-gallery.jpg" alt="Gallery photos"><figcaption>Gallery: service chuno, photos drop karo.</figcaption></figure>
+  <h3>Gallery photos</h3>
+  <ol class="steps">
+    <li>Upar service chuno (number = kitni photos).</li>
+    <li>Box pe photos drag karo ya click karke chuno. Ek saath kai photos. “Uploading 2 of 5…”.</li>
+    <li>Photos khud chhoti ho jaati hain: 1600px website ke liye + 600px thumbnail (WebP; Safari pe JPEG). Max 5 MB per photo, sirf JPG / PNG / WebP.</li>
+    <li>Har photo pe <b>Description (alt text)</b> likho – jaise “Guest laughing at her live caricature”. Google aur screen readers ise padhte hain.</li>
+    <li><b>Shown</b> switch – website pe dikhe ya nahi. <span class="ui">←</span> <span class="ui">→</span> se order badlo. 🗑 = delete (file bhi hat jaati hai).</li>
+  </ol>
+  <p>Kisi service ki photo nahi hai to website pe placeholder tiles dikhti hain.</p>
+  <div class="row">
+    <figure><img src="img/web-clients.jpg" alt="Clients tab"><figcaption>Clients</figcaption></figure>
+    <figure><img src="img/web-testimonials.jpg" alt="Testimonials tab"><figcaption>Testimonials</figcaption></figure>
+  </div>
+  <h3>Clients</h3>
+  <p>Website ki “Events and clients we've done” patti. Koi client shown nahi to patti chhupi rehti hai. <b>Client or event name</b> (zaroori) + <b>Logo URL (optional)</b> (https wala link ho tabhi logo dikhega). Sirf un clients ko daalo jinke saath sach mein kaam kiya.</p>
+  <h3>Testimonials</h3>
+  <p>Website ka “What our guests say” section (kam se kam ek shown ho tab dikhta hai). <b>What they said</b> (600 characters tak), <b>Name (or company)</b>, <b>Event and city</b> (“Wedding, Jaipur”). Reviews se aaye testimonials pe “Verified client review” tag hota hai, haath se daale pe nahi. Sirf asli customers ke asli words, unki permission se.</p>
+  <h3>In teeno lists mein</h3>
+  <ul>
+    <li><span class="ui ui--p">+ Add</span> → “Added.” Zaroori field khaali: “Fill in “…”.”</li>
+    <li>Har item pe <b>Shown</b> switch aur 🗑 (“Delete this item?”). Naye items list ke end mein jaate hain.</li>
+  </ul>
+</section>
+
+<!-- ============ 16 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 16</div>
+  <h2><span class="no">16</span>Website – contact links aur price list</h2>
+  <figure><img src="img/web-contact.jpg" alt="Contact and social"><figcaption>Contact &amp; social: Instagram, Facebook, Email, Google review link.</figcaption></figure>
+  <h3>Contact &amp; social</h3>
+  <ul>
+    <li><b>Instagram link</b>, <b>Facebook page link</b>, <b>Email</b> – website ke footer mein dikhte hain. Links <code>https://</code> se shuru hone chahiye.</li>
+    <li><b>Google review link</b> – footer mein nahi; review bhejne ke baad thank-you screen pe “Review us on Google” (har client ko, rating kuch bhi ho). Google Business Profile → “Ask for reviews” se milta hai.</li>
+    <li><span class="ui ui--p">Save</span> → “Contact links saved.” Galat value: “Check the … value.”</li>
+    <li>WhatsApp number yahan se nahi badalta – woh <code>js/config.js</code> mein hai (developer se badlwao).</li>
+  </ul>
+  <div class="box box--pink"><span class="t">Dhyaan do</span>Screen pe likha hai “Leave a field empty to hide it”, lekin website pe agar <code>js/config.js</code> mein koi link pehle se daala hai, to admin mein field khaali chhodne se woh purana link hi dikhta rahega. Link hatana ho to developer se config.js se bhi hatwao.</div>
+  <figure class="half"><img src="img/web-prices.jpg" alt="Price list"><figcaption>Price list – sirf aapke liye.</figcaption></figure>
+  <h3>Price list (sirf Owner / Manager)</h3>
+  <p>“Your internal rate card. It is never shown on the website.” Enquiry ke Deal card mein reminder ki tarah dikhta hai jab aap quote karte ho.</p>
+  <ul>
+    <li><b>Item</b> – “Caricature, 1 artist, 3 hours”.</li>
+    <li><b>Service key</b> – caricature / doodle / copperplate / calligraphy / glitter / painting.</li>
+    <li><b>Price (₹)</b>, <b>Per</b> (per event, per hour, per artist), <b>Note</b> (“Travel extra outside NCR”).</li>
+  </ul>
+</section>
+
+<!-- ============ 17 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 17</div>
+  <h2><span class="no">17</span>Settings – team, password, backup</h2>
+  <figure><img src="img/settings-1.jpg" alt="Settings"><figcaption>Team and access, Google Calendar, Backup.</figcaption></figure>
+  <h3>Team and access</h3>
+  <p>Sabko dikhta hai. Table: Person (email, “Added &lt;date&gt;”) · Role. Owner yahan:</p>
+  <ul>
+    <li><b>Role badal sakta hai</b> (Owner / Manager / Website editor) dropdown se → “Role updated.” Artist ka role yahan se nahi badalta. Apna khud ka role nahi badal sakte.</li>
+    <li><b>Access hata sakta hai</b> 🗑 → “Remove this person's access? Their login stays, but they can no longer open the console.” → <span class="ui">Remove access</span>. Aakhri owner nahi hatega: “There must always be at least one owner.”</li>
+    <li>Artist rows pe “Artist record: {naam}” ya “Not linked to an artist record”.</li>
+  </ul>
+  <h3>Naya insaan add karna (sirf Owner)</h3>
+  <ol class="steps">
+    <li><b>Email of the person</b> daalo.</li>
+    <li><b>Role</b> chuno (default Artist).</li>
+    <li>Artist hai to <b>Which artist is this?</b>: “New artist (fill in below)” – Name *, Phone, City – ya pehle se bana koi artist.</li>
+    <li>Normal tareeka: <span class="ui ui--p">Give access</span> → usse email jaata hai, woh link kholke apna password banata hai.</li>
+    <li>Ya “Set a password myself instead of sending an invite email” kholo, 10+ character ka password daalo, aur use private mein bhejo.</li>
+  </ol>
+  <table>
+    <tr><th>Message</th><th>Matlab</th></tr>
+    <tr><td>Invite email sent to X…</td><td>Email gaya, woh password banayega.</td></tr>
+    <tr><td>Login created for X…</td><td>Aapne password set kiya, unhe bata do.</td></tr>
+    <tr><td>X had not set a password yet. A fresh link was emailed…</td><td>Pehle invite hua tha, naya link chala gaya.</td></tr>
+    <tr><td>X already had a login. Access updated.</td><td>Login pehle se tha, bas role/access update.</td></tr>
+    <tr><td>X is already on the team as …</td><td>Pehle se team mein hai – role list mein badlo.</td></tr>
+    <tr><td>Could not send the invite email…</td><td>Email nahi gaya – khud password set karke do.</td></tr>
+    <tr><td>The invite function is not deployed yet…</td><td>Supabase → Edge Functions → <code>clever-handler</code> deploy karna hai (SETUP-ADMIN.md).</td></tr>
+  </table>
+  <figure><img src="img/settings-2.jpg" alt="Backup"><figcaption>Backup: full backup + har table ki CSV.</figcaption></figure>
+  <h3>Your password</h3>
+  <p>Naya password (10+ characters) → <span class="ui ui--p">Change password</span>.</p>
+  <h3>Google Calendar</h3>
+  <p>Sirf jaankari: sync on hai to Confirmed enquiries khud calendar mein jaati hain (Chapter 8). Setup: SETUP-ADMIN.md step 6.</p>
+  <h3>Backup (Owner / Manager) – har hafte!</h3>
+  <p>“Supabase's free plan keeps no backup you can download.” Hafte mein ek baar:</p>
+  <ul>
+    <li><span class="ui ui--p">Download full backup</span> → file <code>funfolio-backup-YYYY-MM-DD.json</code>: enquiries, payments, expenses, artists, assignments, reviews, ratings, testimonials, clients, gallery photos (sirf links, photo files nahi), price list, settings, team. “Backup saved: N rows.” Dashboard ka reminder reset ho jaata hai.</li>
+    <li>Ya ek table Excel mein: <span class="ui">Leads</span> <span class="ui">Payments</span> <span class="ui">Expenses</span> <span class="ui">Artists</span> <span class="ui">Assignments</span>.</li>
+  </ul>
+  <div class="box box--pink"><span class="t">Backup file sambhal ke</span>Isme customers ke phone numbers hain. Google Drive ke private folder ya pen drive mein rakho, WhatsApp groups mein mat bhejo.</div>
+</section>
+
+<!-- ============ 18 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 18</div>
+  <h2><span class="no">18</span>Artist portal</h2>
+  <p class="lede">Artist jab login karta hai to admin nahi, apna chhota sa portal khulta hai (<code>/artist/</code>) – phone ke liye banaya hua.</p>
+  <h3>Upar ka menu</h3>
+  <p><span class="ui">Events</span> <span class="ui">Calendar</span> <span class="ui">My pay (n)</span> <span class="ui">Chat (n)</span> <span class="ui">Profile</span> – My pay ka number = kitne payments confirm karne baaki.</p>
+  <table>
+    <tr><th>Screen</th><th>Artist ko kya dikhta hai</th></tr>
+    <tr><td>Events</td><td>“My events” – Coming up aur Past events. Upar banner agar payment confirm karna baaki ho.</td></tr>
+    <tr><td>Calendar</td><td>Apni booked dates ka calendar aur us mahine ke events.</td></tr>
+    <tr><td>My pay</td><td>Received / Please confirm / Still to be paid / All events together + 48 ghante wale rule ka note.</td></tr>
+    <tr><td>Chat</td><td>Funfolio team (owners, managers) se chat. 24 ghante baad delete.</td></tr>
+    <tr><td>Profile</td><td>Naam, email, phone, city, skills (sirf dekh sakta hai; badlwana ho to owner ko message). Sign out.</td></tr>
+  </table>
+  <h3>Har job card</h3>
+  <ul>
+    <li>Date (na ho to “Date TBC”), service, venue, state · timing, aur <b>apni fee</b>.</li>
+    <li>Client ka naam aur phone <b>sirf event ki date nikal jaane ke baad</b> dikhta hai (privacy ke liye).</li>
+    <li>Payment: “Payment pending” → “Paid · please confirm” (kab tak) → “Received” / “Paid” (auto) / “Reported not received”.</li>
+    <li><span class="ui ui--p">I received it</span> → “Confirm that you received ₹X from Funfolio? This cannot be undone.”</li>
+    <li><span class="ui">Not received</span> → optional note (500 characters) → “Send: not received”. Aapko Artists screen pe pink alert dikhega.</li>
+  </ul>
+  <h3>Artist kya kabhi nahi dekhta</h3>
+  <p>Client ka paisa / deal amount, dusre artists, enquiries, admin ka koi screen. Sirf Confirmed events dikhte hain (aur woh job bhi jo paid mark ho chuki ho, chahe baad mein enquiry Lost ho gayi).</p>
+  <div class="box box--lilac"><span class="t">Login link nahi hai?</span>Agar artist ka login kisi artist record se juda nahi: “No artist profile yet … Please ask the Funfolio owner to add you again.” Owner Settings → Team mein usse sahi artist ke saath dobara add kare.</div>
+</section>
+
+<!-- ============ 19 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 19</div>
+  <h2><span class="no">19</span>Phone pe admin + keyboard shortcuts</h2>
+  <div class="row">
+    <figure><img src="img/m-dashboard.jpg" alt="Phone dashboard"><figcaption>Phone pe Dashboard: menu upar, side mein swipe.</figcaption></figure>
+    <figure><img src="img/m-enquiries.jpg" alt="Phone enquiries"><figcaption>Phone pe Enquiries: table cards ban jaati hai.</figcaption></figure>
+  </div>
+  <h3>Phone pe kya badalta hai</h3>
+  <ul>
+    <li>900px se chhoti screen: side menu upar ki patti ban jaata hai, tabs ko side mein swipe karo. Sign out sirf icon.</li>
+    <li>640px se chhoti: tables label wale cards ban jaate hain, nayi enquiry ke aage purple line, panels full screen.</li>
+    <li>Chat mein ek waqt pe ek hi pane, “‹” se wapas list.</li>
+  </ul>
+  <h3>Keyboard shortcuts</h3>
+  <table>
+    <tr><th>Key</th><th>Kya karta hai</th></tr>
+    <tr><td>Esc</td><td>Khula panel band.</td></tr>
+    <tr><td>Tab / Shift + Tab</td><td>Panel ke andar hi ghoomta hai.</td></tr>
+    <tr><td>Enter (payment / assign row)</td><td>Usi row ka button dabata hai.</td></tr>
+    <tr><td>Enter (chat)</td><td>Message send. Shift + Enter = nayi line.</td></tr>
+    <tr><td>← →</td><td>Website screen ke tabs badlo. Review form pe faces chuno.</td></tr>
+  </table>
+  <p>Delete jaise confirm dialog mein focus hamesha <b>Cancel</b> pe hota hai – galti se Enter dabane pe kuch delete nahi hoga.</p>
+</section>
+
+<!-- ============ 20 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 20</div>
+  <h2><span class="no">20</span>Chhupi hui par kaam ki baatein</h2>
+  <ul>
+    <li><b>Direct link:</b> <code>/admin/#/leads/&lt;id&gt;</code> seedha us enquiry ka panel kholta hai – team ko link bhej sakte ho.</li>
+    <li><b>Confirmed karte hi</b> Quoted price Final mein copy (agar Final khaali).</li>
+    <li><b>Lost se wapas</b> New/Confirmed karke save karo to “lost reason” khud saaf.</li>
+    <li><b>Artist dropdown</b> mein “busy that day” – double booking se pehle hi pata chal jaata hai.</li>
+    <li><b>Paid artist fee</b> Money → Spent mein khud judti hai.</li>
+    <li><b>Enquiry delete nahi hogi</b> jab tak uspe koi artist Paid hai. <b>Artist delete nahi hoga</b> jab tak uski koi job history hai – Active hata do.</li>
+    <li><b>Backup reminder</b> 7 din baad Dashboard pe.</li>
+    <li><b>Review se bana testimonial</b> delete karo to review wapas New mein.</li>
+    <li><b>CSV files</b> Excel mein sahi khulti hain (Hindi/emoji bhi), aur unme koi “formula” chhupa ho to safe kar diya jaata hai.</li>
+    <li><b>Website slow database pe bhi chalti hai:</b> 2.5 second mein data na aaye to website apna built-in content dikhati hai.</li>
+    <li><b>Purane status</b> “Contacted / Quoted” ab New dikhte hain.</li>
+    <li><b>Client ka phone</b> artist ko event ke baad hi dikhta hai.</li>
+    <li><b>Supabase free plan</b> 1 hafte koi activity na ho to project pause kar deta hai – Supabase dashboard se “Restore” karna padta hai. Har hafte admin kholte raho.</li>
+    <li><b>Demo mode</b> mein Settings → <span class="ui">Reset demo data</span> se sample data wapas.</li>
+  </ul>
+</section>
+
+<!-- ============ 21 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 21</div>
+  <h2><span class="no">21</span>Error messages ka matlab</h2>
+  <table>
+    <tr><th>Message</th><th>Kya karein</th></tr>
+    <tr><td>Signed in, but this account is not on the team…</td><td>Login sahi hai par team mein nahi. Owner Settings mein add kare.</td></tr>
+    <tr><td>Your sign-in has expired…</td><td>Page reload, dobara login.</td></tr>
+    <tr><td>Your role cannot change this. Ask the owner.</td><td>Aapke role ko ye permission nahi (Chapter 3).</td></tr>
+    <tr><td>This account is not an admin yet…</td><td>Owner team mein add kare.</td></tr>
+    <tr><td>That link has expired or was already used…</td><td>Owner dobara add kare (naya link).</td></tr>
+    <tr><td>Use at least 10 characters.</td><td>Password lamba rakho.</td></tr>
+    <tr><td>Add the customer name.</td><td>Enquiry mein naam zaroori.</td></tr>
+    <tr><td>Enter the amount received. / Enter the amount spent.</td><td>Amount 0 se zyada daalo.</td></tr>
+    <tr><td>An artist on this event is marked as paid, so it cannot be deleted…</td><td>Enquiry ko Lost karo.</td></tr>
+    <tr><td>This artist has work history, so it cannot be deleted…</td><td>Active ka tick hatao.</td></tr>
+    <tr><td>This job is marked as paid. Undo “paid” before changing the fee.</td><td>Pehle Paid switch off, phir fee badlo.</td></tr>
+    <tr><td>This payment is verified and locked…</td><td>Confirm ho chuka payment, badal nahi sakta.</td></tr>
+    <tr><td>Only confirmed events can be reviewed. / Ask for a review after the event has happened.</td><td>Review link sirf Confirmed aur beet chuke event ka.</td></tr>
+    <tr><td>The client did not allow showing it on the website. / No written words to show.</td><td>Ye review website pe nahi ja sakta.</td></tr>
+    <tr><td>There must always be at least one owner…</td><td>Pehle kisi aur ko Owner banao.</td></tr>
+    <tr><td>Nothing to export yet.</td><td>Abhi data hi nahi.</td></tr>
+    <tr><td>Google Calendar sync failed.</td><td>Calendar setup check karo; tab tak “Add to Google Calendar” button use karo.</td></tr>
+    <tr><td>Something went wrong + Reload</td><td><span class="ui">Reload</span> dabao. Baar baar aaye to developer ko screenshot bhejo.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 22 ============ -->
+<section class="chapter">
+  <div class="kicker">Chapter 22</div>
+  <h2><span class="no">22</span>Weekly routine checklist</h2>
+  <h3>Roz (5 minute)</h3>
+  <ul class="check">
+    <li>Dashboard → “Reply to these” – har nayi enquiry ko WhatsApp reply</li>
+    <li>Jo pakki hui → Confirmed + Final price</li>
+    <li>Aaya hua paisa → Record a payment</li>
+    <li>Chat check (24 ghante mein message chale jaate hain)</li>
+  </ul>
+  <h3>Har event ke baad</h3>
+  <ul class="check">
+    <li>Balance payment record</li>
+    <li>Artist ko paisa bhejo → Paid switch</li>
+    <li>Kharche Money mein daalo</li>
+    <li>Agle din Reviews → To ask → review link WhatsApp pe</li>
+  </ul>
+  <h3>Har hafte</h3>
+  <ul class="check">
+    <li>Settings → Download full backup (private jagah save)</li>
+    <li>Reviews → New – achhe reviews “Show on website”</li>
+    <li>Artists → Owed / disputes check</li>
+    <li>Website → nayi event photos + description</li>
+    <li>Dashboard → Payments due – reminder bhejo</li>
+  </ul>
+  <h3>Har mahine</h3>
+  <ul class="check">
+    <li>Money → mahina chuno → Export (CA / accounts ke liye)</li>
+    <li>Pipeline ka win rate dekho, Lost reasons padho</li>
+    <li>Team list check – jo chhod gaye unka access hatao</li>
+  </ul>
+  <div class="box box--lime" style="margin-top:18pt"><span class="t">Help chahiye?</span>Setup ki technical details (Supabase, invite function, Google Calendar) <code>SETUP-ADMIN.md</code> mein hain. Koi screen pe atak jao to us screen ka screenshot aur error message developer ko bhejo.</div>
+</section>
+
+</body>
+</html>
