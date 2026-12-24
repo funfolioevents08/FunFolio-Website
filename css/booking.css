@@ -28,6 +28,10 @@
 }
 .voices__track::-webkit-scrollbar { display: none; }
 .voices__track.is-static { justify-content: center; }
+/* belt mode (2+ quotes): js/voices.js places each card with a transform and wraps it round, no copies */
+.voices__track.is-belt { display: block; position: relative; overflow: hidden; padding: 0 0 0.9rem; margin-right: 0; touch-action: pan-y; cursor: grab; user-select: none; }
+.voices__track.is-belt.is-dragging { cursor: grabbing; }
+.voices__track.is-belt .quote { position: absolute; top: 0.25rem; left: 0; width: min(86%, 24rem); will-change: transform; }
 .voices__track:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; border-radius: 20px; }
 .quote {
   flex: 0 0 min(86%, 24rem); scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.75rem;
