@@ -1,0 +1,13 @@
+{
+  "name": "funfolio-tests",
+  "private": true,
+  "description": "Checks for the admin database rules, admin screens and invite function. Not part of the website.",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-transform-types --no-warnings --test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "jsdom": "^31.3.0"
+  }
+}

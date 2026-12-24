@@ -9,7 +9,8 @@ import {
 const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'];
 const METHODS = { upi: 'UPI', cash: 'Cash', bank: 'Bank transfer', card: 'Card', other: 'Other' };
 
-let state = { filter: 'all', q: '' };
+const SHOW_STEP = 100; // rows drawn at a time: a long table makes the screen slow on phones
+let state = { filter: 'all', q: '', show: SHOW_STEP };
 
 export async function render(main, { params }) {
   main.innerHTML = `
@@ -28,7 +29,7 @@ export async function render(main, { params }) {
     <div data-list><div class="skeleton"></div></div>`;
 
   $('[data-new]', main).onclick = () => openLead(null);
-  $('[data-q]', main).oninput = (e) => { state.q = e.target.value; paint(); };
+  $('[data-q]', main).oninput = (e) => { state.q = e.target.value; state.show = SHOW_STEP; paint(); };
 
   let leads = [];
   const load = async () => { leads = (await db.list('leads', { order: 'created_at.desc' })).map((l) => (['contacted', 'quoted'].includes(l.status) ? { ...l, status: 'new' } : l)); paint(); }; // old Contacted / Quoted rows show as New
@@ -49,7 +50,7 @@ export async function render(main, { params }) {
     const chips = [['new', 'New'], ['won', 'Confirmed'], ['lost', 'Lost'], ['all', 'All']];
     $('[data-filters]', main).innerHTML = chips.map(([k, label]) =>
       `<button type="button" class="chip${state.filter === k ? ' is-on' : ''}" aria-pressed="${state.filter === k}" data-f="${k}">${label}<b>${counts[k]}</b></button>`).join('');
-    $$('[data-f]', main).forEach((b) => (b.onclick = () => { state.filter = b.dataset.f; paint(); }));
+    $$('[data-f]', main).forEach((b) => (b.onclick = () => { state.filter = b.dataset.f; state.show = SHOW_STEP; paint(); }));
 
     const q = state.q.toLowerCase().trim();
     const rows = leads.filter((l) =>
@@ -64,7 +65,7 @@ export async function render(main, { params }) {
     if (!rows.length) { list.innerHTML = `<div class="empty"><p>Nothing matches. Try another filter or search.</p></div>`; return; }
     list.innerHTML = `<table class="table table--leads">
       <thead><tr><th scope="col">Customer</th><th scope="col">Services</th><th scope="col">Event date</th><th scope="col">Status</th><th scope="col" class="num">Deal</th><th scope="col">Received</th></tr></thead>
-      <tbody>${rows.map((l) => `
+      <tbody>${rows.slice(0, state.show).map((l) => `
         <tr data-id="${l.id}" class="${l.status === 'new' ? 'is-new' : ''}${l.status === 'lost' && state.filter === 'all' ? ' is-lost' : ''}">
           <td data-label="Customer"><button type="button" class="link-btn" data-open="${l.id}">${esc(l.name)}</button><span class="sub">${esc(l.phone || SOURCES[l.source] || '')}</span></td>
           <td data-label="Services">${(l.services || []).map((s) => `<span class="tagx">${esc(SERVICES[s] || s)}</span>`).join(' ') || '<span class="muted">—</span>'}</td>
@@ -73,7 +74,9 @@ export async function render(main, { params }) {
             <select id="st-${l.id}" class="status-select status-select--${l.status}" data-status="${l.id}">${Object.entries(STATUS).map(([k, s]) => `<option value="${k}"${k === l.status ? ' selected' : ''}>${s.label}</option>`).join('')}</select></td>
           <td data-label="Deal" class="num">${fmtMoney(l.final_amount ?? l.quoted_amount)}</td>
           <td data-label="Received"><span title="${esc(fmtDate(l.created_at))}">${fmtAgo(l.created_at)}</span></td>
-        </tr>`).join('')}</tbody></table>`;
+        </tr>`).join('')}</tbody></table>
+      ${rows.length > state.show ? `<div class="btn-row"><button class="btn btn--ghost" type="button" data-more>Show more (${rows.length - state.show} left)</button></div>` : ''}`;
+    $('[data-more]', list)?.addEventListener('click', () => { state.show += SHOW_STEP; paint(); $('[data-more]', list)?.focus(); }); // keep keyboard focus in place
     $$('[data-open]', list).forEach((b) => (b.onclick = () => openLead(b.dataset.open, { onChange: load })));
     $$('[data-status]', list).forEach((sel) => (sel.onchange = async () => {
       const lead = leads.find((x) => x.id === sel.dataset.status);

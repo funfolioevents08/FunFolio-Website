@@ -67,7 +67,10 @@ export async function render(main) {
 
     ${role !== 'editor' ? `<section class="panel">
       <header class="panel__head"><h2>Backup</h2></header>
-      <p class="muted">Download everything as spreadsheets (CSV opens in Excel or Google Sheets).</p>
+      <p class="muted">Supabase's free plan keeps no backup you can download. Take one about once a week and keep the file somewhere private (it holds customer phone numbers).</p>
+      <div class="btn-row"><button class="btn btn--primary btn--sm" type="button" data-full-backup>${icon('download')}<span>Download full backup</span></button></div>
+      <p class="small muted" data-last-backup></p>
+      <p class="muted">Or one table as a spreadsheet (CSV opens in Excel or Google Sheets):</p>
       <div class="btn-row">${['leads', 'payments', 'expenses', 'artists', 'assignments'].map((t) => `<button class="btn btn--ghost btn--sm" type="button" data-dump="${t}">${icon('download')}<span>${t[0].toUpperCase() + t.slice(1)}</span></button>`).join('')}</div>
     </section>` : ''}
 
@@ -122,6 +125,28 @@ export async function render(main) {
     await act(pw.querySelector('[type=submit]'), () => auth.changePassword(pw.pw.value), 'Password changed.');
     pw.reset();
   };
+  // full backup: every table in one JSON file. Website photo files stay in Supabase Storage; their links are included.
+  const BACKUP_TABLES = ['leads', 'payments', 'expenses', 'artists', 'assignments', 'reviews', 'review_artist_ratings', 'testimonials', 'clients', 'gallery_photos', 'price_list', 'settings'];
+  const lastEl = $('[data-last-backup]', main);
+  if (lastEl) db.getSetting('backup.last').then((v) => { lastEl.textContent = v?.at ? `Last full backup: ${fmtDate(v.at)}.` : 'No full backup taken yet.'; }).catch(() => {});
+  $('[data-full-backup]', main)?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget; btn.disabled = true;
+    try {
+      const tables = {}, skipped = [];
+      for (const t of BACKUP_TABLES) { try { tables[t] = await db.list(t); } catch { skipped.push(t); } }
+      try { tables.admins = await team.list(); } catch { skipped.push('admins'); }
+      const file = { app: 'funfolio-admin', version: 1, created_at: new Date().toISOString(), tables };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: 'application/json' }));
+      a.download = `funfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      await db.setSetting('backup.last', { at: file.created_at }).catch(() => {});
+      if (lastEl) lastEl.textContent = `Last full backup: ${fmtDate(file.created_at)}.`;
+      const rows = Object.values(tables).reduce((n, r) => n + r.length, 0);
+      toast(skipped.length ? `Backup saved (${rows} rows). Your role could not read: ${skipped.join(', ')}.` : `Backup saved: ${rows} rows.`);
+    } catch (ex) { toast(ex.message || 'Could not make the backup.', 'error'); }
+    finally { btn.disabled = false; }
+  });
   $$('[data-dump]', main).forEach((b) => (b.onclick = async () => downloadCSV(`funfolio-${b.dataset.dump}`, await db.list(b.dataset.dump))));
   $('[data-reset]', main)?.addEventListener('click', async () => {
     if (!(await confirmDialog('Reset all demo data to the original sample?', { ok: 'Reset' }))) return;

@@ -53,6 +53,8 @@ function friendlyDbError(status, text) {
   if (status === 403) return 'This account is not an admin yet. Add it to the admins table (see SETUP-ADMIN.md).';
   try { return JSON.parse(text).message || text; } catch { return text || `Request failed (${status}).`; }
 }
+const PAGE = 1000; // Supabase's default "max rows" per request
+const NO_ID = new Set(['settings', 'admins', 'review_artist_ratings', 'artist_reliability', 'my_jobs', 'my_profile']); // tables/views without an id column
 const qs = ({ order, eq } = {}) => {
   const p = ['select=*'];
   if (order) p.push(`order=${order}`);
@@ -95,7 +97,18 @@ const live = {
     },
   },
   db: {
-    list: (t, o) => rest(`${t}?${qs(o)}`),
+    /** Every row, fetched in pages: Supabase returns at most 1000 rows per request, so one plain
+     *  request would silently drop the rest once a table grows past that. */
+    async list(t, o = {}) {
+      const out = [];
+      // offset paging needs a unique order, or rows can repeat or go missing between pages
+      const order = NO_ID.has(t) ? o.order : [o.order, 'id.asc'].filter(Boolean).join(',');
+      for (let from = 0; ; from += PAGE) {
+        const rows = await rest(`${t}?${qs({ ...o, order })}&limit=${PAGE}&offset=${from}`);
+        out.push(...rows);
+        if (rows.length < PAGE) return out;
+      }
+    },
     insert: async (t, row) => (await rest(t, { method: 'POST', body: JSON.stringify(row) }))[0],
     update: async (t, id, patch) => (await rest(`${t}?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(patch) }))[0],
     remove: (t, id) => rest(`${t}?id=eq.${id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }),

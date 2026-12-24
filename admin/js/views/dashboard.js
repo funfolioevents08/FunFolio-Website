@@ -1,10 +1,13 @@
 // dashboard.js – the morning view: what needs a reply, what is coming up, how the month is going.
-import { db } from '../api.js';
+import { db, myRole } from '../api.js';
 import { $$, esc, fmtMoney, fmtDate, fmtAgo, today, sum, SERVICES, statusPill, waTo, icon } from '../ui.js';
 import { openLead } from './leads.js';
 
 export async function render(main) {
-  const [leads, payments, expenses] = await Promise.all([db.list('leads', { order: 'created_at.desc' }), db.list('payments'), db.list('expenses')]);
+  const [leads, payments, expenses, lastBackup] = await Promise.all([db.list('leads', { order: 'created_at.desc' }), db.list('payments'), db.list('expenses'), db.getSetting('backup.last').catch(() => null)]);
+  // weekly backup nudge for owner / manager, once there is data worth keeping
+  const backupDays = lastBackup?.at ? Math.floor((Date.now() - new Date(lastBackup.at)) / 864e5) : null;
+  const needsBackup = ['owner', 'manager'].includes(myRole()) && leads.length > 0 && (backupDays === null || backupDays >= 7);
   const t = today();
   const month = t.slice(0, 7);
   const inMonth = (d) => (d || '').slice(0, 7) === month;
@@ -23,6 +26,7 @@ export async function render(main) {
 
   main.innerHTML = `
     <header class="page-head"><div><h1>Hello!</h1><p class="muted">${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div></header>
+    ${needsBackup ? `<p class="alert alert--warn">${backupDays === null ? 'You have not taken a backup yet.' : `Your last backup was ${backupDays} days ago.`} <a href="#/settings">Download one in Settings</a> and keep it somewhere private.</p>` : ''}
 
     <section class="kpis" aria-label="This month at a glance">
       <a class="kpi kpi--accent" href="#/leads"><span>New enquiries waiting</span><b>${newOnes.length}</b><small>${newOnes.length ? 'Reply to these first' : 'All caught up'}</small></a>
