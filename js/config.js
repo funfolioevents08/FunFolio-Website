@@ -39,8 +39,8 @@ export const SOCIAL = {
 //   • shows photos, clients, testimonials and social links managed in /admin
 //   • saves each booking-form enquiry so it appears in the admin "Enquiries" list.
 // The anon key is meant to be public; the database rules (supabase/schema.sql) limit what it can do.
-export const SUPABASE_URL = '';      // e.g. 'https://abcdefgh.supabase.co'
-export const SUPABASE_ANON_KEY = ''; // Project settings → API → anon public key
+export const SUPABASE_URL = 'https://sqccdyoptqvxwvvmpgqh.supabase.co';      // e.g. 'https://abcdefgh.supabase.co'
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxY2NkeW9wdHF2eHd2dm1wZ3FoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMTk3NjQsImV4cCI6MjExMzY5NTc2NH0.phXG8_q3rpluCR1kY_ujSeqdKWGZCNQkk9EXRnDAHRA'; // Project settings → API → anon public key
 
 /** Build a wa.me link with an optional pre-filled message. */
 export function waLink(text = '') {
