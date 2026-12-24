@@ -309,7 +309,16 @@ Book 👇</div>
 
 <h2 class="page">Lighthouse scores</h2>
 <p>Lighthouse is Google’s free quality check. Scores are out of 100. Measured on the live website on 25 December 2026.</p>
-<!--LH-TABLE-->
+<table>
+  <tr><th>Page</th><th>Device</th><th>Performance</th><th>Accessibility</th><th>Best practices</th><th>SEO</th></tr>
+  <tr><td>Home</td><td>Mobile</td><td>96</td><td>100</td><td>100</td><td><strong>100</strong></td></tr>
+  <tr><td>Home</td><td>Desktop</td><td>100</td><td>97*</td><td>100</td><td><strong>100</strong></td></tr>
+  <tr><td>Service page (caricature)</td><td>Mobile</td><td>100</td><td>100</td><td>100</td><td><strong>100</strong></td></tr>
+  <tr><td>Service page (caricature)</td><td>Desktop</td><td>100</td><td>100</td><td>100</td><td><strong>100</strong></td></tr>
+  <tr><td>Booking terms</td><td>Mobile</td><td>100</td><td>100</td><td>100</td><td><strong>100</strong></td></tr>
+</table>
+<p class="muted">* Lighthouse measured a gallery button while it was still fading in. The finished button passes the contrast check.</p>
+<div class="box box--note"><p><strong>A 100 SEO score means the website has no technical problems.</strong> It does not by itself bring you to the top. Ranking comes from Steps 1 to 11: your own domain, Google Business Profile, reviews, real photos, listings and links.</p></div>
 <p class="muted">To run it yourself: open the site in Chrome → right-click → Inspect → Lighthouse tab → Analyze page load. Scores vary a little between runs and with your internet speed.</p>
 
 </body>
