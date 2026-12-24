@@ -5,13 +5,13 @@
    Scale:  Bold 700 = major headings + CTA buttons
            Medium 500 = sub-headings, nav, labels, form labels
            Ultralight 100 italic = body copy
-   SF Pro is not licensed for web embedding, so no font files are served:
-   real SF Pro on Apple devices (local()), DM Sans everywhere else.
+   SF Pro is not licensed for web embedding, so this uses the system
+   stack: real SF Pro on Apple devices, Inter/system-ui elsewhere.
    Hero headline, founder name, gallery, clients and footer keep Anton.
    ========================================================== */
 
 :root {
-  --font-sf: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'DM Sans', 'Helvetica Neue', system-ui, sans-serif;
+  --font-sf: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ---------- Major headings: SF Pro Bold ---------- */
@@ -141,7 +141,7 @@
 .book__alt, .book__alt a,
 .book__note, .book__note *,
 .form__fine, .form__fine * {
-  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'DM Sans', 'Helvetica Neue', system-ui, sans-serif;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
   font-weight: 100;
   font-style: italic;
 }
@@ -154,7 +154,10 @@
   font-style: italic;
   font-weight: 100;
   font-display: swap;
-  src: local('SF Pro Display Ultralight Italic'), local('SFProDisplay-UltralightItalic');
+  src: local('SF Pro Display Ultralight Italic'), local('SFProDisplay-UltralightItalic'),
+       url('../assets/fonts/SF-Pro-Display-UltralightItalic.woff2') format('woff2'),
+       url('../assets/fonts/SF-Pro-Display-UltralightItalic.otf') format('opentype'),
+       url('../assets/fonts/SF-Pro-Display-UltralightItalic.ttf') format('truetype');
 }
 .hero__sub, .hero__sub *,
 .founder__story, .founder__story *,
@@ -165,7 +168,7 @@
 .book__alt, .book__alt a,
 .book__note, .book__note *,
 .form__fine, .form__fine * {
-  font-family: 'SF Pro Display UL', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'DM Sans', 'Helvetica Neue', system-ui, sans-serif;
+  font-family: 'SF Pro Display UL', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, sans-serif;
 }
 
 /* ---------- Content: SF Pro Display Regular (self-hosted, overrides the Ultralight Italic rules above) ---------- */
@@ -174,7 +177,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local('SF Pro Display Regular'), local('SFProDisplay-Regular');
+  src: local('SF Pro Display Regular'), local('SFProDisplay-Regular'),
+       url('../assets/fonts/SF-Pro-Display-Regular.otf') format('opentype');
 }
 .hero__sub, .hero__sub *,
 .founder__story, .founder__story *,
@@ -185,7 +189,7 @@
 .book__alt, .book__alt a,
 .book__note, .book__note *,
 .form__fine, .form__fine * {
-  font-family: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'DM Sans', 'Helvetica Neue', system-ui, sans-serif;
+  font-family: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, sans-serif;
   font-weight: 400;
   font-style: normal;
 }
@@ -198,14 +202,14 @@
    ========================================================== */
 @font-face {
   font-family: 'SF Pro Display Web'; font-style: normal; font-weight: 500; font-display: swap;
-  src: local('SF Pro Display Medium'), local('SFProDisplay-Medium');
+  src: local('SF Pro Display Medium'), local('SFProDisplay-Medium'), url('../assets/fonts/SF-Pro-Display-Medium.otf') format('opentype');
 }
 @font-face {
   font-family: 'SF Pro Display Web'; font-style: normal; font-weight: 700; font-display: swap;
-  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold');
+  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold'), url('../assets/fonts/SF-Pro-Display-Bold.otf') format('opentype');
 }
 :root {
-  --font-sf: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'DM Sans', 'Helvetica Neue', system-ui, sans-serif;
+  --font-sf: 'SF Pro Display Web', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 @media (max-width: 899px) {
@@ -251,10 +255,10 @@
   hyphens: none;
   -webkit-hyphens: none;
 }
-/* Narrow phones: justified lines leave wide gaps between words, so align left. */
-@media (max-width: 600px) { .founder__story { text-align: left; } }
 
 /* Phones: extra side breathing room for the founder text */
 @media (max-width: 899px) {
   .founder__text { padding-inline: 0.75rem; }
 }
+/* Narrow phones: justified lines leave wide gaps between words, so align left. */
+@media (max-width: 600px) { .founder__story { text-align: left; } }
