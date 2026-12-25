@@ -97,9 +97,10 @@ export async function act(btn, fn, okMsg) {
 }
 
 /* ---------- drawer (side panel) ---------- */
-let lastFocus = null;
+let lastFocus = null, clearing = 0;
 export function openDrawer(html, { title = '', wide = false } = {}) {
   const d = $('#drawer');
+  clearTimeout(clearing); // reopened while the last one was still sliding out: keep the new content
   lastFocus = document.activeElement;
   d.innerHTML = `<div class="drawer__backdrop" data-close></div>
     <section class="drawer__panel${wide ? ' drawer__panel--wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
@@ -120,7 +121,7 @@ export function closeDrawer() {
   d.classList.remove('is-open');
   d.removeEventListener('keydown', trap);
   document.body.classList.remove('no-scroll');
-  setTimeout(() => { d.hidden = true; d.innerHTML = ''; }, 220);
+  clearing = setTimeout(() => { d.hidden = true; d.innerHTML = ''; }, 220);
   lastFocus?.focus?.();
 }
 function trap(e) {

@@ -5,7 +5,7 @@ import { $, $$, esc, icon, fmtMoney, act, toast, confirmDialog, resizeImage, SER
 import { patch, read } from '../content-store.js';
 import { texts, faq, pages, mayLeave } from './website-content.js';
 import { services } from './website-services.js';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, BOOKING_TEMPLATE, displayNumber } from '../../../js/config.js';
+import { GA_MEASUREMENT_ID, WHATSAPP_NUMBER, WHATSAPP_GREETING, BOOKING_TEMPLATE, displayNumber } from '../../../js/config.js';
 
 const ALL_TABS = { text: 'Text', services: 'Categories', faq: 'FAQ', pages: 'Pages', gallery: 'Gallery photos', clients: 'Clients', testimonials: 'Testimonials', contact: 'Contact & social', prices: 'Price list' };
 let tab = 'text';
@@ -202,7 +202,21 @@ async function contact(panel) {
       <label class="field"><span>Booking message</span><textarea name="template" rows="15" maxlength="900">${esc(c.template || BOOKING_TEMPLATE)}</textarea>
         <small class="muted">The words in {curly brackets} are filled in from the form. A line whose answer is empty is left out.</small></label>
       <div><button class="btn btn--primary" type="submit">Save</button></div>
+    </form>
+    <form class="card stack" data-ga novalidate>
+      <h3>Google Analytics</h3>
+      <label class="field"><span>Measurement ID</span><input name="ga" placeholder="G-XXXXXXXXXX" maxlength="20" autocomplete="off" spellcheck="false" value="${esc(content.google?.ga ?? GA_MEASUREMENT_ID)}">
+        <small class="muted">From analytics.google.com → Admin → Data streams → your website. Counts visits, filled-in booking forms, WhatsApp and call clicks. Leave empty to switch it off.</small></label>
+      <div><button class="btn btn--primary" type="submit">Save</button></div>
     </form>`;
+  const g = $('[data-ga]', panel);
+  g.onsubmit = async (e) => {
+    e.preventDefault();
+    const ga = g.elements.ga.value.trim().toUpperCase();
+    if (ga && !/^G-[A-Z0-9]{6,14}$/.test(ga)) { toast('The Measurement ID looks like G-ABC123XYZ9.', 'error'); g.elements.ga.focus(); return; }
+    await act(g.querySelector('[type=submit]'), () => patch('content', (x) => { if (ga === GA_MEASUREMENT_ID) delete x.google; else x.google = { ga }; }), ga ? 'Saved. Google Analytics is on.' : 'Saved. Google Analytics is off.');
+    contact(panel);
+  };
   const w = $('[data-wa]', panel);
   w.onsubmit = async (e) => {
     e.preventDefault();

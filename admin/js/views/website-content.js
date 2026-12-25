@@ -1,7 +1,7 @@
 // website-content.js – Website tabs that edit words: Text (home page), FAQ, and Pages (services, terms, privacy).
 import { storage } from '../api.js';
 import { $, $$, esc, icon, act, toast, confirmDialog, resizeImage, getServices } from '../ui.js';
-import { HOME_SECTIONS, SERVICE_PAGE_FIELDS, TEXT_PAGE_FIELDS, TEXT_PAGE_SEO } from '../content-schema.js';
+import { HOME_SECTIONS, SERVICE_PAGE_FIELDS, EVENT_PAGES, EVENT_PAGE_FIELDS, TEXT_PAGE_FIELDS, TEXT_PAGE_SEO } from '../content-schema.js';
 import { read, patch, published } from '../content-store.js';
 import { servicePath } from '../../../js/services-data.js';
 import { toText } from '../../../js/content-format.js';
@@ -214,11 +214,12 @@ export const openPage = (id) => { current = id; };
 export async function pages(panel) {
   const options = [
     ...getServices().filter((s) => !s.removed).map((s) => ({ id: `services/${s.key}`, name: s.name, service: s, path: s.slug ? `/services/${s.slug}` : '/services/details', view: servicePath(s) || `/services/details?s=${s.key}` })),
+    ...EVENT_PAGES.map(([k, name]) => ({ id: `events/${k}`, name, event: true, path: `/events/${k}`, view: `/events/${k}` })),
     { id: 'terms', name: 'Booking terms', path: '/terms', view: '/terms' }, { id: 'privacy', name: 'Privacy', path: '/privacy', view: '/privacy' },
   ];
   const p = options.find((x) => x.id === current) || options[0]; current = p.id;
   const [saved, page] = await Promise.all([read('pages'), published(p.path)]);
-  const fields = p.service ? SERVICE_PAGE_FIELDS : [...TEXT_PAGE_FIELDS, ...TEXT_PAGE_SEO];
+  const fields = p.service ? SERVICE_PAGE_FIELDS : p.event ? EVENT_PAGE_FIELDS : [...TEXT_PAGE_FIELDS, ...TEXT_PAGE_SEO];
   const original = { ...page.text }, own = p.service && !p.service.slug; // made in the console: starts from the category itself
   if (own) Object.assign(original, { 'page.h1': p.service.name, 'page.body': p.service.blurb, 'page.title': `${p.service.name} | Funfolio Events`, 'page.desc': p.service.blurb });
   if (p.service) original['page.lead'] = p.service.blurb;
@@ -227,7 +228,7 @@ export async function pages(panel) {
     <div class="chips" role="group" aria-label="Page">${options.map((x) => `<button type="button" class="chip${x.id === p.id ? ' is-on' : ''}" aria-pressed="${x.id === p.id}" data-page="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>
     <form class="card stack page-form" novalidate>
       <p class="muted">${own && !p.service.page ? 'This category has no page yet. Write one and press Save: “More about…” then appears on the website.' : `<a href="${esc(p.view)}" target="_blank" rel="noopener">Open this page</a> in a new tab.`}
-        ${p.service ? ' The name comes from the Categories tab, the questions from the FAQ tab.' : ' This is a legal page: keep it true to what you do.'}</p>
+        ${p.service ? ' The name comes from the Categories tab, the questions from the FAQ tab.' : p.event ? ' It helps people who search for this kind of event find you.' : ' This is a legal page: keep it true to what you do.'}</p>
       ${fields.map((f) => fieldHTML(f, mine[f[0]] ?? original[f[0]] ?? '', original[f[0]])).join('')}${saveRow}
     </form>`;
   $$('[data-page]', panel).forEach((b) => (b.onclick = async () => { if (await mayLeave()) { current = b.dataset.page; pages(panel); } }));

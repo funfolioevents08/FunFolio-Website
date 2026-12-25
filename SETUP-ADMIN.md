@@ -118,8 +118,8 @@ In the console, open **Website**:
 | Text | Every heading, paragraph and button on the home page, the founder photo, and the title Google shows. Most sections can be hidden with a switch |
 | Categories | Rename, reorder, hide, remove, bring back or add a category. The services section, moving strip, gallery tabs, booking form and footer all follow |
 | FAQ | Add, edit, reorder or delete questions |
-| Pages | The page of each category, the booking terms and the privacy page |
-| Contact & social | WhatsApp and call number, the ready-typed WhatsApp messages, email and social links |
+| Pages | The page of each category, the four occasion pages (weddings, birthdays, corporate events, event planners), the booking terms and the privacy page |
+| Contact & social | WhatsApp and call number, the ready-typed WhatsApp messages, email, social links and the Google Analytics ID |
 
 Good to know:
 - Changes show the next time someone loads the page. No deploy is needed.

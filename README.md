@@ -1,7 +1,7 @@
 # Funfolio Events website
 
 Marketing and booking site for **Funfolio Events** (live art stalls at events, India-wide).
-Static site: plain HTML, CSS and vanilla JS (ES modules) with GSAP, ScrollTrigger and Lenis (vendored in `js/vendor/`). No framework, no build step, no backend, no analytics.
+Static site: plain HTML, CSS and vanilla JS (ES modules) with GSAP, ScrollTrigger and Lenis (vendored in `js/vendor/`). No framework, no build step, no backend. Google Analytics loads only after its ID is saved in the console.
 
 ## Run it locally
 
@@ -64,4 +64,4 @@ Re-run: `npx lighthouse http://127.0.0.1:5173/index.html --only-categories=perfo
 
 ## Rules this project follows
 
-All artwork is original SVG. No invented testimonials, client names, handles, emails, stats or certifications (placeholders are marked `TODO`). No analytics or third-party scripts. Files in `assets/gallery/`, `assets/founder/` and `assets/clients/` are only ever added to with optimised copies.
+All artwork is original SVG. No invented testimonials, client names, handles, emails, stats or certifications (placeholders are marked `TODO`). No third-party scripts except Google Analytics, which is off until an ID is saved. Files in `assets/gallery/`, `assets/founder/` and `assets/clients/` are only ever added to with optimised copies.

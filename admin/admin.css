@@ -342,7 +342,7 @@ tr.is-hidden, li.is-hidden { opacity: 0.55; }
 .svc-icon { width: 44px; height: 44px; flex: none; }
 .svc-rows { margin: 0.75rem 0 1rem; }
 [data-panel] > .muted + .alert, [data-panel] > .muted + .btn-row { margin-top: 0.75rem; }
-[data-contact], [data-wa] { max-width: 760px; margin-bottom: 1rem; }
+[data-contact], [data-wa], [data-ga] { max-width: 760px; margin-bottom: 1rem; }
 .icon-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .icon-pick label { position: relative; cursor: pointer; }
 .icon-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

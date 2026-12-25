@@ -43,10 +43,9 @@ export const SOCIAL = {
 export const SUPABASE_URL = 'https://sqccdyoptqvxwvvmpgqh.supabase.co';      // e.g. 'https://abcdefgh.supabase.co'
 export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxY2NkeW9wdHF2eHd2dm1wZ3FoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMTk3NjQsImV4cCI6MjExMzY5NTc2NH0.phXG8_q3rpluCR1kY_ujSeqdKWGZCNQkk9EXRnDAHRA'; // Project settings → API → anon public key
 
-// Google Analytics 4. Leave '' and NO analytics script loads (the default).
-// To switch on: paste your Measurement ID (looks like 'G-XXXXXXXXXX'), then update privacy.html
-// ("What we do not do" section) to say the site uses Google Analytics. Steps: docs/SEO-Guide.pdf.
-export const GA_MEASUREMENT_ID = '';
+// Google Analytics 4 Measurement ID (public, it is visible in every page that uses it).
+// The admin console (Website → Contact & social) can replace it or switch analytics off.
+export const GA_MEASUREMENT_ID = 'G-5VFMSY319D';
 
 /** 918860136503 → "+91 88601 36503". Other countries: "+" and the digits. */
 export const displayNumber = (d) => (/^91\d{10}$/.test(d) ? `+91 ${d.slice(2, 7)} ${d.slice(7)}` : `+${d}`);

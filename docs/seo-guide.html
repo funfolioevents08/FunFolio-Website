@@ -79,11 +79,12 @@
   <tr><td>Fast loading, works on phones, no layout jumps</td><td>Done. Lighthouse scores are on the last page.</td></tr>
   <tr><td>Page title and description written for searches</td><td>Done on every page.</td></tr>
   <tr><td>Six separate service pages (one per service), so each can rank on its own</td><td>Done: <code>/services/live-caricature-artist</code>, <code>/services/live-doodle-art</code>, <code>/services/copper-plate-calligraphy</code>, <code>/services/live-calligraphy</code>, <code>/services/glitter-and-gem-bar</code>, <code>/services/live-wedding-painting</code></td></tr>
+  <tr><td>Four pages for occasions, for searches like “wedding entertainment” or “birthday party activities”</td><td>Done: <code>/events/weddings</code>, <code>/events/birthdays</code>, <code>/events/corporate</code>, <code>/events/event-planners</code></td></tr>
   <tr><td>Structured data (tells Google you are a local business, your services, phone, FAQs)</td><td>Done. Address and social links are left as TODO until you confirm them.</td></tr>
   <tr><td>Sitemap (<code>/sitemap.xml</code>) and robots file</td><td>Done. Admin, artist and review pages are hidden from Google.</td></tr>
   <tr><td>Privacy page and booking terms page</td><td>Done: <code>/privacy</code> and <code>/terms</code>. Terms has TODOs for your payment and cancellation rules.</td></tr>
   <tr><td>Photo alt text (descriptions Google Images reads)</td><td>Done automatically for gallery photos. Write a good caption when you upload.</td></tr>
-  <tr><td>Google Analytics</td><td>Ready but switched off. You switch it on in Step 3.</td></tr>
+  <tr><td>Google Analytics</td><td>Ready. It starts when you paste your ID in Step 3.</td></tr>
 </table>
 
 <h2 class="page">Step 1 – Buy and connect your own domain</h2>
@@ -115,7 +116,7 @@
   <li>Left menu → <strong>Sitemaps</strong> → type <code>sitemap.xml</code> → <strong>Submit</strong>.</li>
   <li>Top search bar (<strong>URL inspection</strong>) → paste each page address below → <strong>Request indexing</strong>. Do one page at a time:
     <ul>
-      <li>Home page, the six <code>/services/…</code> pages, <code>/terms</code>, <code>/privacy</code></li>
+      <li>Home page, the six <code>/services/…</code> pages, the four <code>/events/…</code> pages, <code>/terms</code>, <code>/privacy</code></li>
     </ul>
   </li>
   <li>Come back after 1 to 2 weeks. Check <strong>Pages</strong> (all pages should be “Indexed”) and <strong>Performance</strong> (which searches show your site).</li>
@@ -135,21 +136,14 @@
 </ol>
 <h3>3b. Put the ID on the website</h3>
 <ol>
-  <li>Open <code>js/config.js</code>. Find this line:
-    <div class="copy mono">export const GA_MEASUREMENT_ID = '';</div>
-    Change it to (with your own ID):
-    <div class="copy mono">export const GA_MEASUREMENT_ID = 'G-ABC123XYZ9';</div>
-  </li>
-  <li>Open <code>privacy.html</code>. In “What we do not do”, replace the line “This website has no advertising or tracking scripts.” with:
-    <div class="copy">This website uses Google Analytics to count visits and see which pages are useful. It does not receive your form details.</div>
-    (Indian privacy law, the DPDP Act 2023, expects you to tell visitors this.)
-  </li>
-  <li>Commit and push. Vercel deploys in about a minute. Analytics then runs on every page, including the service pages.</li>
+  <li>Open the admin console → <strong>Website</strong> → <strong>Contact &amp; social</strong>.</li>
+  <li>Scroll to <strong>Google Analytics</strong>, paste the Measurement ID and press <strong>Save</strong>. No code and no deploy needed.</li>
+  <li>Analytics then runs on every public page the next time it loads. It never runs in the admin console, artist portal or review form. The privacy page already tells visitors about it.</li>
 </ol>
 <h3>3c. Check it works and track bookings</h3>
 <ol>
   <li>Open the website on your phone. In Analytics go to <strong>Reports → Realtime</strong>. You should see 1 user within a minute.</li>
-  <li>Fill the booking form once (you can close WhatsApp without sending). The website sends an event called <code>generate_lead</code>. It contains the services chosen, never the name or phone number.</li>
+  <li>Fill the booking form once (you can close WhatsApp without sending). The website sends an event called <code>generate_lead</code>. It contains the services chosen, never the name or phone number. WhatsApp and call buttons send <code>whatsapp_click</code> and <code>call_click</code>.</li>
   <li>After a day, go to <strong>Admin → Data display → Events</strong>, find <code>generate_lead</code> and turn on <strong>Mark as key event</strong>. Now Analytics counts booking-form opens as conversions.</li>
   <li><strong>Admin → Data collection and modification → Data retention</strong> → set to <strong>14 months</strong> → Save.</li>
   <li><strong>Admin → Product links → Search Console links</strong> → Link → choose your Search Console property. Now you see Google searches inside Analytics.</li>

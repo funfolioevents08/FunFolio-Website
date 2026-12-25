@@ -1,6 +1,7 @@
 // page-content.js – loads console-managed text on the simple pages: /services/*, /terms and /privacy.
 // Without a database (js/config.js SUPABASE_URL empty) or when it is unreachable, the page keeps its built-in text.
 import { fetchSettings, LIVE } from './site-data.js';
+import { startAnalytics } from './analytics.js';
 import { applyPage, readCache, writeCache } from './site-content.js';
 
 const root = document.documentElement;
@@ -16,4 +17,5 @@ if (data || generic) {
   if (applyPage(data, id)) { if (generic) document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow'); }
   else location.replace('/#services'); // this category is not on the website (any more)
 }
+else startAnalytics(); // nothing saved could be read: the ID from config.js
 root.classList.remove('c-wait');

@@ -115,7 +115,8 @@ export function initBooking({ gsap, reducedMotion }) {
     }
     busy = true; setTimeout(() => { busy = false; }, 2000);
     const link = bookingLink(v);
-    fallback.href = link;
+    // The link holds the visitor's details, so it is not put in href: Google Analytics records the address of clicked links.
+    fallback.onclick = (e) => { e.preventDefault(); const t = window.open(link, '_blank'); if (t) t.opener = null; else location.href = link; };
     const w = window.open(link, '_blank');   // user gesture: allowed. If blocked, the fallback link is right below.
     if (w) w.opener = null;
     // Google Analytics conversion (only exists when GA_MEASUREMENT_ID is set in config.js). No personal details sent.

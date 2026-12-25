@@ -1,7 +1,8 @@
-"""Build the static service pages in /services/ from one data table.
+"""Build the static pages in /services/ and /events/ (and terms.html) from the data tables below.
 
 Run from the project root:  python tools/build-pages.py
-Edit the SERVICES list below, then run the script again. Do not hand-edit services/*.html.
+Edit SERVICES or EVENT_PAGES below, then run the script again. Do not hand-edit services/*.html or events/*.html.
+A new /events/ page must also be added to admin/js/content-schema.js, sitemap.xml and the footer in index.html.
 
 This is the built-in wording. Elements with data-c="…" can be changed in the admin console (Website → Pages);
 js/page-content.js puts the saved text on the page. services/details.html is the shared page for categories
@@ -113,6 +114,108 @@ SERVICES = [
     },
 ]
 
+def svc(slug, text):
+    return f'<a href="/services/{slug}">{text}</a>'
+
+
+# Pages for searches about an occasion ("wedding entertainment", "birthday party activity"). 'body' is HTML.
+# Funfolio runs art stalls; it does not plan whole events, so no page may claim that.
+EVENT_PAGES = [
+    {
+        'key': 'weddings', 'name': 'Weddings',
+        'title': 'Live Wedding Entertainment & Art Stalls in India | Funfolio',
+        'desc': 'Live art stalls for Indian weddings: caricature artists, glitter and gem bar for mehendi, calligraphy and live wedding painting. Book for any function, across India.',
+        'h1': 'Live art stalls for weddings',
+        'lead': 'Give your guests something to do, watch and take home at every function, from mehendi to reception.',
+        'body': f"""<p>Indian weddings run over several functions, and each one has a different mood. A live art stall gives guests something to enjoy between the ceremony, the food and the photos, and the artwork goes home with them.</p>
+    <h2>Which stall suits which function</h2>
+    <ul>
+      <li><strong>Mehendi and haldi:</strong> a {svc('glitter-and-gem-bar', 'glitter and gem bar')} is bright and quick, and friends can get ready together.</li>
+      <li><strong>Sangeet:</strong> a {svc('live-caricature-artist', 'live caricature artist')} or {svc('live-doodle-art', 'live doodle artist')} keeps guests laughing between performances.</li>
+      <li><strong>Wedding ceremony:</strong> a {svc('live-wedding-painting', 'live wedding painter')} paints the couple or the ceremony as it happens.</li>
+      <li><strong>Reception:</strong> {svc('live-calligraphy', 'live calligraphy')} turns guest names into keepsakes.</li>
+      <li><strong>Invitations and place names:</strong> {svc('copper-plate-calligraphy', 'copper plate calligraphy')} gives them a classic, formal look.</li>
+    </ul>
+    <h2>Tips for planning</h2>
+    <ul>
+      <li>Place the stall where guests already pass, such as near the lounge or the entrance, but away from the loudest speakers.</li>
+      <li>Tell us the guest count and the hours for each function. That decides how many artists you need.</li>
+      <li>Ask for more than one stall if you expect a big crowd, so queues stay short.</li>
+    </ul>""",
+        'faqs': ['advance', 'space', 'travel', 'combine', 'cost'],
+    },
+    {
+        'key': 'birthdays', 'name': 'Birthdays',
+        'title': 'Birthday Party Activities: Live Art Stalls in India | Funfolio',
+        'desc': 'Live art activities for birthday parties and kids’ parties: caricature artist, doodle art, glitter and gem bar and calligraphy. Guests take their art home. Across India.',
+        'h1': 'Live art activities for birthday parties',
+        'lead': 'A party activity that works for children and grown-ups, with a keepsake for every guest.',
+        'body': f"""<p>At a birthday, guests are often of very different ages. Live art works for all of them: children love watching a drawing appear, and adults enjoy seeing themselves in it. The art doubles as a return gift.</p>
+    <h2>Ideas by age</h2>
+    <ul>
+      <li><strong>Kids’ parties:</strong> a {svc('glitter-and-gem-bar', 'glitter and gem bar')} for sparkle, or {svc('live-doodle-art', 'doodle art')} drawn around each child.</li>
+      <li><strong>Teen and adult birthdays:</strong> a {svc('live-caricature-artist', 'live caricature artist')} gets friends posing together.</li>
+      <li><strong>Milestone birthdays:</strong> {svc('live-calligraphy', 'live calligraphy')} for names and wishes written on the spot.</li>
+    </ul>
+    <h2>Tips for planning</h2>
+    <ul>
+      <li>Open the stall as guests arrive, so early guests have something to do.</li>
+      <li>Pause it for the cake, then open it again.</li>
+      <li>Tell us how many children and adults you expect, and whether the party is at home or at a venue.</li>
+      <li>For the glitter bar, tell the artist about allergies or sensitive skin before they start.</li>
+    </ul>""",
+        'faqs': ['space', 'advance', 'skin', 'combine', 'cost'],
+    },
+    {
+        'key': 'corporate', 'name': 'Corporate events',
+        'title': 'Corporate Event Entertainment: Live Art Stalls | Funfolio',
+        'desc': 'Live art stalls for corporate events: caricature artists, doodle art and calligraphy for office parties, family days, launches and brand events across India.',
+        'h1': 'Live art stalls for corporate events',
+        'lead': 'An easy ice-breaker for office parties, family days, launches and brand events.',
+        'body': f"""<p>A live art stall gives colleagues and clients a reason to stop, talk and smile. Nobody has to perform or join a game: they sit for a few minutes and leave with something made for them.</p>
+    <h2>Where it fits</h2>
+    <ul>
+      <li><strong>Office parties and annual days:</strong> a {svc('live-caricature-artist', 'live caricature artist')} for teams and colleagues.</li>
+      <li><strong>Family days:</strong> {svc('live-doodle-art', 'doodle art')} and a {svc('glitter-and-gem-bar', 'glitter and gem bar')} for employees’ children.</li>
+      <li><strong>Launches and brand events:</strong> {svc('live-calligraphy', 'live calligraphy')} adds a guest’s name to a keepsake.</li>
+      <li><strong>Formal evenings:</strong> {svc('copper-plate-calligraphy', 'copper plate calligraphy')} for names and invitations.</li>
+    </ul>
+    <h2>What to tell us for a quote</h2>
+    <ul>
+      <li>The date, the city and the venue.</li>
+      <li>The number of guests and the hours the stall should run.</li>
+      <li>Entry rules at the venue, such as ID or setup times.</li>
+      <li>Anything you would like included, such as a logo or an event name. We will tell you what is possible.</li>
+    </ul>""",
+        'faqs': ['cost', 'advance', 'space', 'travel', 'combine'],
+    },
+    {
+        'key': 'event-planners', 'name': 'Event planners',
+        'title': 'Live Art Stalls for Event & Wedding Planners | Funfolio',
+        'desc': 'Event planner or wedding planner? Add live caricature, doodle, calligraphy, glitter bar or wedding painting stalls to your client’s event, anywhere in India.',
+        'h1': 'Live art stalls for event planners',
+        'lead': 'Planning an event for a client? We bring the live art stall, and you keep the event running.',
+        'body': f"""<p>Funfolio Events works alongside event planners, wedding planners and venues. We do not plan the whole event: we supply the live art part of it, with the artists and their materials.</p>
+    <h2>Stalls you can add to a plan</h2>
+    <ul>
+      <li>{svc('live-caricature-artist', 'Live caricature art')}</li>
+      <li>{svc('live-doodle-art', 'Live doodle art')}</li>
+      <li>{svc('live-calligraphy', 'Live calligraphy')} and {svc('copper-plate-calligraphy', 'copper plate calligraphy')}</li>
+      <li>{svc('glitter-and-gem-bar', 'Glitter and gem bar')}</li>
+      <li>{svc('live-wedding-painting', 'Live wedding painting')}</li>
+    </ul>
+    <h2>What we need from you</h2>
+    <ul>
+      <li>The event date, the city and the venue.</li>
+      <li>The functions, and the hours the stall should run at each one.</li>
+      <li>The expected number of guests.</li>
+      <li>A contact person at the venue, and the time we can set up.</li>
+    </ul>
+    <p>Send one enquiry per event. If several functions need a stall, list them in the notes.</p>""",
+        'faqs': ['advance', 'space', 'travel', 'combine', 'cost'],
+    },
+]
+
 STEPS = [
     ('Tell us your plan', 'Pick your services, date, timing and venue in the short booking form.'),
     ('Tap Send on WhatsApp', 'The form opens WhatsApp with your details already typed in. Nothing is sent until you tap Send.'),
@@ -138,6 +241,9 @@ def footer(current=''):
     links = '\n'.join(
         f'          <li><a href="/services/{s["slug"]}"{" aria-current=\"page\"" if s["slug"] == current else ""}>{e(s["name"])}</a></li>'
         for s in SERVICES)
+    events = '\n'.join(
+        f'          <li><a href="/events/{p["key"]}"{" aria-current=\"page\"" if p["key"] == current else ""}>For {e(p["name"].lower())}</a></li>'
+        for p in EVENT_PAGES)
     return f'''  <footer class="pg-foot">
     <div class="pg-foot__in">
       <div>
@@ -157,6 +263,9 @@ def footer(current=''):
       <div>
         <p class="pg-foot__h" data-c="footer.where">Where</p>
         <p data-c="footer.where_text" data-c-mode="rich">Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
+        <ul>
+{events}
+        </ul>
       </div>
     </div>
     <p class="pg-foot__base"><span data-c="footer.copy">© 2026 Funfolio Events</span> · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
@@ -300,6 +409,58 @@ def service_page(s):
 '''
 
 
+def event_page(p):
+    url = f'{SITE}/events/{p["key"]}'
+    faqs = [FAQ[k] for k in p['faqs']]
+    ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'WebPage', '@id': url, 'url': url, 'name': p['h1'], 'description': p['desc'],
+             'isPartOf': {'@id': f'{SITE}/#website'}, 'about': {'@id': f'{SITE}/#business'}},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
+                {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': url}]},
+            {'@type': 'FAQPage', 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]},
+        ],
+    }
+    faq_html = '\n'.join(f'      <div data-faq-id="{k}"><h3>{e(q)}</h3>\n      <div><p>{e(a)}</p></div></div>' for k, (q, a) in zip(p['faqs'], faqs))
+    links = '\n'.join(f'      <li><a href="/services/{o["slug"]}">{e(o["name"])}</a></li>' for o in SERVICES)
+    msg = f"Hi Funfolio team! 👋 I'd like to know more about your live art stalls ({p['name'].lower()})."
+    return f'''{head(p['title'], p['desc'], url, ld, f'data-page="events/{p["key"]}"')}
+  <main id="main">
+    <ol class="crumbs">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">{e(p['name'])}</li>
+    </ol>
+    <h1 data-c="page.h1">{e(p['h1'])}</h1>
+    <p class="lead" data-c="page.lead" data-c-mode="rich">{e(p['lead'])}</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="/#book">Open the booking form</a>
+      <a class="btn btn--lime" href="{e(wa(msg))}" target="_blank" rel="noopener">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+
+    <div data-c="page.body" data-c-mode="blocks">
+    {p['body']}
+    </div>
+    <p><a href="/#gallery">See photos from our events</a></p>
+
+    <section class="faq" aria-labelledby="faq">
+      <h2 id="faq">Common questions</h2>
+{faq_html}
+    </section>
+
+    <h2>Our live art stalls</h2>
+    <ul class="more" data-service-links="others">
+{links}
+    </ul>
+  </main>
+{footer(p['key'])}
+</body>
+</html>
+'''
+
+
 # Booking terms. Only general, true statements. Anything the business must decide is a TODO comment,
 # and the page tells visitors that those details are confirmed in their quote.
 TERMS_BODY = '''    <p class="muted" data-c="page.updated">Last updated: 25 December 2026</p>
@@ -382,6 +543,10 @@ def main():
              'h1': 'Live art', 'lead': '', 'body': [], 'faqs': ['cost', 'advance', 'space', 'travel', 'combine']}
     (OUT / 'details.html').write_text(service_page(blank), encoding='utf-8', newline='\n')
     print('wrote services/details.html')
+    (ROOT / 'events').mkdir(exist_ok=True)
+    for p in EVENT_PAGES:
+        (ROOT / 'events' / f'{p["key"]}.html').write_text(event_page(p), encoding='utf-8', newline='\n')
+        print('wrote', f'events/{p["key"]}.html')
     (ROOT / 'terms.html').write_text(terms_page(), encoding='utf-8', newline='\n')
     print('wrote terms.html')
 

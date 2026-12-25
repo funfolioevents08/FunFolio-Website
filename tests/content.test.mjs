@@ -4,14 +4,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { HOME_SECTIONS, SERVICE_PAGE_FIELDS, TEXT_PAGE_FIELDS, TEXT_PAGE_SEO } from '../admin/js/content-schema.js';
+import { HOME_SECTIONS, SERVICE_PAGE_FIELDS, EVENT_PAGES, EVENT_PAGE_FIELDS, TEXT_PAGE_FIELDS, TEXT_PAGE_SEO } from '../admin/js/content-schema.js';
 import { toHTML, toText } from '../js/content-format.js';
 import { DEFAULT_SERVICES, ICONS, normaliseServices, shownServices, servicePath } from '../js/services-data.js';
 
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const page = (p, url = 'https://example.test/') => {
   const w = new JSDOM(read(p), { url }).window;
-  for (const k of ['document', 'location', 'localStorage', 'NodeFilter']) Object.defineProperty(globalThis, k, { value: w[k], configurable: true, writable: true });
+  for (const k of ['window', 'document', 'location', 'localStorage', 'NodeFilter']) Object.defineProperty(globalThis, k, { value: w[k], configurable: true, writable: true });
   globalThis.CSS ??= { escape: (s) => s };
   return w.document;
 };
@@ -20,6 +20,7 @@ const { SERVICE_LABELS, buildMessage } = await import('../js/booking-message.js'
 const cfg = await import('../js/config.js');
 const texts = (doc) => Object.fromEntries([...doc.querySelectorAll('[data-c]')].map((el) => [el.dataset.c, el]));
 const SERVICE_PAGES = DEFAULT_SERVICES.map((s) => `services/${s.slug}.html`);
+const EVENTS = EVENT_PAGES.map(([k]) => `events/${k}.html`);
 const custom = { key: 'tattoo', name: 'Live Tattoo Art', label: 'Tattoo', short: 'Tattoo', blurb: 'Small temporary tattoos.', icon: 'icon-star' };
 
 test('every text on the pages can be edited, and every field exists on the page', () => {
@@ -28,6 +29,7 @@ test('every text on the pages can be edited, and every field exists on the page'
   const doc = page('index.html');
   for (const s of HOME_SECTIONS) if (s.hide) assert.ok(doc.querySelector(`[data-section="${s.hide}"]`), s.hide);
   for (const p of [...SERVICE_PAGES, 'services/details.html']) for (const [k] of SERVICE_PAGE_FIELDS) assert.ok(texts(page(p))[k], `${p} ${k}`);
+  for (const p of EVENTS) assert.deepEqual(EVENT_PAGE_FIELDS.filter(([k]) => !texts(page(p))[k]), [], p);
   for (const p of ['terms.html', 'privacy.html']) for (const [k] of [...TEXT_PAGE_FIELDS, ...TEXT_PAGE_SEO]) assert.ok(texts(page(p))[k], `${p} ${k}`);
   for (const id of Object.keys(ICONS)) assert.ok(doc.getElementById(id), id);
 });
@@ -44,7 +46,7 @@ test('built-in categories say the same as index.html', () => {
 
 test('reading a text and putting it back changes nothing visible', () => {
   const same = (a, b) => assert.equal(a.replace(/\s+/g, ''), b.replace(/\s+/g, ''));
-  for (const p of ['index.html', ...SERVICE_PAGES, 'terms.html', 'privacy.html']) {
+  for (const p of ['index.html', ...SERVICE_PAGES, ...EVENTS, 'terms.html', 'privacy.html']) {
     const doc = page(p);
     for (const el of doc.querySelectorAll('[data-c]:not([data-c-attr])')) {
       const t = toText(el, el.dataset.cMode), copy = el.cloneNode(false);
@@ -68,6 +70,7 @@ test('typed HTML, scripts and unsafe links never become markup', () => {
 test('home page: nothing saved leaves the page exactly as published', () => {
   const doc = page('index.html'), before = doc.documentElement.outerHTML;
   applyHome({ content: null, services: null }); applyHome(null);
+  doc.querySelectorAll('script[src*="googletagmanager"]').forEach((s) => s.remove()); // the analytics tag is meant to be added
   assert.equal(doc.documentElement.outerHTML, before);
 });
 
@@ -138,4 +141,30 @@ test('a damaged category list never empties the website', () => {
   assert.equal(l.filter((s) => s.key === 'tattoo').length, 1);
   assert.equal(l[0].icon, 'icon-star'); assert.equal(servicePath(l[0]), '');
   assert.equal(l.find((s) => s.key === 'doodle').label, 'Live Doodle Art', 'missing built-in ones keep their name');
+});
+
+test('every public page is in the sitemap, with its own title and a canonical address, and its links work', () => {
+  const map = read('sitemap.xml'), titles = new Set();
+  for (const p of ['index.html', ...SERVICE_PAGES, ...EVENTS, 'terms.html', 'privacy.html']) {
+    const doc = page(p), url = doc.querySelector('link[rel="canonical"]').href;
+    assert.ok(map.includes(`<loc>${url}</loc>`), url);
+    assert.equal(new URL(url).pathname, p === 'index.html' ? '/' : `/${p.replace('.html', '')}`);
+    assert.ok(!titles.has(doc.title), doc.title); titles.add(doc.title);
+    assert.equal(doc.querySelectorAll('h1').length, 1, p);
+    for (const a of doc.querySelectorAll('a[href^="/services/"], a[href^="/events/"]')) assert.ok(fs.existsSync(new URL(`..${a.getAttribute('href')}.html`, import.meta.url)), `${p} ${a.getAttribute('href')}`);
+    JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.textContent || '{}');
+  }
+});
+
+test('Google Analytics: console ID wins, empty or broken means off, nothing saved uses config.js', async () => {
+  const run = async (n, data) => { // a fresh copy of the module each time: it starts only once
+    const { startAnalytics } = await import(`../js/analytics.js?${n}`);
+    page('terms.html');
+    data.forEach((v) => startAnalytics(v));
+    return [...document.querySelectorAll('script[src*="googletagmanager"]')].map((x) => x.src.split('id=')[1]);
+  };
+  assert.deepEqual(await run(1, ['']), []);
+  assert.deepEqual(await run(2, ['"><script>']), []);
+  assert.deepEqual(await run(3, ['g-abc123xyz9', 'G-OTHER12345']), ['G-ABC123XYZ9']);
+  assert.deepEqual(await run(4, [undefined]), [cfg.GA_MEASUREMENT_ID]);
 });

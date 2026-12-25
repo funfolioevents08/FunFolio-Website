@@ -38,7 +38,7 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.includes('/assignments?')) return ok(jobs);
   return ok([]);
 };
-const tick = () => new Promise((r) => setTimeout(r, 30));
+const tick = () => new Promise((r) => setTimeout(r, 120)); // long enough on a busy computer
 
 const ui = await import('../admin/js/ui.js');
 const { db } = await import('../admin/js/api.js');

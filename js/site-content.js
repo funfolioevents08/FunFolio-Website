@@ -9,6 +9,7 @@ import { toHTML, countWord, safeHref } from './content-format.js';
 import { DEFAULT_SERVICES, normaliseServices, shownServices, servicePath } from './services-data.js';
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, setContact } from './config.js';
 import { SERVICE_LABELS } from './booking-message.js';
+import { startAnalytics } from './analytics.js';
 
 const CACHE = 'ff-content'; // last seen content, used when the database is slow or unreachable
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -151,6 +152,7 @@ export function applyHome(data, { gallery } = {}) {
   const n = shownServices(list).length;
   applyTexts(content.text, document, n);
   applyContact(content);
+  startAnalytics(obj(content.google).ga);
 
   const faq = validFaq(content.faq);
   if (faq?.length) applyFaq(faq, n);
@@ -198,6 +200,7 @@ export function applyPage(data, id) {
   }
   applyTexts(texts, document, shown.length);
   applyContact(content);
+  startAnalytics(obj(content.google).ga);
   $$('[data-service-links]').forEach((ul) => serviceLinks(ul, shown, ul.dataset.serviceLinks === 'others' ? key : ''));
 
   // the page repeats some of the home page's questions: keep them in step with the FAQ editor

@@ -85,6 +85,13 @@ export const SERVICE_PAGE_FIELDS = [
   ['page.how_note', 'Note under “How booking works”', { long: true, max: 400, optional: true }],
   ['page.title', 'Google title', { max: 70 }], ['page.desc', 'Google description', { long: true, max: 200 }],
 ];
+/** /events/*: pages for searches about an occasion. Same list as EVENT_PAGES in tools/build-pages.py. */
+export const EVENT_PAGES = [['weddings', 'Weddings'], ['birthdays', 'Birthdays'], ['corporate', 'Corporate events'], ['event-planners', 'Event planners']];
+export const EVENT_PAGE_FIELDS = [
+  ['page.h1', 'Heading', { max: 90 }], ['page.lead', 'Introduction', { long: true, max: 300 }],
+  ['page.body', 'Text', { long: true, rows: 18, max: 10000, hint: PAGE_TEXT }],
+  ['page.title', 'Google title', { max: 80 }], ['page.desc', 'Google description', { long: true, max: 200 }],
+];
 export const TEXT_PAGE_FIELDS = [
   ['page.h1', 'Heading', { max: 90 }], ['page.updated', 'Date line', { max: 60, optional: true, hint: 'Change the date when you change the text.' }],
   ['page.body', 'Text', { long: true, rows: 24, max: 30000, hint: PAGE_TEXT }],
