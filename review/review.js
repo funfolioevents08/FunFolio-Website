@@ -5,7 +5,9 @@
 //
 // Preview without a real link: /review/?demo  (nothing is saved).
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY, waLink } from '/js/config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, waLink, setContact } from '/js/config.js';
+import { DEFAULT_SERVICES, normaliseServices } from '/js/services-data.js';
+import { fetchSettings } from '/js/site-data.js';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -13,10 +15,7 @@ const token = (params.get('t') || '').trim().toLowerCase();
 const DEMO = params.has('demo') || !SUPABASE_URL;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const SERVICES = {
-  caricature: 'Live Caricature', doodle: 'Live Doodle Art', copperplate: 'Copper Plate Calligraphy',
-  calligraphy: 'Live Calligraphy', glitter: 'Glitter & Gem Bar', painting: 'Live Wedding Paintings',
-};
+const SERVICES = Object.fromEntries(DEFAULT_SERVICES.map((x) => [x.key, x.label])); // start() adds the console's own categories
 const LEVELS = ['Not good', 'Could be better', 'Okay', 'Good', 'Loved it!'];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -180,6 +179,11 @@ async function thanks(p) {
 
 /* ---------------------------------------------------------------- start */
 async function start() {
+  const site = SUPABASE_URL ? await fetchSettings(['content', 'services'], 2500) : null; // never blocks: null on failure
+  if (site) {
+    setContact(site.content?.contact);
+    normaliseServices(site.services).forEach((x) => { SERVICES[x.key] = x.label; });
+  }
   if (DEMO) {
     const day = new Date(Date.now() - 2 * 864e5);
     form({ first_name: 'Priya', event_date: `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`, services: ['caricature', 'doodle'], artists: [{ id: 'demo-1', name: 'Ravi' }] });

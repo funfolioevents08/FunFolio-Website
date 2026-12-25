@@ -19,6 +19,7 @@ Open it through a local server, not by double-clicking `index.html` (browsers bl
 | WhatsApp number, booking message template, Instagram / Facebook / email, testimonials | `js/config.js` |
 | Gallery photos, videos, client names and logos | `js/gallery-data.js` (instructions at the top of the file) |
 | Founder photo | `assets/founder/` and the founder section in `index.html` |
+| Any text, category, FAQ, page or the WhatsApp number, without code | Admin console → **Website** (see `SETUP-ADMIN.md`, "Website text and categories"). Values saved there win over the files in this table |
 | FAQ answers | the `#faq` section in `index.html` (HTML comments marked `TODO client` need confirming) |
 | Content still needed from the client | `TODO-CONTENT.md` |
 

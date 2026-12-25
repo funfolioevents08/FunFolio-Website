@@ -1,38 +1,46 @@
-// website.js – edit what the public site shows: gallery photos, clients, testimonials, contact links,
-// plus the internal price list. In live mode changes appear on the website on the next page load.
+// website.js – edit what the public site shows: categories, texts, FAQ, pages (their code is in website-services.js and
+// website-content.js), gallery photos, clients, testimonials, contact links, plus the internal price list. In live mode changes appear on the website on the next page load.
 import { db, storage, MODE, myRole } from '../api.js';
-import { $, $$, esc, icon, fmtMoney, act, toast, confirmDialog, resizeImage, SERVICES } from '../ui.js';
+import { $, $$, esc, icon, fmtMoney, act, toast, confirmDialog, resizeImage, SERVICES, serviceChoices } from '../ui.js';
+import { patch, read } from '../content-store.js';
+import { texts, faq, pages, mayLeave } from './website-content.js';
+import { services } from './website-services.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, BOOKING_TEMPLATE, displayNumber } from '../../../js/config.js';
 
-const ALL_TABS = { gallery: 'Gallery photos', clients: 'Clients', testimonials: 'Testimonials', contact: 'Contact & social', prices: 'Price list' };
-let tab = 'gallery';
+const ALL_TABS = { text: 'Text', services: 'Categories', faq: 'FAQ', pages: 'Pages', gallery: 'Gallery photos', clients: 'Clients', testimonials: 'Testimonials', contact: 'Contact & social', prices: 'Price list' };
+let tab = 'text';
 let service = 'caricature';
 
 export async function render(main) {
   // the price list is internal: only owner and manager can read it (the database enforces this too)
   const TABS = { ...ALL_TABS };
   if (!['owner', 'manager'].includes(myRole())) delete TABS.prices;
-  if (!TABS[tab]) tab = 'gallery';
+  if (!TABS[tab]) tab = 'text';
   main.innerHTML = `
     <header class="page-head"><div><h1>Website</h1>
       <p class="muted">${MODE === 'live' ? 'Changes show on the website the next time a page loads.' : 'Demo mode: changes stay in this browser and do not reach the website.'}</p></div></header>
     <div class="tabs" role="tablist" aria-label="Website sections">${Object.entries(TABS).map(([k, v]) =>
       `<button type="button" role="tab" id="tab-${k}" aria-controls="tabpanel" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" data-tab="${k}">${v}</button>`).join('')}</div>
     <section id="tabpanel" role="tabpanel" aria-labelledby="tab-${tab}" data-panel></section>`;
+  const goTo = (t) => { tab = t; return render(main).then(() => $(`[data-tab="${tab}"]`, main).focus()); };
   const tabs = $$('[data-tab]', main);
   tabs.forEach((b, i) => {
-    b.onclick = () => { tab = b.dataset.tab; render(main).then(() => $(`[data-tab="${tab}"]`, main).focus()); };
+    b.onclick = async () => { if (await mayLeave()) goTo(b.dataset.tab); };
     b.onkeydown = (e) => { if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.click(); };
   });
-  await ({ gallery, clients, testimonials, contact, prices })[tab]($('[data-panel]', main));
+  $('[aria-selected="true"]', main).scrollIntoView({ block: 'nearest', inline: 'nearest' }); // phones: the tab row scrolls sideways
+  await ({ text: texts, services, faq, pages, gallery, clients, testimonials, contact, prices })[tab]($('[data-panel]', main), { goTo });
 }
 
 /* ---------------------------------------------------------------- gallery */
 async function gallery(panel) {
   const all = await db.list('gallery_photos', { order: 'sort.asc' });
+  const choices = serviceChoices();
+  if (!choices.some(([k]) => k === service)) service = choices[0][0];
   const photos = all.filter((p) => p.service === service);
   panel.innerHTML = `
-    <div class="chips" role="group" aria-label="Service">${Object.entries(SERVICES).map(([k, v]) =>
-      `<button type="button" class="chip${k === service ? ' is-on' : ''}" aria-pressed="${k === service}" data-svc="${k}">${v}<b>${all.filter((p) => p.service === k).length}</b></button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Service">${choices.map(([k, v]) =>
+      `<button type="button" class="chip${k === service ? ' is-on' : ''}" aria-pressed="${k === service}" data-svc="${k}">${esc(v)}<b>${all.filter((p) => p.service === k).length}</b></button>`).join('')}</div>
     <label class="drop" data-drop>
       <input type="file" accept="image/*" multiple class="visually-hidden" data-file>
       ${icon('image')}<b>Add photos to ${esc(SERVICES[service])}</b>
@@ -163,7 +171,7 @@ const prices = (panel) => listEditor(panel, {
   intro: 'Your internal rate card. It is never shown on the website; it appears as a reminder when you quote an enquiry.',
   fields: [
     { name: 'label', label: 'Item', required: true, placeholder: 'Caricature, 1 artist, 3 hours' },
-    { name: 'service', label: 'Service key', required: true, placeholder: Object.keys(SERVICES).join(' / ') },
+    { name: 'service', label: 'Service key', required: true, placeholder: serviceChoices().map(([k]) => k).join(' / ') },
     { name: 'price', label: 'Price (₹)', type: 'number', min: 0, required: true },
     { name: 'unit', label: 'Per', placeholder: 'per event, per hour, per artist' },
     { name: 'note', label: 'Note', placeholder: 'Travel extra outside NCR' },
@@ -174,7 +182,8 @@ const prices = (panel) => listEditor(panel, {
 
 /* ---------------------------------------------------------------- contact */
 async function contact(panel) {
-  const s = (await db.getSetting('public.socials')) || {};
+  const [socials, content] = await Promise.all([db.getSetting('public.socials'), read('content')]);
+  const s = socials || {}, c = content.contact || {};
   panel.innerHTML = `
     <form class="card stack" data-contact novalidate>
       <p class="muted">Shown in the website footer. Leave a field empty to hide it.</p>
@@ -183,9 +192,34 @@ async function contact(panel) {
       <label class="field"><span>Email</span><input name="email" type="email" placeholder="hello@yourdomain.com" value="${esc(s.email)}"></label>
       <label class="field"><span>Google review link</span><input name="google_review" type="url" placeholder="https://g.page/r/…/review" value="${esc(s.google_review)}">
         <small class="muted">Shown on the thank-you screen after a client sends a review (to everyone, whatever rating they gave). Not in the footer. Find it in Google Business Profile → “Ask for reviews”.</small></label>
-      <p class="small muted">The WhatsApp number lives in <code>js/config.js</code>, because the booking form is built around it.</p>
+      <div><button class="btn btn--primary" type="submit">Save</button></div>
+    </form>
+    <form class="card stack" data-wa novalidate>
+      <h3>WhatsApp and phone</h3>
+      <label class="field"><span>WhatsApp and call number</span><input name="number" type="tel" value="${esc(displayNumber(c.number || WHATSAPP_NUMBER))}">
+        <small class="muted">Used by every WhatsApp button, the call link and the booking form. A wrong number means enquiries reach someone else: test it after saving.</small></label>
+      <label class="field"><span>First message from the “Chat on WhatsApp” buttons</span><textarea name="greeting" rows="2" maxlength="300">${esc(c.greeting || WHATSAPP_GREETING)}</textarea></label>
+      <label class="field"><span>Booking message</span><textarea name="template" rows="15" maxlength="900">${esc(c.template || BOOKING_TEMPLATE)}</textarea>
+        <small class="muted">The words in {curly brackets} are filled in from the form. A line whose answer is empty is left out.</small></label>
       <div><button class="btn btn--primary" type="submit">Save</button></div>
     </form>`;
+  const w = $('[data-wa]', panel);
+  w.onsubmit = async (e) => {
+    e.preventDefault();
+    const el = w.elements;
+    let number = el.number.value.replace(/\D/g, '');
+    if (number.length === 10) number = `91${number}`; // an Indian number typed without the country code
+    if (!/^\d{11,15}$/.test(number) || (number.startsWith('91') && number.length !== 12)) { toast('Check the number: 10 digits, or with the country code.', 'error'); el.number.focus(); return; }
+    const missing = ['name', 'services', 'date', 'timing', 'venue', 'state'].filter((k) => !el.template.value.includes(`{${k}}`));
+    if (missing.length) { toast(`The booking message needs ${missing.map((k) => `{${k}}`).join(', ')}.`, 'error'); el.template.focus(); return; }
+    const before = c.number || WHATSAPP_NUMBER;
+    if (number !== before && !(await confirmDialog(`Change the number to ${displayNumber(number)}? All new enquiries go there.`, { ok: 'Change number', danger: false }))) return;
+    const pick = (v, original) => (v.trim() && v.trim() !== original ? v.trim().replace(/\r\n?/g, '\n') : undefined); // undefined = keep the original
+    await act(w.querySelector('[type=submit]'), () => patch('content', (x) => {
+      x.contact = { number: number === WHATSAPP_NUMBER ? undefined : number, greeting: pick(el.greeting.value, WHATSAPP_GREETING), template: pick(el.template.value, BOOKING_TEMPLATE) };
+    }), 'Saved. The website uses it the next time it loads.');
+    contact(panel);
+  };
   const f = $('[data-contact]', panel);
   f.onsubmit = async (e) => {
     e.preventDefault();

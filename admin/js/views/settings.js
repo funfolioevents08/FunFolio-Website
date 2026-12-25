@@ -5,7 +5,7 @@ import { $, $$, esc, icon, act, toast, confirmDialog, downloadCSV, fmtDate } fro
 const ROLE_HELP = {
   owner: 'Everything, including money and who has access.',
   manager: 'Enquiries, calendar, artists, money and website. Cannot change team access.',
-  editor: 'Website content only: photos, clients, testimonials and contact links.',
+  editor: 'Website content only: texts, categories, FAQ, pages, photos, clients, testimonials and contact links.',
   artist: 'Opens only the artist portal: their own events, the fee they are owed and whether it was paid. No client money, no other artists.',
 };
 const STAFF_ROLES = ['owner', 'manager', 'editor'];

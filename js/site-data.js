@@ -5,6 +5,7 @@
 
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SOCIAL, TESTIMONIALS } from './config.js';
 import { GALLERY, CLIENTS } from './gallery-data.js';
+import { fromRows } from './site-content.js';
 
 export const LIVE = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const headers = () => ({ apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` });
@@ -23,18 +24,34 @@ async function get(path, ms) {
 const safeUrl = (u) => typeof u === 'string' && /^https:\/\//i.test(u.trim()) ? u.trim() : '';
 const safeEmail = (e) => typeof e === 'string' && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e.trim()) ? e.trim() : '';
 
-/**
- * Pull published content and merge it into the in-memory data the gallery, clients strip,
- * testimonials and footer already read. Returns true if social links changed (footer needs a refresh).
- */
-export async function loadSiteContent(ms = 2500) {
-  if (!LIVE) return false;
-  const [photos, clients, quotes, socials] = await Promise.all([
+/** Console settings as { content, services, pages, socials }, or null when they cannot be read. */
+export async function fetchSettings(names, ms = 2500) {
+  const rows = await get(`settings?select=key,value&key=in.(${names.map((n) => `public.${n}`).join(',')})`, ms);
+  // a key without a row was never edited: say so with null, so an old cached copy does not survive
+  return Array.isArray(rows) ? { ...Object.fromEntries(names.map((n) => [n, null])), ...fromRows(rows) } : null;
+}
+
+/** Everything the home page needs from the database, in one parallel round. Resolves to null when not connected. */
+export async function fetchSite(ms = 4000) {
+  if (!LIVE) return null;
+  const [photos, clients, quotes, settings] = await Promise.all([
     get('gallery_photos?select=service,src,thumb,alt,w,h&published=eq.true&order=sort.asc,created_at.asc', ms),
     get('clients?select=name,logo&published=eq.true&order=sort.asc', ms),
     get('testimonials?select=*&published=eq.true&order=sort.asc', ms), // * so it keeps working before/after reviews.sql adds "verified"
-    get('settings?select=value&key=eq.public.socials', ms),
+    fetchSettings(['content', 'services', 'socials'], ms),
   ]);
+  return { photos, clients, quotes, settings };
+}
+
+let merged = false;
+/**
+ * Merge published photos, clients, testimonials and social links into the in-memory data the gallery, clients strip,
+ * testimonials and footer read. Runs once. Returns true if social links changed (footer needs a refresh).
+ */
+export function mergeSite(site) {
+  if (!site || merged) return false;
+  merged = true;
+  const { photos, clients, quotes } = site;
 
   if (Array.isArray(photos) && photos.length) {
     for (const cat of GALLERY) {
@@ -50,7 +67,7 @@ export async function loadSiteContent(ms = 2500) {
     TESTIMONIALS.push(...quotes.filter((q) => q.quote && q.name).map((q) => ({ quote: q.quote, name: q.name, event: q.event || '', verified: q.verified === true })));
   }
   let socialChanged = false;
-  const s = Array.isArray(socials) && socials[0]?.value;
+  const s = site.settings?.socials;
   if (s && typeof s === 'object') {
     const next = { instagram: safeUrl(s.instagram), facebook: safeUrl(s.facebook), email: safeEmail(s.email) };
     for (const k of Object.keys(next)) if (next[k] && next[k] !== SOCIAL[k]) { SOCIAL[k] = next[k]; socialChanged = true; }

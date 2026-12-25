@@ -1,17 +1,18 @@
 // booking.js – the booking form. Validates inline, then opens a PRE-FILLED WhatsApp chat.
 // It cannot send a WhatsApp message silently: the visitor still has to tap Send in WhatsApp.
 // When the admin database is connected (js/config.js SUPABASE_URL), the enquiry is ALSO saved for the team,
-// and the page copy says so (see liveCopy below). Without it, nothing is stored anywhere.
+// and the page copy says so (index.html; STATIC_COPY below covers the other case). Without it, nothing is stored anywhere.
 
 import { bookingLink, SERVICE_LABELS } from './booking-message.js';
 import { LIVE, saveEnquiry } from './site-data.js';
 import { initStatePicker, canonicalState } from './state-picker.js';
 
-// Truthful copy for when enquiries are saved. The HTML holds the static-site wording.
-const LIVE_COPY = {
-  '.form__fine': 'Sending saves your details so our team can follow up, and opens WhatsApp with them typed in. Tap Send there for the quickest reply.',
-  '.book__note': 'This form saves your enquiry for our team and opens a pre-filled WhatsApp chat. Tap Send in WhatsApp for the fastest reply.',
-  '#faq-a6 .faq__inner p': 'The form saves your enquiry for our team and opens WhatsApp with your details already typed in. Tap Send there, and we reply with availability and a quote. If you do not tap Send, we will still call or message you on the number you gave.',
+// index.html holds the wording for a connected site (enquiries are saved). When the database is not connected
+// nothing is stored, so the page must say that instead.
+const STATIC_COPY = {
+  '.form__fine': 'We only use what you type to build the WhatsApp message in your browser. Nothing is stored or sent until you tap Send in WhatsApp.',
+  '.book__note': 'This form does not send anything by itself. It opens a pre-filled WhatsApp chat, and your enquiry only reaches us when you tap Send.',
+  '[data-faq-id="after"] .faq__inner p': 'The form opens WhatsApp with your details already typed in. Tap Send there, and our team replies with availability and a quote. Nothing is sent until you tap Send in WhatsApp.',
 };
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -34,7 +35,8 @@ export function initBooking({ gsap, reducedMotion }) {
 
   if (LIVE) {
     form.querySelectorAll('[data-live-only]').forEach((el) => { el.hidden = false; });
-    for (const [sel, text] of Object.entries(LIVE_COPY)) { const el = document.querySelector(sel); if (el) el.textContent = text; }
+  } else {
+    for (const [sel, text] of Object.entries(STATIC_COPY)) { const el = document.querySelector(sel); if (el) el.textContent = text; }
   }
 
   // no past dates (local today)

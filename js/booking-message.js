@@ -2,15 +2,10 @@
 // No DOM here, so it can be unit-tested with plain Node (see tools/test-booking.mjs).
 
 import { BOOKING_TEMPLATE, waLink } from './config.js';
+import { DEFAULT_SERVICES } from './services-data.js';
 
-export const SERVICE_LABELS = {
-  caricature: 'Live Caricature Art',
-  doodle: 'Live Doodle Art',
-  copperplate: 'Copper Plate Calligraphy',
-  calligraphy: 'Live Calligraphy',
-  glitter: 'Live Glitter and Gem Bar',
-  painting: 'Live Wedding Paintings',
-};
+// key → full name. js/site-content.js adds the categories managed in the admin console.
+export const SERVICE_LABELS = Object.fromEntries(DEFAULT_SERVICES.map((s) => [s.key, s.name]));
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MAX_MESSAGE = 1500;

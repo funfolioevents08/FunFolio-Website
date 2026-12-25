@@ -10,17 +10,34 @@ import { initPlug } from './plug.js';
 import { initServices } from './services.js';
 import { initDelights } from './delights.js';
 import { isFinePointer, probeFps } from './perf.js';
+import { fetchSite, mergeSite } from './site-data.js';
+import { applyHome, readCache, writeCache } from './site-content.js';
+import { GALLERY } from './gallery-data.js';
 
 window.__ffBooted = true; // tells the inline failsafe in index.html that JS is running
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, Lenis } = window;
 
+// Text, categories and photos managed in /admin. Requested right away, while the intro plays.
+const site = fetchSite();
+site.then((d) => { if (d?.settings) writeCache(d.settings); });
+
+/** Put the managed content on the page before anything measures or animates it. Waits for the database only
+ *  briefly; after that the last copy this browser saw (or the wording in index.html) is used for this visit. */
+async function applyManagedContent() {
+  const cached = readCache();
+  const fresh = await Promise.race([site, new Promise((r) => setTimeout(r, cached ? 1200 : 2500, null))]);
+  try { applyHome(fresh?.settings || cached, { gallery: GALLERY }); }
+  catch (e) { console.warn('[Funfolio] managed content skipped:', e); }
+  mergeSite(fresh); // photos, clients, testimonials, social links
+}
+
 // If the vendor scripts failed to load, never leave the visitor behind a loader.
 if (!gsap || !ScrollTrigger) {
   root.classList.remove('is-loading');
   root.classList.add('intro-skip');
-  fillContactLinks();
+  applyManagedContent().then(() => { root.classList.remove('c-wait'); fillContactLinks(); });
   console.warn('[Funfolio] GSAP failed to load – animations disabled.');
 } else {
   // Held until the intro's outline draw has finished so the draw never competes with boot work.
@@ -31,6 +48,7 @@ if (!gsap || !ScrollTrigger) {
 function yieldToMain() { return window.scheduler?.yield ? window.scheduler.yield() : new Promise((r) => setTimeout(r, 0)); }
 
 async function boot() {
+  await applyManagedContent();
   gsap.registerPlugin(ScrollTrigger);
   // The mobile URL bar showing/hiding resizes the viewport; that must not rebuild every trigger.
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -52,6 +70,7 @@ async function boot() {
   fillContactLinks();
   initNav(app);
   initReveals(app);          // sets the hero's hidden start states: must run before the next paint
+  root.classList.remove('c-wait');
   await yieldToMain();
   initWalkerRig(document);
   await yieldToMain();
@@ -67,6 +86,9 @@ async function boot() {
   runLoader(app, { onReveal: () => {
     probeFps(); playHeroIntro(app); gsap.from('.hero__walkers .walker', { opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power1.out', delay: 0.3 }); } });
 
+  // Arriving on /#book etc.: managed content may have moved the target since the browser jumped to it.
+  if (location.hash.length > 1 && readCache()) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
   // Fonts change text metrics; recalc trigger positions once they're in.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
@@ -75,10 +97,10 @@ async function boot() {
 function loadLater(app) {
   const run = async () => {
     const [g, c, v, f, b, x, d, p] = await Promise.all([
-      import('./gallery.js'), import('./cursor.js'), import('./voices.js'), import('./faq.js'), import('./booking.js'), import('./extras.js'), import('./site-data.js'), import('./peekaboo.js'),
+      import('./gallery.js'), import('./cursor.js'), import('./voices.js'), import('./faq.js'), import('./booking.js'), import('./extras.js'), site, import('./peekaboo.js'),
     ]);
-    // Content managed in /admin (no-op when js/config.js has no SUPABASE_URL). Capped at 2.5 s; on failure the built-in content stays.
-    if (d.LIVE && await d.loadSiteContent()) fillContactLinks();
+    // If the database answered too late for boot, its photos, clients and testimonials still make it in here.
+    if (mergeSite(d)) fillContactLinks();
     g.initGallery(app); c.initCursor(app); v.initVoices(app); f.initFaq(); b.initBooking(app); x.initExtras(app); p.initPeekaboo(app);
     ScrollTrigger.refresh();
   };

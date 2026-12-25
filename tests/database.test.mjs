@@ -7,7 +7,7 @@ const { db, run, as, reload } = await freshDb();
 const q = async (s) => (await db.query(s)).rows;
 
 test('SQL files can be run twice', async () => {
-  for (const f of ['schema.sql', 'artist-portal.sql', 'chat.sql', 'reviews.sql', 'audit-fixes.sql']) {
+  for (const f of ['schema.sql', 'artist-portal.sql', 'chat.sql', 'reviews.sql', 'audit-fixes.sql', 'site-content.sql']) {
     await reload(f).catch((e) => assert.fail(`${f}: ${e.message}`));
   }
 });
@@ -104,4 +104,32 @@ test('a review without consent cannot go on the website', async () => {
   assert.ok(!refused(await as('anon', '', `select submit_review('${t}', 3, '{}'::jsonb, null, '', '', false)`)));
   const [{ id }] = await q(`select id from reviews where lead_id='${L(4)}'`);
   assert.ok(refused(await as('authenticated', U.owner, `select review_moderate('${id}','approve','x')`)));
+});
+
+test('website content: only the website team saves it, visitors can read it', async () => {
+  const put = (role, uid, key) => as(role, uid, `insert into settings (key, value) values ('${key}', '{"text":{}}') on conflict (key) do update set value = excluded.value returning key`);
+  assert.deepEqual(await put('authenticated', U.ed, 'public.content'), [{ key: 'public.content' }]);
+  assert.ok(refused(await put('authenticated', U.a1, 'public.content')), 'artist');
+  assert.ok(refused(await put('anon', '', 'public.content')), 'visitor');
+  assert.equal((await as('anon', '', `select key from settings where key = 'public.content'`)).length, 1);
+  assert.equal((await as('anon', '', `select key from settings where key = 'setup.site_content'`)).length, 0, 'private keys stay private');
+});
+
+test('new categories: photos and website enquiries keep them, unknown ones are dropped', async () => {
+  const photo = (s) => as('authenticated', U.ed, `insert into gallery_photos (service, src, thumb, path, w, h) values ('${s}', 'a', 'b', 'c', 1, 1) returning service`);
+  assert.deepEqual(await photo('tattoo-art'), [{ service: 'tattoo-art' }]);
+  assert.ok(refused(await photo('Bad Key')));
+  const enquire = async (name) => { // visitors cannot read enquiries back, so look with full rights
+    await run('delete from private.lead_throttle');
+    const r = await as('anon', '', `insert into leads (name, services) values ('${name}', '{tattoo-art,doodle,hack}')`);
+    assert.ok(!refused(r), String(r));
+    return (await q(`select services from leads where name = '${name}'`))[0].services;
+  };
+  assert.deepEqual(await enquire('Before'), ['doodle']);
+  await run(`insert into settings values ('public.services', '[{"key":"tattoo-art","name":"T"},{"key":"BAD KEY"},7]') on conflict (key) do update set value = excluded.value`);
+  assert.deepEqual(await enquire('After'), ['doodle', 'tattoo-art']);
+  await reload('audit-fixes.sql'); // running the older file again must not undo this
+  assert.deepEqual(await enquire('Again'), ['doodle', 'tattoo-art']);
+  await run(`update settings set value = '{"not":"a list"}' where key = 'public.services'`);
+  assert.deepEqual(await enquire('Damaged'), ['doodle']);
 });

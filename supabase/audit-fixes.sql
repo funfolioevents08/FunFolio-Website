@@ -90,6 +90,7 @@ revoke all on function private.lead_throttle_hit() from public;
 grant execute on function private.lead_throttle_hit() to anon;
 
 -- Acts only on enquiries sent from the website (the public "anon" role). Staff adding enquiries are not limited.
+-- Known services = the six built-in ones plus the categories saved in the console (settings key "public.services").
 create or replace function public.leads_public_guard() returns trigger
 language plpgsql as $$
 declare ok text[] := array['caricature', 'doodle', 'copperplate', 'calligraphy', 'glitter', 'painting'];
@@ -99,6 +100,9 @@ begin
   new.updated_at := now();
   if btrim(coalesce(new.name, '')) = '' then raise exception 'Please add your name.'; end if;
   new.name := btrim(new.name);
+  select ok || coalesce(array_agg(x ->> 'key'), '{}') into ok
+    from public.settings st, jsonb_array_elements(case when jsonb_typeof(st.value) = 'array' then st.value else '[]'::jsonb end) x
+   where st.key = 'public.services' and x ->> 'key' ~ '^[a-z0-9][a-z0-9-]{1,39}$';
   -- only known services, each once
   new.services := coalesce((select array_agg(distinct s order by s) from unnest(new.services) s where s = any (ok)), '{}');
   perform private.lead_throttle_hit();

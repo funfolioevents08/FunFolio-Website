@@ -1,6 +1,6 @@
 // app.js – sign-in gate, navigation and hash router for the admin console.
 import { MODE, auth, db, ROLE_ACCESS, ROLE_LABEL, myRole } from './api.js';
-import { $, esc, icon, closeDrawer, toast } from './ui.js';
+import { $, esc, icon, closeDrawer, toast, setServices } from './ui.js';
 import { watchUnread } from './chat.js';
 
 const ROUTES = {
@@ -52,7 +52,7 @@ function showLogin() {
 
 /* ---------------------------------------------------------------- shell + router */
 let booted = false;
-function start() {
+async function start() {
   if (myRole() === 'artist') { location.replace('../artist/'); return; } // artists have their own portal
   $('#setpw').hidden = true;
   $('#login').hidden = true;
@@ -74,6 +74,8 @@ function start() {
     out.innerHTML = `${icon('out')}<span>Sign out</span>`;
     out.onclick = async () => { await auth.signOut(); location.hash = ''; location.reload(); };
     window.addEventListener('hashchange', route);
+    // category names edited in Website → Categories; the built-in names are used if this fails
+    await db.getSetting('public.services').then(setServices).catch(() => {});
   }
   route();
 }

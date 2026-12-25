@@ -78,7 +78,7 @@ If someone never used their invite link, add them again with the same email. The
 |---|---|
 | Owner | Everything, including money and who has access |
 | Manager | Enquiries, calendar, artists, money and website. Cannot change team access |
-| Website editor | Website content only: photos, clients, testimonials and contact links |
+| Website editor | Website content only: text, categories, FAQ, pages, photos, clients, testimonials, WhatsApp number and contact links |
 
 The database enforces these roles, not just the screens. To give an artist "full website access", add them as a **Website editor**.
 
@@ -106,6 +106,27 @@ Run `supabase/audit-fixes.sql` once, after `schema.sql`, `artist-portal.sql`, `c
 - limits website enquiries to 5 an hour from one connection;
 - keeps at least one owner;
 - caps photo uploads at 5 MB.
+
+### Website text and categories
+
+Run `supabase/site-content.sql` once, after `audit-fixes.sql`: **SQL Editor** → **New query** → paste the whole file → **Run**. Running it again is safe. It lets enquiries and gallery photos use categories you add yourself. Until you run it, **Add a category** stays switched off. Everything else below works without it.
+
+In the console, open **Website**:
+
+| Tab | What you can change |
+|---|---|
+| Text | Every heading, paragraph and button on the home page, the founder photo, and the title Google shows. Most sections can be hidden with a switch |
+| Categories | Rename, reorder, hide, remove, bring back or add a category. The services section, moving strip, gallery tabs, booking form and footer all follow |
+| FAQ | Add, edit, reorder or delete questions |
+| Pages | The page of each category, the booking terms and the privacy page |
+| Contact & social | WhatsApp and call number, the ready-typed WhatsApp messages, email and social links |
+
+Good to know:
+- Changes show the next time someone loads the page. No deploy is needed.
+- Hiding or removing a category never deletes old enquiries, photos or artist skills.
+- After changing the WhatsApp number, press a WhatsApp button on the website to check it.
+- These still need a code change: the logo and brand name, colours, drawings, form error messages, and the preview card shown when the link is shared on WhatsApp or Facebook.
+- The original wording lives in the HTML files. The console stores only what you changed, so text you never touched still follows the HTML.
 
 ## 6. Google Calendar sync (optional)
 

@@ -2,7 +2,7 @@
 // All privacy is enforced by the database (supabase/artist-portal.sql): this page can only read the
 // `my_jobs` / `my_profile` views and call two functions. It never touches leads, client payments or other artists.
 import { MODE, auth, db } from '../../admin/js/api.js';
-import { $, $$, esc, icon, fmtMoney, fmtDate, toast, act, confirmDialog, SERVICES } from '../../admin/js/ui.js';
+import { $, $$, esc, icon, fmtMoney, fmtDate, toast, act, confirmDialog, SERVICES, setServices } from '../../admin/js/ui.js';
 import { loadContacts, mountChat, watchUnread } from '../../admin/js/chat.js';
 
 const TABS = {
@@ -210,6 +210,7 @@ function route() {
 function message(html) { main.innerHTML = `<div class="portal-msg">${html}</div>`; $('#nav').innerHTML = ''; }
 
 async function boot() {
+  await db.getSetting('public.services').then(setServices).catch(() => {}); // category names from the console
   try {
     [jobs, profile] = await Promise.all([db.list('my_jobs', { order: 'event_date.asc' }).then(withDates), db.list('my_profile').then((r) => r[0] || null)]);
   } catch (e) {

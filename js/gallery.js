@@ -17,6 +17,9 @@ import { itemsFor, mediaHTML, esc } from './gallery-items.js';
 const WOBBLE = [0.8, -0.6, 1, -0.9, 0.5, -1, 0.7];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+/** Text that only this script shows; its wording sits in index.html (.gallery__strings) so the console can edit it. */
+const str = (key, fallback) => { const el = document.querySelector(`[data-c="${key}"]`); return el ? el.textContent : fallback; };
+
 /** Ragged, brush-like left→right reveal. p: 0 (nothing) … 1 (everything). */
 function raggedClip(p) {
   const amp = 34, rows = WOBBLE.length, pts = ['0% 0%'];
@@ -104,7 +107,7 @@ export function initGallery(app) {
       return `<div class="hang hang--soon" aria-hidden="true" style="width:${pw}px;${mode === 'static' ? '' : `left:${x}px;top:${lineY(x) - 3}px`}">
         <div class="hang__drop"><div class="soon-card">
           <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 70c10-30 22-46 36-46s8 30 22 30 18-20 34-26" /><path d="M20 26l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" /><circle cx="92" cy="22" r="6"/></svg>
-          <b>More coming soon</b><i>New events are added all the time.</i>
+          <b>${esc(str('gallery.soon', 'More coming soon'))}</b><i>${esc(str('gallery.soon_note', 'New events are added all the time.'))}</i>
         </div><span class="peg peg--l"></span><span class="peg peg--r"></span></div>
       </div>`;
     })() : '');

@@ -1,15 +1,16 @@
 // Funfolio Events – business constants.
-// Edit the values in this file only. Everything else on the site reads from here.
+// Everything else on the site reads from here. The WhatsApp number, greeting and booking message below are the
+// starting values: the admin console (Website → Contact & social) can change them without touching this file.
 
-export const WHATSAPP_NUMBER = '918860136503'; // country code + number, no "+" or spaces
-export const WHATSAPP_DISPLAY = '+91 88601 36503';
+export let WHATSAPP_NUMBER = '918860136503'; // country code + number, no "+" or spaces
+export let WHATSAPP_DISPLAY = '+91 88601 36503';
 
 // Short greeting used by the floating "Chat on WhatsApp" button and footer link.
-export const WHATSAPP_GREETING = "Hi Funfolio team! 👋 I'd like to know more about your live art stalls.";
+export let WHATSAPP_GREETING = "Hi Funfolio team! 👋 I'd like to know more about your live art stalls.";
 
 // Booking message template (used by the booking form in Phase 3).
 // {placeholders} are filled in; lines whose value is empty are left out.
-export const BOOKING_TEMPLATE = [
+export let BOOKING_TEMPLATE = [
   "Hi Funfolio team! 👋 I'd like to enquire about booking.",
   '',
   '*Name:* {name}',
@@ -46,6 +47,16 @@ export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 // To switch on: paste your Measurement ID (looks like 'G-XXXXXXXXXX'), then update privacy.html
 // ("What we do not do" section) to say the site uses Google Analytics. Steps: docs/SEO-Guide.pdf.
 export const GA_MEASUREMENT_ID = '';
+
+/** 918860136503 → "+91 88601 36503". Other countries: "+" and the digits. */
+export const displayNumber = (d) => (/^91\d{10}$/.test(d) ? `+91 ${d.slice(2, 7)} ${d.slice(7)}` : `+${d}`);
+
+/** Values saved in the admin console replace the ones above (js/site-content.js calls this before the page starts). */
+export function setContact({ number, greeting, template } = {}) {
+  if (/^\d{11,15}$/.test(number || '')) { WHATSAPP_NUMBER = number; WHATSAPP_DISPLAY = displayNumber(number); }
+  if (typeof greeting === 'string' && greeting.trim()) WHATSAPP_GREETING = greeting.trim();
+  if (typeof template === 'string' && template.includes('{name}')) BOOKING_TEMPLATE = template;
+}
 
 /** Build a wa.me link with an optional pre-filled message. */
 export function waLink(text = '') {

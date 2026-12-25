@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Booking Terms – Funfolio Events</title>
-  <meta name="description" content="How booking a live art stall with Funfolio Events works: enquiries, quotes, payment, changes, venue setup and travel.">
+  <title data-c="page.title">Booking Terms – Funfolio Events</title>
+  <meta name="description" data-c="page.desc" data-c-attr="content" content="How booking a live art stall with Funfolio Events works: enquiries, quotes, payment, changes, venue setup and travel.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#5813F8">
   <link rel="canonical" href="https://funfolio-website.vercel.app/terms">
@@ -27,6 +27,10 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/page.css">
   <script type="module" src="/js/analytics.js"></script>
+  <link rel="preconnect" href="https://sqccdyoptqvxwvvmpgqh.supabase.co" crossorigin>
+  <style>.c-wait main { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('c-wait'); setTimeout(function () { document.documentElement.classList.remove('c-wait'); }, 3000);</script>
+  <script type="module" src="/js/page-content.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +43,7 @@
 }
   </script>
 </head>
-<body>
+<body data-page="terms">
   <a class="skip" href="#main">Skip to content</a>
   <header class="pg-head">
     <a class="pg-logo" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40">Funfolio</a>
@@ -50,8 +54,9 @@
       <li><a href="/">Home</a></li>
       <li aria-current="page">Booking terms</li>
     </ol>
-    <h1>Booking terms</h1>
-    <p class="muted">Last updated: 25 December 2026</p>
+    <h1 data-c="page.h1">Booking terms</h1>
+    <p class="muted" data-c="page.updated">Last updated: 25 December 2026</p>
+    <div data-c="page.body" data-c-mode="blocks">
     <p>These terms explain how booking a live art stall with Funfolio Events works. The quote we send you for your event is the final word on price, timings and payment for that event.</p>
 
     <h2>1. Enquiries are not bookings</h2>
@@ -93,12 +98,13 @@
     <h2>10. Questions</h2>
     <p>Message us on WhatsApp at <a href="https://wa.me/918860136503">+91 88601 36503</a>.</p>
     <!-- TODO client: add the business email and registered address when available. -->
+    </div>
   </main>
   <footer class="pg-foot">
     <div class="pg-foot__in">
       <div>
-        <p class="pg-foot__h">Services</p>
-        <ul>
+        <p class="pg-foot__h" data-c="footer.services">Services</p>
+        <ul data-service-links>
           <li><a href="/services/live-caricature-artist">Live Caricature Art</a></li>
           <li><a href="/services/live-doodle-art">Live Doodle Art</a></li>
           <li><a href="/services/copper-plate-calligraphy">Copper Plate Calligraphy</a></li>
@@ -108,7 +114,7 @@
         </ul>
       </div>
       <div>
-        <p class="pg-foot__h">Say hello</p>
+        <p class="pg-foot__h" data-c="footer.hello">Say hello</p>
         <ul>
           <li><a href="https://wa.me/918860136503" target="_blank" rel="noopener">WhatsApp · +91 88601 36503</a></li>
           <li><a href="tel:+918860136503">Call · +91 88601 36503</a></li>
@@ -116,11 +122,11 @@
         </ul>
       </div>
       <div>
-        <p class="pg-foot__h">Where</p>
-        <p>Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
+        <p class="pg-foot__h" data-c="footer.where">Where</p>
+        <p data-c="footer.where_text" data-c-mode="rich">Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
       </div>
     </div>
-    <p class="pg-foot__base">© 2026 Funfolio Events · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
+    <p class="pg-foot__base"><span data-c="footer.copy">© 2026 Funfolio Events</span> · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
   </footer>
 </body>
 </html>

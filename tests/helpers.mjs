@@ -33,7 +33,7 @@ export async function freshDb() {
     alter default privileges in schema public grant all on tables to anon, authenticated;
     alter default privileges in schema public grant execute on functions to anon, authenticated;`);
   await run(sql('schema.sql'));
-  for (const f of ['artist-portal.sql', 'chat.sql', 'reviews.sql', 'audit-fixes.sql']) await run(sql(f));
+  for (const f of ['artist-portal.sql', 'chat.sql', 'reviews.sql', 'audit-fixes.sql', 'site-content.sql']) await run(sql(f));
 
   await run(`insert into auth.users values ('${U.owner}','o'),('${U.mgr}','m'),('${U.ed}','e'),('${U.o2}','o2'),('${U.a1}','a');
     insert into admins (user_id,email,role) values ('${U.owner}','o','owner'),('${U.mgr}','m','manager'),('${U.ed}','e','editor'),('${U.a1}','a','artist');

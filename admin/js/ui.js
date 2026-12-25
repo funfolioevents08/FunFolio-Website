@@ -1,5 +1,6 @@
 // ui.js – small DOM + formatting helpers shared by every view.
 import { CURRENCY, LOCALE } from './config.js';
+import { DEFAULT_SERVICES, normaliseServices } from '../../js/services-data.js';
 
 export const $ = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -20,10 +21,14 @@ export const fmtAgo = (iso) => {
 export const today = () => new Date().toISOString().slice(0, 10);
 export const sum = (rows, key) => rows.reduce((t, r) => t + (Number(r[key]) || 0), 0);
 
-export const SERVICES = {
-  caricature: 'Live Caricature', doodle: 'Live Doodle Art', copperplate: 'Copper Plate Calligraphy',
-  calligraphy: 'Live Calligraphy', glitter: 'Glitter & Gem Bar', painting: 'Live Wedding Paintings',
-};
+// Categories. SERVICES maps every known key (also removed ones, so old enquiries keep a name) to its short name.
+// setServices() refreshes both when the console starts and after each change in Website → Categories.
+let serviceList = normaliseServices(null);
+export const SERVICES = Object.fromEntries(DEFAULT_SERVICES.map((s) => [s.key, s.label]));
+export function setServices(saved) { serviceList = normaliseServices(saved); serviceList.forEach((s) => { SERVICES[s.key] = s.label; }); }
+export const getServices = () => serviceList;
+/** [key, name] pairs to choose from in forms: current categories, plus removed ones that are already picked. */
+export const serviceChoices = (picked = []) => serviceList.filter((s) => !s.removed || picked.includes(s.key)).map((s) => [s.key, s.label]);
 export const STATUS = {
   new: { label: 'New', hint: 'Just arrived' },
   won: { label: 'Confirmed', hint: 'Deal won' },

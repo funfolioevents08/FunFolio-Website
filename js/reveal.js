@@ -37,11 +37,11 @@ export function initReveals(app) {
   initFooterMascot(app);
 
   // Founder photo + heading float in.
-  gsap.from('.founder__media > :not(.path-anchor)', {
+  if (document.querySelector('.founder')) gsap.from('.founder__media > :not(.path-anchor)', { // the section can be hidden in the console
     y: 60, opacity: 0, rotation: -4, duration: 0.9, ease: 'power3.out',
     scrollTrigger: { trigger: '.founder', start: 'top 75%' },
   });
-  gsap.from(['.founder .label', '.founder__role'], {
+  if (document.querySelector('.founder')) gsap.from(['.founder .label', '.founder__role'], {
     y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
     scrollTrigger: { trigger: '.founder__text', start: 'top 80%' },
   });
@@ -208,9 +208,12 @@ function initStory({ gsap }) {
     },
   });
 
-  // Each cue word (<b data-pop="key">) pops the matching tags once it lights up.
-  q('[data-pop]', story).forEach((cue) => {
-    const tags = q(`[data-pop-tag="${cue.dataset.pop}"]`);
+  // Each cue word (<b data-pop="key">) pops the matching tags once it lights up. A story edited in the console may
+  // have fewer highlighted words: tags without a cue pop with the end of the story.
+  const cues = new Map(q('[data-pop]', story).map((c) => [c.dataset.pop, c]));
+  new Set(q('[data-pop-tag]').map((t) => t.dataset.popTag)).forEach((key) => {
+    const cue = cues.get(key) || words[words.length - 1] || story;
+    const tags = q(`[data-pop-tag="${key}"]`);
     if (!tags.length) return;
     gsap.fromTo(tags, { scale: 0, opacity: 0 }, {
       scale: 1, opacity: 1, duration: 0.5, stagger: 0.12, ease: 'back.out(2.4)',

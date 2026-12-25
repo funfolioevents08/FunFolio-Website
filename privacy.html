@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy – Funfolio Events</title>
-  <meta name="description" content="What Funfolio Events does with the details you share through the booking form and review links.">
+  <title data-c="page.title">Privacy – Funfolio Events</title>
+  <meta name="description" data-c="page.desc" data-c-attr="content" content="What Funfolio Events does with the details you share through the booking form and review links.">
   <link rel="canonical" href="https://funfolio-website.vercel.app/privacy">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <script type="module" src="/js/analytics.js"></script>
+  <link rel="preconnect" href="https://sqccdyoptqvxwvvmpgqh.supabase.co" crossorigin>
+  <style>.c-wait main { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('c-wait'); setTimeout(function () { document.documentElement.classList.remove('c-wait'); }, 3000);</script>
+  <script type="module" src="/js/page-content.js"></script>
   <style>
     @font-face { font-family: 'DM Sans'; src: url('/assets/fonts/dm-sans-latin-wght.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
     @font-face { font-family: 'Anton'; src: url('/assets/fonts/anton-latin-400.woff2') format('woff2'); font-display: swap; }
@@ -25,11 +29,12 @@
     .muted { color: #5c5c5c; font-size: 0.95rem; }
   </style>
 </head>
-<body>
+<body data-page="privacy">
   <main>
     <a class="back" href="/">← Back to Funfolio</a>
-    <h1>Privacy</h1>
-    <p class="muted">Last updated: 25 December 2026</p>
+    <h1 data-c="page.h1">Privacy</h1>
+    <p class="muted" data-c="page.updated">Last updated: 25 December 2026</p>
+    <div data-c="page.body" data-c-mode="blocks">
 
     <p>This page explains what Funfolio Events does with the details you share on this website. We keep it short and plain.</p>
 
@@ -59,6 +64,7 @@
 
     <h2>Contact us</h2>
     <p>To see, correct or delete your details, message us on WhatsApp at <a data-wa-link href="https://wa.me/918860136503">+91 88601 36503</a>.</p>
+    </div>
     <!-- TODO: add the business email address and postal address here once confirmed by the client. -->
     <p class="muted" style="margin-top:3rem">See also: <a href="/terms">Booking terms</a> · <a href="/">Home</a></p>
   </main>

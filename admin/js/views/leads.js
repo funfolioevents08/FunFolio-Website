@@ -2,7 +2,7 @@
 // payments and calendar sync. openLead(id) is also used by the dashboard and calendar.
 import { db, calendar, MODE } from '../api.js';
 import {
-  $, $$, esc, icon, fmtMoney, fmtDate, fmtAgo, today, sum, SERVICES, STATUS, SOURCES, statusPill, payControl,
+  $, $$, esc, icon, fmtMoney, fmtDate, fmtAgo, today, sum, SERVICES, serviceChoices, STATUS, SOURCES, statusPill, payControl,
   waTo, gcalLink, toast, act, openDrawer, closeDrawer, confirmDialog, formData, downloadCSV,
 } from '../ui.js';
 
@@ -151,7 +151,7 @@ export async function openLead(id, { onChange } = {}) {
         <ul class="job-list" data-jobs></ul>
         <div class="grid4 add-job">
           <label class="field"><span>Artist</span><select data-j="artist_id"></select></label>
-          <label class="field"><span>Doing</span><select data-j="service"><option value="">Any</option>${Object.entries(SERVICES).map(([k, v]) => `<option value="${k}"${(lead.services || [])[0] === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+          <label class="field"><span>Doing</span><select data-j="service"><option value="">Any</option>${serviceChoices(lead.services || []).map(([k, v]) => `<option value="${k}"${(lead.services || [])[0] === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
           <label class="field"><span>Fee (₹)</span><input type="number" min="0" step="100" inputmode="numeric" data-j="fee"></label>
           <button class="btn btn--primary btn--sm" type="button" data-add-job>${icon('plus')}<span>Assign</span></button>
         </div>
@@ -165,7 +165,7 @@ export async function openLead(id, { onChange } = {}) {
           <label class="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" inputmode="tel" maxlength="30" value="${esc(lead.phone)}"></label>
         </div>
         <fieldset class="field"><legend>Services</legend>
-          <div class="opts">${Object.entries(SERVICES).map(([k, v]) => `<label class="opt"><input type="checkbox" name="services" value="${k}" data-multi${(lead.services || []).includes(k) ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div>
+          <div class="opts">${serviceChoices(lead.services || []).map(([k, v]) => `<label class="opt"><input type="checkbox" name="services" value="${k}" data-multi${(lead.services || []).includes(k) ? ' checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>
         </fieldset>
         <div class="grid2">
           <label class="field"><span>Event date</span><input name="event_date" type="date" value="${esc(lead.event_date)}"></label>
@@ -175,7 +175,7 @@ export async function openLead(id, { onChange } = {}) {
         <div class="grid3">
           <label class="field"><span>State</span><select name="state"><option value="">—</option>${STATES.map((s) => `<option${s === lead.state ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
           <label class="field"><span>Guests</span><input name="guests" type="number" min="1" max="100000" value="${lead.guests ?? ''}"></label>
-          <label class="field"><span>Came from</span><select name="source">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}"${k === lead.source ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+          <label class="field"><span>Came from</span><select name="source">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}"${k === lead.source ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
         </div>
         <label class="field"><span>Customer's message</span><textarea name="notes" rows="2" maxlength="1000">${esc(lead.notes)}</textarea></label>
       </section>
@@ -228,7 +228,7 @@ export async function openLead(id, { onChange } = {}) {
     const pick = $('[data-j="artist_id"]', body);
     const options = artists.filter((a) => a.active !== false && !jobs.some((j) => j.artist_id === a.id))
       .sort((x, y) => (lead.services || []).filter((k) => (y.skills || []).includes(k)).length - (lead.services || []).filter((k) => (x.skills || []).includes(k)).length);
-    pick.innerHTML = options.length ? options.map((a) => `<option value="${a.id}">${esc(a.name)}${(a.skills || []).length ? ` (${(a.skills || []).map((k) => SERVICES[k]?.split(' ').pop()).join(', ')})` : ''}${busyOn(a.id).length ? ' · busy that day' : ''}</option>`).join('') : '<option value="">No more active artists</option>';
+    pick.innerHTML = options.length ? options.map((a) => `<option value="${a.id}">${esc(a.name)}${(a.skills || []).length ? ` (${(a.skills || []).map((k) => esc(SERVICES[k]?.split(' ').pop() || k)).join(', ')})` : ''}${busyOn(a.id).length ? ' · busy that day' : ''}</option>`).join('') : '<option value="">No more active artists</option>';
     const fee = $('[data-j="fee"]', body);
     const syncFee = () => { const a = artistById[pick.value]; fee.value = a?.default_fee ?? ''; const c = a && lead.event_date ? busyOn(a.id) : []; $('[data-clash]', body).textContent = c.length ? `${a.name} is already booked on ${fmtDate(lead.event_date)} for ${c.map((j) => leadById[j.lead_id].name).join(', ')}.` : ''; };
     pick.onchange = syncFee; syncFee();

@@ -1,7 +1,7 @@
 // artists.js – the artists Funfolio sends to events: who they are, which events they did,
 // what they earned and what is still owed to them. Artists are assigned to events from an enquiry.
 import { db } from '../api.js';
-import { $, $$, esc, icon, fmtMoney, fmtDate, today, sum, SERVICES, payState, payControl, act, toast, openDrawer, closeDrawer, confirmDialog, formData, waTo, downloadCSV } from '../ui.js';
+import { $, $$, esc, icon, fmtMoney, fmtDate, today, sum, SERVICES, serviceChoices, payState, payControl, act, toast, openDrawer, closeDrawer, confirmDialog, formData, waTo, downloadCSV } from '../ui.js';
 import { openLead } from './leads.js';
 
 let showInactive = false;
@@ -122,7 +122,7 @@ export async function openArtist(id, { onChange } = {}) {
           <label class="field"><span>Usual fee per event (₹)</span><input name="default_fee" type="number" min="0" step="100" inputmode="numeric" value="${a.default_fee ?? ''}"></label>
         </div>
         <fieldset class="field"><legend>Skills</legend>
-          <div class="opts">${Object.entries(SERVICES).map(([k, v]) => `<label class="opt"><input type="checkbox" name="skills" value="${k}" data-multi${(a.skills || []).includes(k) ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div>
+          <div class="opts">${serviceChoices(a.skills || []).map(([k, v]) => `<label class="opt"><input type="checkbox" name="skills" value="${k}" data-multi${(a.skills || []).includes(k) ? ' checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>
         </fieldset>
         <label class="field"><span>Notes</span><textarea name="notes" rows="2">${esc(a.notes)}</textarea></label>
         <label class="switch"><input type="checkbox" name="active"${a.active !== false ? ' checked' : ''}><span>Active (can be assigned to new events)</span></label>

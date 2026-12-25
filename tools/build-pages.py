@@ -3,6 +3,10 @@
 Run from the project root:  python tools/build-pages.py
 Edit the SERVICES list below, then run the script again. Do not hand-edit services/*.html.
 
+This is the built-in wording. Elements with data-c="…" can be changed in the admin console (Website → Pages);
+js/page-content.js puts the saved text on the page. services/details.html is the shared page for categories
+that were added in the console (/services/details?s=<key>).
+
 Rules for the copy (CLAUDE.md): no invented prices, stats, client names, reviews or claims.
 Everything here restates what the home page already says. Items the client must confirm are TODO comments.
 """
@@ -117,6 +121,12 @@ STEPS = [
 
 e = html.escape
 
+# Text managed in the console: hidden for a moment (at most 3 s) so visitors never see the old wording flip to the new one.
+MANAGED = '''  <link rel="preconnect" href="https://sqccdyoptqvxwvvmpgqh.supabase.co" crossorigin>
+  <style>.c-wait main { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('c-wait'); setTimeout(function () { document.documentElement.classList.remove('c-wait'); }, 3000);</script>
+  <script type="module" src="/js/page-content.js"></script>'''
+
 
 def wa(text):
     from urllib.parse import quote
@@ -124,19 +134,20 @@ def wa(text):
 
 
 def footer(current=''):
+    # js/site-content.js rebuilds this list when categories are changed in the console
     links = '\n'.join(
         f'          <li><a href="/services/{s["slug"]}"{" aria-current=\"page\"" if s["slug"] == current else ""}>{e(s["name"])}</a></li>'
         for s in SERVICES)
     return f'''  <footer class="pg-foot">
     <div class="pg-foot__in">
       <div>
-        <p class="pg-foot__h">Services</p>
-        <ul>
+        <p class="pg-foot__h" data-c="footer.services">Services</p>
+        <ul data-service-links>
 {links}
         </ul>
       </div>
       <div>
-        <p class="pg-foot__h">Say hello</p>
+        <p class="pg-foot__h" data-c="footer.hello">Say hello</p>
         <ul>
           <li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp · {WA_DISPLAY}</a></li>
           <li><a href="tel:+{WA}">Call · {WA_DISPLAY}</a></li>
@@ -144,23 +155,23 @@ def footer(current=''):
         </ul>
       </div>
       <div>
-        <p class="pg-foot__h">Where</p>
-        <p>Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
+        <p class="pg-foot__h" data-c="footer.where">Where</p>
+        <p data-c="footer.where_text" data-c-mode="rich">Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
       </div>
     </div>
-    <p class="pg-foot__base">© 2026 Funfolio Events · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
+    <p class="pg-foot__base"><span data-c="footer.copy">© 2026 Funfolio Events</span> · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
   </footer>'''
 
 
-def head(title, desc, url, extra_ld):
+def head(title, desc, url, extra_ld, body_attrs, robots='index, follow, max-image-preview:large'):
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(title)}</title>
-  <meta name="description" content="{e(desc)}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title data-c="page.title">{e(title)}</title>
+  <meta name="description" data-c="page.desc" data-c-attr="content" content="{e(desc)}">
+  <meta name="robots" content="{robots}">
   <meta name="theme-color" content="#5813F8">
   <link rel="canonical" href="{url}">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -182,11 +193,12 @@ def head(title, desc, url, extra_ld):
   <link rel="preload" href="/assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/page.css">
   <script type="module" src="/js/analytics.js"></script>
+{MANAGED}
   <script type="application/ld+json">
 {json.dumps(extra_ld, indent=2, ensure_ascii=False)}
   </script>
 </head>
-<body>
+<body {body_attrs}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="pg-head">
     <a class="pg-logo" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40">Funfolio</a>
@@ -227,52 +239,58 @@ def service_page(s):
             },
         ],
     }
-    body = '\n'.join(f'    <p>{e(p)}</p>' for p in s['body'])
+    body = '\n'.join(f'      <p>{e(p)}</p>' for p in s['body'])
+    low = f'<span data-svc-name="lower">{e(s["name"].lower())}</span>'
     events = '\n'.join(f'      <li>{e(x)}</li>' for x in EVENTS)
-    steps = '\n'.join(f'      <li><strong>{e(t)}.</strong> {e(d)}</li>' for t, d in STEPS)
-    faq_html = '\n'.join(f'      <h3>{e(q)}</h3>\n      <p>{e(a)}</p>' for q, a in faqs)
+    steps = '\n'.join(f'      <li><strong><span data-c="how.{i}.h">{e(t)}</span>.</strong> <span data-c="how.{i}.p" data-c-mode="rich">{e(d)}</span></li>' for i, (t, d) in enumerate(STEPS, 1))
+    faq_html = '\n'.join(f'      <div data-faq-id="{k}"><h3>{e(q)}</h3>\n      <div><p>{e(a)}</p></div></div>' for k, (q, a) in zip(s['faqs'], faqs))
     others = '\n'.join(f'      <li><a href="/services/{o["slug"]}">{e(o["name"])}</a></li>' for o in SERVICES if o is not s)
+    generic = not s['key']  # services/details.html: noindex until js/page-content.js has filled it in
+    attrs = f'data-service="{s["key"]}" data-page="services/{s["key"]}"'
+    robots = 'noindex' if generic else 'index, follow, max-image-preview:large'
     msg = f"Hi Funfolio team! 👋 I'd like to know more about {s['name']} for my event."
-    return f'''{head(s['title'], s['desc'], url, ld)}
+    return f'''{head(s['title'], s['desc'], url, ld, attrs, robots)}
   <main id="main">
     <ol class="crumbs">
       <li><a href="/">Home</a></li>
       <li><a href="/#services">Services</a></li>
-      <li aria-current="page">{e(s['name'])}</li>
+      <li aria-current="page" data-svc-name>{e(s['name'])}</li>
     </ol>
-    <h1>{e(s['h1'])}</h1>
-    <p class="lead">{e(s['lead'])}</p>
+    <h1 data-c="page.h1">{e(s['h1'])}</h1>
+    <p class="lead" data-c="page.lead" data-c-mode="rich">{e(s['lead'])}</p>
     <div class="cta">
-      <a class="btn btn--primary" href="/?service={s['key']}#book">Book {e(s['name'])}</a>
-      <a class="btn btn--lime" href="{e(wa(msg))}" target="_blank" rel="noopener">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a class="btn btn--primary" href="/?service={s['key']}#book"><span>Book <span data-svc-name>{e(s['name'])}</span></span></a>
+      <a class="btn btn--lime" data-ask href="{e(wa(msg))}" target="_blank" rel="noopener">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
     </div>
 
-    <h2>What happens at the stall</h2>
+    <h2 data-c="page.body_title">What happens at the stall</h2>
+    <div data-c="page.body" data-c-mode="blocks">
 {body}
+    </div>
     <p><a href="/#gallery">See photos from our events</a></p>
 
-    <h2>Great for</h2>
-    <ul class="chips">
+    <h2 data-c="page.events_title">Great for</h2>
+    <ul class="chips" data-c="page.events" data-c-mode="list">
 {events}
     </ul>
-    <p>We bring live art stalls to events anywhere in India. You can also combine {e(s['name'].lower())} with any of our other services at the same event.</p>
+    <p>We bring live art stalls to events anywhere in India. You can also combine {low} with any of our other services at the same event.</p>
 
     <section class="card card--lime" aria-labelledby="how">
       <h2 id="how">How booking works</h2>
       <ol>
 {steps}
       </ol>
-      <p class="muted">The booking form only opens a WhatsApp chat with your details filled in. Nothing is sent until you tap Send in WhatsApp.</p>
+      <p class="muted" data-c="page.how_note" data-c-mode="rich">The booking form only opens a WhatsApp chat with your details filled in. Nothing is sent until you tap Send in WhatsApp.</p>
       <a class="btn btn--primary" href="/?service={s['key']}#book">Open the booking form</a>
     </section>
 
     <section class="faq" aria-labelledby="faq">
-      <h2 id="faq">Questions about {e(s['name'].lower())}</h2>
+      <h2 id="faq">Questions about {low}</h2>
 {faq_html}
     </section>
 
     <h2>More live art for your event</h2>
-    <ul class="more">
+    <ul class="more" data-service-links="others">
 {others}
     </ul>
   </main>
@@ -284,7 +302,8 @@ def service_page(s):
 
 # Booking terms. Only general, true statements. Anything the business must decide is a TODO comment,
 # and the page tells visitors that those details are confirmed in their quote.
-TERMS_BODY = '''    <p class="muted">Last updated: 25 December 2026</p>
+TERMS_BODY = '''    <p class="muted" data-c="page.updated">Last updated: 25 December 2026</p>
+    <div data-c="page.body" data-c-mode="blocks">
     <p>These terms explain how booking a live art stall with Funfolio Events works. The quote we send you for your event is the final word on price, timings and payment for that event.</p>
 
     <h2>1. Enquiries are not bookings</h2>
@@ -325,7 +344,8 @@ TERMS_BODY = '''    <p class="muted">Last updated: 25 December 2026</p>
 
     <h2>10. Questions</h2>
     <p>Message us on WhatsApp at <a href="https://wa.me/918860136503">+91 88601 36503</a>.</p>
-    <!-- TODO client: add the business email and registered address when available. -->'''
+    <!-- TODO client: add the business email and registered address when available. -->
+    </div>'''
 
 
 def terms_page():
@@ -337,13 +357,13 @@ def terms_page():
         'url': url,
         'isPartOf': {'@id': f'{SITE}/#website'},
     }
-    return f'''{head('Booking Terms – Funfolio Events', 'How booking a live art stall with Funfolio Events works: enquiries, quotes, payment, changes, venue setup and travel.', url, ld)}
+    return f'''{head('Booking Terms – Funfolio Events', 'How booking a live art stall with Funfolio Events works: enquiries, quotes, payment, changes, venue setup and travel.', url, ld, 'data-page="terms"')}
   <main id="main">
     <ol class="crumbs">
       <li><a href="/">Home</a></li>
       <li aria-current="page">Booking terms</li>
     </ol>
-    <h1>Booking terms</h1>
+    <h1 data-c="page.h1">Booking terms</h1>
 {TERMS_BODY}
   </main>
 {footer()}
@@ -357,6 +377,11 @@ def main():
     for s in SERVICES:
         (OUT / f'{s["slug"]}.html').write_text(service_page(s), encoding='utf-8', newline='\n')
         print('wrote', f'services/{s["slug"]}.html')
+    # one shared page for categories added in the console; empty key and neutral wording, filled in by js/page-content.js
+    blank = {'key': '', 'slug': 'details', 'name': 'Live art', 'title': 'Live art stalls | Funfolio Events', 'desc': 'Live art stalls at events across India.',
+             'h1': 'Live art', 'lead': '', 'body': [], 'faqs': ['cost', 'advance', 'space', 'travel', 'combine']}
+    (OUT / 'details.html').write_text(service_page(blank), encoding='utf-8', newline='\n')
+    print('wrote services/details.html')
     (ROOT / 'terms.html').write_text(terms_page(), encoding='utf-8', newline='\n')
     print('wrote terms.html')
 

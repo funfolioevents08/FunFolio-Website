@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Caricature Artist for Weddings &amp; Events in India | Funfolio</title>
-  <meta name="description" content="Book a live caricature artist for your wedding, birthday or corporate event. Guests get a fun portrait drawn in minutes while they watch. Events across India.">
+  <title data-c="page.title">Live Caricature Artist for Weddings &amp; Events in India | Funfolio</title>
+  <meta name="description" data-c="page.desc" data-c-attr="content" content="Book a live caricature artist for your wedding, birthday or corporate event. Guests get a fun portrait drawn in minutes while they watch. Events across India.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#5813F8">
   <link rel="canonical" href="https://funfolio-website.vercel.app/services/live-caricature-artist">
@@ -27,6 +27,10 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/page.css">
   <script type="module" src="/js/analytics.js"></script>
+  <link rel="preconnect" href="https://sqccdyoptqvxwvvmpgqh.supabase.co" crossorigin>
+  <style>.c-wait main { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('c-wait'); setTimeout(function () { document.documentElement.classList.remove('c-wait'); }, 3000);</script>
+  <script type="module" src="/js/page-content.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,7 +122,7 @@
 }
   </script>
 </head>
-<body>
+<body data-service="caricature" data-page="services/caricature">
   <a class="skip" href="#main">Skip to content</a>
   <header class="pg-head">
     <a class="pg-logo" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40">Funfolio</a>
@@ -128,22 +132,24 @@
     <ol class="crumbs">
       <li><a href="/">Home</a></li>
       <li><a href="/#services">Services</a></li>
-      <li aria-current="page">Live Caricature Art</li>
+      <li aria-current="page" data-svc-name>Live Caricature Art</li>
     </ol>
-    <h1>Live caricature artist for weddings and events</h1>
-    <p class="lead">Guests get a fun, exaggerated portrait drawn in minutes while they watch.</p>
+    <h1 data-c="page.h1">Live caricature artist for weddings and events</h1>
+    <p class="lead" data-c="page.lead" data-c-mode="rich">Guests get a fun, exaggerated portrait drawn in minutes while they watch.</p>
     <div class="cta">
-      <a class="btn btn--primary" href="/?service=caricature#book">Book Live Caricature Art</a>
-      <a class="btn btn--lime" href="https://wa.me/918860136503?text=Hi%20Funfolio%20team%21%20%F0%9F%91%8B%20I%27d%20like%20to%20know%20more%20about%20Live%20Caricature%20Art%20for%20my%20event." target="_blank" rel="noopener">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a class="btn btn--primary" href="/?service=caricature#book"><span>Book <span data-svc-name>Live Caricature Art</span></span></a>
+      <a class="btn btn--lime" data-ask href="https://wa.me/918860136503?text=Hi%20Funfolio%20team%21%20%F0%9F%91%8B%20I%27d%20like%20to%20know%20more%20about%20Live%20Caricature%20Art%20for%20my%20event." target="_blank" rel="noopener">Ask on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
     </div>
 
-    <h2>What happens at the stall</h2>
-    <p>A Funfolio caricature artist sets up a stall at your event and draws your guests one at a time. Each guest sits down, watches their portrait come together on paper, and takes it home at the end.</p>
-    <p>Caricatures keep a queue of smiling guests around the stall all evening. They work for every age group, which makes them a favourite for weddings, family functions, office parties and kids’ birthdays.</p>
+    <h2 data-c="page.body_title">What happens at the stall</h2>
+    <div data-c="page.body" data-c-mode="blocks">
+      <p>A Funfolio caricature artist sets up a stall at your event and draws your guests one at a time. Each guest sits down, watches their portrait come together on paper, and takes it home at the end.</p>
+      <p>Caricatures keep a queue of smiling guests around the stall all evening. They work for every age group, which makes them a favourite for weddings, family functions, office parties and kids’ birthdays.</p>
+    </div>
     <p><a href="/#gallery">See photos from our events</a></p>
 
-    <h2>Great for</h2>
-    <ul class="chips">
+    <h2 data-c="page.events_title">Great for</h2>
+    <ul class="chips" data-c="page.events" data-c-mode="list">
       <li>Weddings</li>
       <li>Mehendi and sangeet</li>
       <li>Birthdays</li>
@@ -151,35 +157,35 @@
       <li>Kids&#x27; parties</li>
       <li>Family celebrations</li>
     </ul>
-    <p>We bring live art stalls to events anywhere in India. You can also combine live caricature art with any of our other services at the same event.</p>
+    <p>We bring live art stalls to events anywhere in India. You can also combine <span data-svc-name="lower">live caricature art</span> with any of our other services at the same event.</p>
 
     <section class="card card--lime" aria-labelledby="how">
       <h2 id="how">How booking works</h2>
       <ol>
-      <li><strong>Tell us your plan.</strong> Pick your services, date, timing and venue in the short booking form.</li>
-      <li><strong>Tap Send on WhatsApp.</strong> The form opens WhatsApp with your details already typed in. Nothing is sent until you tap Send.</li>
-      <li><strong>We reply with a quote.</strong> Our team confirms availability and sends a quote.</li>
+      <li><strong><span data-c="how.1.h">Tell us your plan</span>.</strong> <span data-c="how.1.p" data-c-mode="rich">Pick your services, date, timing and venue in the short booking form.</span></li>
+      <li><strong><span data-c="how.2.h">Tap Send on WhatsApp</span>.</strong> <span data-c="how.2.p" data-c-mode="rich">The form opens WhatsApp with your details already typed in. Nothing is sent until you tap Send.</span></li>
+      <li><strong><span data-c="how.3.h">We reply with a quote</span>.</strong> <span data-c="how.3.p" data-c-mode="rich">Our team confirms availability and sends a quote.</span></li>
       </ol>
-      <p class="muted">The booking form only opens a WhatsApp chat with your details filled in. Nothing is sent until you tap Send in WhatsApp.</p>
+      <p class="muted" data-c="page.how_note" data-c-mode="rich">The booking form only opens a WhatsApp chat with your details filled in. Nothing is sent until you tap Send in WhatsApp.</p>
       <a class="btn btn--primary" href="/?service=caricature#book">Open the booking form</a>
     </section>
 
     <section class="faq" aria-labelledby="faq">
-      <h2 id="faq">Questions about live caricature art</h2>
-      <h3>How much does it cost?</h3>
-      <p>Every event is quoted individually, because it depends on the service, how long the stall runs, how many artists you need and where the event is. Fill in the booking form and we reply with a quote.</p>
-      <h3>How far in advance should we book?</h3>
-      <p>As early as you can. Popular dates, especially in wedding season, can fill up. Send an enquiry once you have a date and we will confirm availability.</p>
-      <h3>What space and setup do you need at the venue?</h3>
-      <p>A small table area with good light and access to a power point is usually all we need. We will confirm the details for your venue when we reply.</p>
-      <h3>Do you travel outside my city or state?</h3>
-      <p>Yes, we take live art stalls to events across India. Choose your state in the form and we will talk through travel details with your quote.</p>
-      <h3>Can we combine more than one service at an event?</h3>
-      <p>Absolutely. Pick as many services as you like in the form, for example caricatures plus a glitter and gem bar, and we will plan them together.</p>
+      <h2 id="faq">Questions about <span data-svc-name="lower">live caricature art</span></h2>
+      <div data-faq-id="cost"><h3>How much does it cost?</h3>
+      <div><p>Every event is quoted individually, because it depends on the service, how long the stall runs, how many artists you need and where the event is. Fill in the booking form and we reply with a quote.</p></div></div>
+      <div data-faq-id="advance"><h3>How far in advance should we book?</h3>
+      <div><p>As early as you can. Popular dates, especially in wedding season, can fill up. Send an enquiry once you have a date and we will confirm availability.</p></div></div>
+      <div data-faq-id="space"><h3>What space and setup do you need at the venue?</h3>
+      <div><p>A small table area with good light and access to a power point is usually all we need. We will confirm the details for your venue when we reply.</p></div></div>
+      <div data-faq-id="travel"><h3>Do you travel outside my city or state?</h3>
+      <div><p>Yes, we take live art stalls to events across India. Choose your state in the form and we will talk through travel details with your quote.</p></div></div>
+      <div data-faq-id="combine"><h3>Can we combine more than one service at an event?</h3>
+      <div><p>Absolutely. Pick as many services as you like in the form, for example caricatures plus a glitter and gem bar, and we will plan them together.</p></div></div>
     </section>
 
     <h2>More live art for your event</h2>
-    <ul class="more">
+    <ul class="more" data-service-links="others">
       <li><a href="/services/live-doodle-art">Live Doodle Art</a></li>
       <li><a href="/services/copper-plate-calligraphy">Copper Plate Calligraphy</a></li>
       <li><a href="/services/live-calligraphy">Live Calligraphy</a></li>
@@ -190,8 +196,8 @@
   <footer class="pg-foot">
     <div class="pg-foot__in">
       <div>
-        <p class="pg-foot__h">Services</p>
-        <ul>
+        <p class="pg-foot__h" data-c="footer.services">Services</p>
+        <ul data-service-links>
           <li><a href="/services/live-caricature-artist" aria-current="page">Live Caricature Art</a></li>
           <li><a href="/services/live-doodle-art">Live Doodle Art</a></li>
           <li><a href="/services/copper-plate-calligraphy">Copper Plate Calligraphy</a></li>
@@ -201,7 +207,7 @@
         </ul>
       </div>
       <div>
-        <p class="pg-foot__h">Say hello</p>
+        <p class="pg-foot__h" data-c="footer.hello">Say hello</p>
         <ul>
           <li><a href="https://wa.me/918860136503" target="_blank" rel="noopener">WhatsApp · +91 88601 36503</a></li>
           <li><a href="tel:+918860136503">Call · +91 88601 36503</a></li>
@@ -209,11 +215,11 @@
         </ul>
       </div>
       <div>
-        <p class="pg-foot__h">Where</p>
-        <p>Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
+        <p class="pg-foot__h" data-c="footer.where">Where</p>
+        <p data-c="footer.where_text" data-c-mode="rich">Live art stalls at weddings, birthdays, corporate events and kids' parties, anywhere in India.</p>
       </div>
     </div>
-    <p class="pg-foot__base">© 2026 Funfolio Events · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
+    <p class="pg-foot__base"><span data-c="footer.copy">© 2026 Funfolio Events</span> · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
   </footer>
 </body>
 </html>

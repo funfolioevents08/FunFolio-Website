@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Caricature Artist &amp; Art Stalls for Events in India | Funfolio</title>
-  <meta name="description" content="Book live caricature artists, doodle art, calligraphy, glitter and gem bars and live wedding painters for weddings, birthdays and corporate events across India.">
+  <title data-c="seo.title">Live Caricature Artist &amp; Art Stalls for Events in India | Funfolio</title>
+  <meta name="description" data-c="seo.desc" data-c-attr="content" content="Book live caricature artists, doodle art, calligraphy, glitter and gem bars and live wedding painters for weddings, birthdays and corporate events across India.">
   <meta name="theme-color" content="#5813F8">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <!-- TODO: when a custom domain is live, replace https://funfolio-website.vercel.app/ here, in sitemap.xml and in robots.txt. -->
+  <link rel="preconnect" href="https://sqccdyoptqvxwvvmpgqh.supabase.co" crossorigin>
   <link rel="canonical" href="https://funfolio-website.vercel.app/">
   <meta property="og:url" content="https://funfolio-website.vercel.app/">
   <meta property="og:type" content="website">
@@ -174,7 +175,7 @@
           "name": "What happens after I send my enquiry?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The form opens WhatsApp with your details already typed in. Tap Send there, and our team replies with availability and a quote. Nothing is sent until you tap Send in WhatsApp."
+            "text": "The form saves your enquiry for our team and opens WhatsApp with your details already typed in. Tap Send there, and we reply with availability and a quote. If you do not tap Send, we will still call or message you on the number you gave."
           }
         },
         {
@@ -205,9 +206,10 @@
       try { seen = sessionStorage.getItem('ff-intro-seen') === '1'; } catch (e) {}
       if (/[?&]intro=1\b/.test(location.search)) seen = false; // testing override: always play the intro
       d.classList.add(seen ? 'intro-skip' : 'is-loading');
+      if (seen) d.classList.add('c-wait'); // no loader in front: keep editable text hidden until js/main.js has put the managed wording in
       // Failsafe: if main.js never boots (script blocked or failed), never leave the visitor behind the loader.
       setTimeout(function () {
-        if (!window.__ffBooted) { d.classList.remove('is-loading'); d.classList.add('intro-skip'); }
+        if (!window.__ffBooted) { d.classList.remove('is-loading', 'c-wait'); d.classList.add('intro-skip'); }
       }, 5000);
     })();
   </script>
@@ -232,6 +234,7 @@
     .loader__skip { position: absolute; right: clamp(1rem, 4vw, 2.5rem); bottom: clamp(1rem, 4vw, 2.5rem); min-height: 44px; padding: 0.5rem 1.1rem; border: 2px solid #2E2E2E; border-radius: 999px; font: 600 0.9rem/1 'DM Sans', system-ui, sans-serif; color: #2E2E2E; background: transparent; }
     .loader__skip:hover { background: #C1FF72; }
     html.is-loading, html.is-loading body { overflow: hidden; }
+    .c-wait .hero__inner, .c-wait [data-c] { visibility: hidden; }
   </style>
   <noscript><style>.loader { display: none !important; }</style></noscript>
 
@@ -259,7 +262,7 @@
         <use href="#ff-shape" fill="#5813F8"/>
         <use href="#ff-face"/>
       </symbol>
-      <symbol id="icon-caricature" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 18c21-1 36 14 36 33 1 22-14 38-35 38-20 0-35-15-35-36 0-19 13-34 34-35z" fill="#FFFFFF"/><path d="M27 40c-1-14 10-25 24-27 13-2 24 3 31 11 4-6 12-6 15-1-6 1-9 4-10 8-9-6-24-8-36-4-9 3-17 8-24 13z" fill="#2E2E2E"/><ellipse cx="45" cy="47" rx="4" ry="6" fill="#2E2E2E" stroke="none"/><ellipse cx="68" cy="46" rx="4" ry="6" fill="#2E2E2E" stroke="none"/><path d="M57 50c-9 8-13 17-8 21 4 3 11 1 14-2" fill="#FF8FC7"/><path d="M40 74c9 7 21 7 29-1" fill="none"/><g transform="rotate(-38 88 92)"><rect x="58" y="85" width="44" height="14" rx="2" fill="#C1FF72"/><path d="M102 85l16 7-16 7z" fill="#FBF7F0"/><path d="M113 90l5 2-5 2z" fill="#2E2E2E"/><rect x="48" y="85" width="10" height="14" rx="3" fill="#FF8FC7"/><path d="M60 92h40" fill="none" stroke-width="2.5"/></g></g></symbol><symbol id="icon-doodle" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M64 10c5 11 8 20 12 26 11 1 21 1 31 4-8 7-15 13-21 20 3 11 5 21 5 31-10-5-18-10-27-14-9 5-17 10-28 14 2-11 4-20 7-30-7-7-14-13-22-21 11-2 21-3 31-4 4-8 7-17 12-26z" fill="#C1FF72"/><circle cx="56" cy="52" r="3.2" fill="#2E2E2E" stroke="none"/><circle cx="72" cy="52" r="3.2" fill="#2E2E2E" stroke="none"/><path d="M55 62c5 6 13 6 18 0" fill="none"/><path d="M12 108c6-9 11 1 17-7s11 1 17-7" fill="none" stroke="#5813F8" stroke-width="5"/><path d="M100 96l8 6m-2-14l10 0m-26 16l2 10" fill="none"/></g></symbol><symbol id="icon-copperplate" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(32 60 56)"><rect x="44" y="4" width="32" height="20" rx="4" fill="#C1FF72"/><path d="M44 24h32v12c0 12-5 20-9 30l-7 32-7-32c-4-10-9-18-9-30z" fill="#5813F8"/><circle cx="60" cy="56" r="4.5" fill="#FBF7F0"/><path d="M60 61v34" fill="none" stroke="#FBF7F0" stroke-width="3"/><path d="M50 30c2 8 3 14 5 20" fill="none" stroke="#FBF7F0" stroke-width="2.5" stroke-opacity=".7"/></g><path d="M8 104c12-12 24-14 30-6 5 7-4 12-8 6-4-7 8-14 22-12 16 2 26 12 42 8 8-2 14-7 18-12" fill="none" stroke-width="3.5"/></g></symbol><symbol id="icon-calligraphy" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 98c10-18 24-28 30-22 6 7-8 22-16 18-8-5 10-22 26-24 12-1 12 12 24 12 8 0 14-6 18-12" fill="none" stroke="#5813F8" stroke-width="6"/><g transform="rotate(38 74 50)"><rect x="64" y="0" width="22" height="62" rx="7" fill="#FF8FC7"/><rect x="64" y="62" width="22" height="10" fill="#C1FF72"/><path d="M66 72h18c0 14-4 24-9 34-5-10-9-20-9-34z" fill="#2E2E2E"/><path d="M71 8v40" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity=".8"/></g></g></symbol><symbol id="icon-glitter" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="24" width="48" height="16" rx="4" fill="#5813F8"/><path d="M30 42h56v48c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="#FFFFFF"/><path d="M30 66c10-4 18 4 28 0s18-4 28 0v24c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="#EDE6FF" stroke="none"/><path d="M30 42h56v48c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="none"/><path d="M44 78l6-7 6 7-6 9z" fill="#FF8FC7" stroke-width="3"/><path d="M62 86l7-8 7 8-7 10z" fill="#C1FF72" stroke-width="3"/><path d="M52 94l5-5 5 5-5 6z" fill="#5813F8" stroke-width="3"/><g fill="#2E2E2E" stroke="none"><circle cx="42" cy="58" r="2"/><circle cx="58" cy="52" r="2"/><circle cx="72" cy="60" r="2"/><circle cx="66" cy="72" r="1.8"/></g><path d="M98 6c2 8 4 11 12 13-8 2-10 5-12 13-2-8-4-11-12-13 8-2 10-5 12-13z" fill="#C1FF72" stroke-width="3"/><path d="M18 14c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z" fill="#FF8FC7" stroke-width="3"/><path d="M100 46l6-3m-6 12h8" fill="none" stroke-width="3"/></g></symbol><symbol id="icon-painting" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M58 14c30-1 52 17 52 40 0 15-11 20-22 17-8-2-14 4-10 12 5 10-3 19-17 19-30 1-53-19-53-45 0-25 21-42 50-43z" fill="#FBF7F0"/><circle cx="84" cy="60" r="7" fill="#EDE6FF"/><circle cx="36" cy="44" r="8" fill="#5813F8"/><circle cx="58" cy="30" r="8" fill="#C1FF72"/><circle cx="84" cy="34" r="7" fill="#FF8FC7"/><circle cx="32" cy="70" r="7" fill="#2E2E2E"/><g transform="rotate(-45 70 88)"><rect x="44" y="84" width="46" height="8" rx="4" fill="#5813F8"/><rect x="90" y="83" width="10" height="10" fill="#C1FF72"/><path d="M100 83c8 0 14 3 16 5-2 2-8 5-16 5z" fill="#FF8FC7"/></g></g></symbol>
+      <symbol id="icon-caricature" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 18c21-1 36 14 36 33 1 22-14 38-35 38-20 0-35-15-35-36 0-19 13-34 34-35z" fill="#FFFFFF"/><path d="M27 40c-1-14 10-25 24-27 13-2 24 3 31 11 4-6 12-6 15-1-6 1-9 4-10 8-9-6-24-8-36-4-9 3-17 8-24 13z" fill="#2E2E2E"/><ellipse cx="45" cy="47" rx="4" ry="6" fill="#2E2E2E" stroke="none"/><ellipse cx="68" cy="46" rx="4" ry="6" fill="#2E2E2E" stroke="none"/><path d="M57 50c-9 8-13 17-8 21 4 3 11 1 14-2" fill="#FF8FC7"/><path d="M40 74c9 7 21 7 29-1" fill="none"/><g transform="rotate(-38 88 92)"><rect x="58" y="85" width="44" height="14" rx="2" fill="#C1FF72"/><path d="M102 85l16 7-16 7z" fill="#FBF7F0"/><path d="M113 90l5 2-5 2z" fill="#2E2E2E"/><rect x="48" y="85" width="10" height="14" rx="3" fill="#FF8FC7"/><path d="M60 92h40" fill="none" stroke-width="2.5"/></g></g></symbol><symbol id="icon-doodle" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M64 10c5 11 8 20 12 26 11 1 21 1 31 4-8 7-15 13-21 20 3 11 5 21 5 31-10-5-18-10-27-14-9 5-17 10-28 14 2-11 4-20 7-30-7-7-14-13-22-21 11-2 21-3 31-4 4-8 7-17 12-26z" fill="#C1FF72"/><circle cx="56" cy="52" r="3.2" fill="#2E2E2E" stroke="none"/><circle cx="72" cy="52" r="3.2" fill="#2E2E2E" stroke="none"/><path d="M55 62c5 6 13 6 18 0" fill="none"/><path d="M12 108c6-9 11 1 17-7s11 1 17-7" fill="none" stroke="#5813F8" stroke-width="5"/><path d="M100 96l8 6m-2-14l10 0m-26 16l2 10" fill="none"/></g></symbol><symbol id="icon-copperplate" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(32 60 56)"><rect x="44" y="4" width="32" height="20" rx="4" fill="#C1FF72"/><path d="M44 24h32v12c0 12-5 20-9 30l-7 32-7-32c-4-10-9-18-9-30z" fill="#5813F8"/><circle cx="60" cy="56" r="4.5" fill="#FBF7F0"/><path d="M60 61v34" fill="none" stroke="#FBF7F0" stroke-width="3"/><path d="M50 30c2 8 3 14 5 20" fill="none" stroke="#FBF7F0" stroke-width="2.5" stroke-opacity=".7"/></g><path d="M8 104c12-12 24-14 30-6 5 7-4 12-8 6-4-7 8-14 22-12 16 2 26 12 42 8 8-2 14-7 18-12" fill="none" stroke-width="3.5"/></g></symbol><symbol id="icon-calligraphy" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 98c10-18 24-28 30-22 6 7-8 22-16 18-8-5 10-22 26-24 12-1 12 12 24 12 8 0 14-6 18-12" fill="none" stroke="#5813F8" stroke-width="6"/><g transform="rotate(38 74 50)"><rect x="64" y="0" width="22" height="62" rx="7" fill="#FF8FC7"/><rect x="64" y="62" width="22" height="10" fill="#C1FF72"/><path d="M66 72h18c0 14-4 24-9 34-5-10-9-20-9-34z" fill="#2E2E2E"/><path d="M71 8v40" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity=".8"/></g></g></symbol><symbol id="icon-glitter" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="24" width="48" height="16" rx="4" fill="#5813F8"/><path d="M30 42h56v48c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="#FFFFFF"/><path d="M30 66c10-4 18 4 28 0s18-4 28 0v24c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="#EDE6FF" stroke="none"/><path d="M30 42h56v48c0 11-7 18-18 18H48c-11 0-18-7-18-18z" fill="none"/><path d="M44 78l6-7 6 7-6 9z" fill="#FF8FC7" stroke-width="3"/><path d="M62 86l7-8 7 8-7 10z" fill="#C1FF72" stroke-width="3"/><path d="M52 94l5-5 5 5-5 6z" fill="#5813F8" stroke-width="3"/><g fill="#2E2E2E" stroke="none"><circle cx="42" cy="58" r="2"/><circle cx="58" cy="52" r="2"/><circle cx="72" cy="60" r="2"/><circle cx="66" cy="72" r="1.8"/></g><path d="M98 6c2 8 4 11 12 13-8 2-10 5-12 13-2-8-4-11-12-13 8-2 10-5 12-13z" fill="#C1FF72" stroke-width="3"/><path d="M18 14c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z" fill="#FF8FC7" stroke-width="3"/><path d="M100 46l6-3m-6 12h8" fill="none" stroke-width="3"/></g></symbol><symbol id="icon-painting" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M58 14c30-1 52 17 52 40 0 15-11 20-22 17-8-2-14 4-10 12 5 10-3 19-17 19-30 1-53-19-53-45 0-25 21-42 50-43z" fill="#FBF7F0"/><circle cx="84" cy="60" r="7" fill="#EDE6FF"/><circle cx="36" cy="44" r="8" fill="#5813F8"/><circle cx="58" cy="30" r="8" fill="#C1FF72"/><circle cx="84" cy="34" r="7" fill="#FF8FC7"/><circle cx="32" cy="70" r="7" fill="#2E2E2E"/><g transform="rotate(-45 70 88)"><rect x="44" y="84" width="46" height="8" rx="4" fill="#5813F8"/><rect x="90" y="83" width="10" height="10" fill="#C1FF72"/><path d="M100 83c8 0 14 3 16 5-2 2-8 5-16 5z" fill="#FF8FC7"/></g></g></symbol><!-- Spare icons for categories added in the admin console (js/services-data.js ICONS) --><symbol id="icon-camera" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 34l7-13h27l7 13" fill="#FF8FC7"/><rect x="12" y="34" width="96" height="64" rx="12" fill="#FFFFFF"/><path d="M12 52h96" fill="none"/><circle cx="60" cy="67" r="23" fill="#5813F8"/><circle cx="60" cy="67" r="12" fill="#C1FF72"/><circle cx="94" cy="43" r="3.5" fill="#2E2E2E" stroke="none"/></g></symbol><symbol id="icon-gift" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M60 40c-8-22-32-28-34-14-1 10 16 14 34 14zM60 40c8-22 32-28 34-14 1 10-16 14-34 14z" fill="#FF8FC7"/><rect x="20" y="56" width="80" height="50" rx="5" fill="#FFFFFF"/><rect x="13" y="39" width="94" height="19" rx="5" fill="#C1FF72"/><path d="M51 39h18v67H51z" fill="#5813F8"/></g></symbol><symbol id="icon-balloon" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M78 74c-4 14 6 20-2 36M44 82c4 12-6 16 2 28" fill="none"/><path d="M80 18c15 0 25 11 25 26 0 16-12 28-25 28S56 60 56 44c0-15 10-26 24-26z" fill="#C1FF72"/><path d="M42 12c17 0 29 13 29 31 0 19-14 34-29 34S13 62 13 43c0-18 12-31 29-31z" fill="#FF8FC7"/><path d="M42 77l-6 8h12z" fill="#FF8FC7"/><path d="M26 38c1-8 6-13 13-14" fill="none" stroke="#FFFFFF" stroke-width="5"/></g></symbol><symbol id="icon-star" viewBox="0 0 120 120"><g stroke="#2E2E2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 12c5 12 9 22 14 32 11 2 22 3 33 6-8 8-16 16-23 24 2 11 4 22 4 33-10-5-20-11-29-16-10 5-19 11-30 15 2-11 4-22 6-33-8-8-16-15-24-24 11-2 22-4 33-6 5-10 10-20 16-31z" fill="#C1FF72"/><path d="M96 14v14M89 21h14M104 92v10M99 97h10" fill="none" stroke="#5813F8" stroke-width="5"/></g></symbol>
     </defs>
   </svg>
 
@@ -385,10 +388,10 @@
   <header class="site-header" data-header>
     <nav class="site-header__inner" aria-label="Main">
       <ul class="site-header__pills">
-        <li><a class="pill" href="#services">Services</a></li>
-        <li><a class="pill" href="#gallery">Gallery</a></li>
-        <li><a class="pill" href="#about">About</a></li>
-        <li><a class="pill" href="#faq">FAQ</a></li>
+        <li><a class="pill" href="#services" data-c="nav.services">Services</a></li>
+        <li><a class="pill" href="#gallery" data-c="nav.gallery">Gallery</a></li>
+        <li><a class="pill" href="#about" data-c="nav.about">About</a></li>
+        <li><a class="pill" href="#faq" data-c="nav.faq">FAQ</a></li>
       </ul>
 
       <a class="brand" href="#top" aria-label="Funfolio Events – home">
@@ -397,7 +400,7 @@
       </a>
 
       <a class="btn-book" href="#book">
-        <span class="btn-book__text">Book Now</span>
+        <span class="btn-book__text" data-c="nav.book">Book Now</span>
         <span class="btn-book__chip" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="btn-book__lines"><span></span><span></span><span></span></span>
@@ -420,11 +423,11 @@
       </button>
       <p class="mobile-menu__label">Menu</p>
       <ul class="mobile-menu__links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a class="mobile-menu__cta" href="#book">Book Now</a></li>
+        <li><a href="#services" data-c="nav.services">Services</a></li>
+        <li><a href="#gallery" data-c="nav.gallery">Gallery</a></li>
+        <li><a href="#about" data-c="nav.about">About</a></li>
+        <li><a href="#faq" data-c="nav.faq">FAQ</a></li>
+        <li><a class="mobile-menu__cta" href="#book" data-c="nav.book">Book Now</a></li>
       </ul>
       <svg class="mobile-menu__doodle" viewBox="0 0 425 425" aria-hidden="true"><use href="#ff-logo"/></svg>
     </div>
@@ -444,14 +447,14 @@
     <!-- ============ Hero (§7.2) ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <!-- Loose hand-drawn arrow pointing up to the header "Book Now" button (desktop only) -->
-      <div class="hero__pointer" aria-hidden="true">
+      <div class="hero__pointer" aria-hidden="true" data-c-box>
         <svg class="doodle doodle--arrow" viewBox="0 0 150 170"><g fill="none" stroke="#2E2E2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M14 160c-8-34 6-66 34-74 22-6 36 14 22 26-14 12-34-6-22-30 12-26 50-46 92-60"/><path class="draw" d="M116 12l25 10-14 22"/></g></svg>
-        <span class="doodle doodle--note">psst… book here</span>
+        <span class="doodle doodle--note" data-c="hero.note">psst… book here</span>
       </div>
       <div class="hero__inner">
         <!-- Headline + tags share one box so the tags can sit ON the words (audit v2). -->
         <div class="hero__headline">
-        <h1 class="hero__title" id="hero-title">
+        <h1 class="hero__title" id="hero-title" data-c="hero.title" data-c-mode="title">
           <span class="hero__line"><span class="hero__line-inner"><span class="accent">Live art</span> that</span></span>
           <span class="hero__line"><span class="hero__line-inner">makes your event</span></span>
           <span class="hero__line"><span class="hero__line-inner"><span class="accent">unforgettable.</span></span></span>
@@ -461,19 +464,19 @@
         <!-- Playful labels stuck on the headline. Decorative, so hidden from screen readers (the h1 says it all).
              Copy is original and makes no factual claims. -->
         <ul class="hero__tags" aria-hidden="true">
-          <li class="tag tag--1" data-depth="0.6"><span>Ink still wet</span></li>
-          <li class="tag tag--2" data-depth="1.1"><span>Zero boring guests</span></li>
-          <li class="tag tag--3" data-depth="0.8"><span>Smile included</span></li>
-          <li class="tag tag--4" data-depth="1.3"><span>Made in front of you</span></li>
-          <li class="tag tag--5" data-depth="0.7"><span>Glitter on demand</span></li>
+          <li class="tag tag--1" data-depth="0.6" data-c-box><span data-c="hero.tag1">Ink still wet</span></li>
+          <li class="tag tag--2" data-depth="1.1" data-c-box><span data-c="hero.tag2">Zero boring guests</span></li>
+          <li class="tag tag--3" data-depth="0.8" data-c-box><span data-c="hero.tag3">Smile included</span></li>
+          <li class="tag tag--4" data-depth="1.3" data-c-box><span data-c="hero.tag4">Made in front of you</span></li>
+          <li class="tag tag--5" data-depth="0.7" data-c-box><span data-c="hero.tag5">Glitter on demand</span></li>
         </ul>
         </div>
 
-        <p class="hero__sub">Live caricatures, doodles, calligraphy, glitter and gem bars and wedding paintings – made in front of your guests, at events across India.</p>
+        <p class="hero__sub" data-c="hero.sub" data-c-mode="rich">Live caricatures, doodles, calligraphy, glitter and gem bars and wedding paintings – made in front of your guests, at events across India.</p>
 
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="#book">Book Your Event</a>
-          <a class="btn btn--ghost" href="#gallery">See our work</a>
+          <a class="btn btn--primary" href="#book" data-c="hero.cta1">Book Your Event</a>
+          <a class="btn btn--ghost" href="#gallery" data-c="hero.cta2">See our work</a>
         </div>
 
         <!-- Original doodles (decorative) -->
@@ -481,13 +484,13 @@
         </div>
 
         <!-- Rotating "Pan-India" sticker in the brand scallop shape -->
-        <div class="sticker" aria-hidden="true">
+        <div class="sticker" aria-hidden="true" data-c-box>
           <svg class="sticker__spin" viewBox="0 0 425 425">
             <use href="#ff-shape" fill="#C1FF72" stroke="#2E2E2E" stroke-width="6"/>
             <path id="sticker-ring" d="M212.5 212.5m-138 0a138 138 0 1 1 276 0a138 138 0 1 1-276 0" fill="none"/>
             <text class="sticker__ring-text"><textPath href="#sticker-ring" startOffset="0" textLength="862" lengthAdjust="spacing">LIVE ART STALLS ✦ ACROSS INDIA ✦ LIVE ART STALLS ✦ ACROSS INDIA ✦</textPath></text>
           </svg>
-          <span class="sticker__label">Pan-<br>India</span>
+          <span class="sticker__label" data-c="hero.sticker" data-c-mode="rich">Pan-<br>India</span>
         </div>
       </div>
       <!-- Scroll-line anchors (invisible). Positions are set in CSS; see js/scroll-line.js -->
@@ -506,7 +509,7 @@
     </section>
 
     <!-- ============ Marquee band (§7.3) ============ -->
-    <section class="marquee" aria-label="Our services">
+    <section class="marquee" data-section="marquee" aria-label="Our services">
       <p class="visually-hidden">Live caricature, live doodle art, copper plate calligraphy, live calligraphy, glitter and gem bar, live wedding paintings.</p>
       <span class="path-anchor path-anchor--center" data-path-anchor="marquee"></span>
       <div class="marquee__arc" aria-hidden="true">
@@ -528,7 +531,7 @@
     </section>
 
     <!-- ============ Founder and story (§7.4) ============ -->
-    <section class="founder" id="about" aria-labelledby="founder-title">
+    <section class="founder" data-section="founder" id="about" aria-labelledby="founder-title">
       <div class="founder__inner">
         <div class="founder__media">
           <span class="path-anchor path-anchor--founder" data-path-anchor="founder" data-loop="over" data-r="300" data-r-m="160"></span>
@@ -547,20 +550,20 @@
         </div>
 
         <div class="founder__text">
-          <p class="label">Meet the founder</p>
-          <h2 class="founder__name rise" id="founder-title"><span class="rise__in">Vanshika Singla</span></h2>
-          <p class="founder__role">Founder and Artist</p>
+          <p class="label" data-c="founder.label">Meet the founder</p>
+          <h2 class="founder__name rise" id="founder-title"><span class="rise__in" data-c="founder.name">Vanshika Singla</span></h2>
+          <p class="founder__role" data-c="founder.role">Founder and Artist</p>
 
           <!-- TODO: client to confirm the story text. Words are split for the scroll reveal by js/reveal.js.
                data-pop on a word makes the matching pill tag pop in when that word lights up. -->
-          <p class="founder__story" data-word-reveal>
+          <p class="founder__story" data-word-reveal data-c="founder.story" data-c-mode="story">
             Funfolio began with a simple idea: events are more memorable when guests get to take something home that was made just for them. Vanshika Singla started as an <b data-pop="artist">artist</b> who loved sketching people's faces and quirks, and soon realised nothing lights up a party like seeing yourself turned into art in minutes. What began at friends' celebrations grew into a team of artists bringing live caricatures, doodles, calligraphy, glitter and gem makeovers and wedding paintings to events across India. Every stall is built around one belief: art is better when it happens in front of you, with a <b data-pop="smile">smile.</b>
           </p>
 
           <ul class="founder__tags" aria-label="About Vanshika">
-            <li class="tag tag--lime" data-pop-tag="artist"><span>Artist</span></li>
-            <li class="tag tag--pink" data-pop-tag="artist"><span>Storyteller</span></li>
-            <li class="tag tag--purple" data-pop-tag="smile"><span>Event lover</span></li>
+            <li class="tag tag--lime" data-pop-tag="artist" data-c-box><span data-c="founder.tag1">Artist</span></li>
+            <li class="tag tag--pink" data-pop-tag="artist" data-c-box><span data-c="founder.tag2">Storyteller</span></li>
+            <li class="tag tag--purple" data-pop-tag="smile" data-c-box><span data-c="founder.tag3">Event lover</span></li>
           </ul>
         </div>
       </div>
@@ -570,8 +573,8 @@
     <!-- ============ Services (addendum §4): six stops on the scroll line ============ -->
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="services__head">
-        <p class="label">What we do</p>
-        <h2 class="services__title rise" id="services-title"><span class="rise__in">Six ways to wow your guests</span></h2>
+        <p class="label" data-c="services.label">What we do</p>
+        <h2 class="services__title rise" id="services-title"><span class="rise__in" data-c="services.title"><span data-count>Six</span> ways to wow your guests</span></h2>
       </div>
       <div class="services__road">
       <article class="service service--left" data-service="caricature" aria-labelledby="svc-caricature">
@@ -584,7 +587,7 @@
           <h3 class="service__title" id="svc-caricature" data-service-title>Live Caricature Art</h3>
           <div class="service__bubble" data-service-bubble>
             <p>Guests get a fun, exaggerated portrait drawn in minutes while they watch.</p>
-            <a class="btn btn--primary btn--sm" href="#book" data-book-service="caricature">Book this<span class="visually-hidden"> – Live Caricature Art</span></a><a class="service__more" href="/services/live-caricature-artist">More about caricature art</a>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="caricature"><span data-c="services.book">Book this</span><span class="visually-hidden"> – Live Caricature Art</span></a><a class="service__more" href="/services/live-caricature-artist">More about caricature art</a>
           </div>
         </div>
       </article>
@@ -598,7 +601,7 @@
           <h3 class="service__title" id="svc-doodle" data-service-title>Live Doodle Art</h3>
           <div class="service__bubble" data-service-bubble>
             <p>Quirky hand-drawn doodles personalised for each guest or couple.</p>
-            <a class="btn btn--primary btn--sm" href="#book" data-book-service="doodle">Book this<span class="visually-hidden"> – Live Doodle Art</span></a><a class="service__more" href="/services/live-doodle-art">More about doodle art</a>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="doodle"><span data-c="services.book">Book this</span><span class="visually-hidden"> – Live Doodle Art</span></a><a class="service__more" href="/services/live-doodle-art">More about doodle art</a>
           </div>
         </div>
       </article>
@@ -612,7 +615,7 @@
           <h3 class="service__title" id="svc-copperplate" data-service-title>Copper Plate Calligraphy</h3>
           <div class="service__bubble" data-service-bubble>
             <p>Elegant, classic lettering for names, invitations and keepsakes.</p>
-            <a class="btn btn--primary btn--sm" href="#book" data-book-service="copperplate">Book this<span class="visually-hidden"> – Copper Plate Calligraphy</span></a><a class="service__more" href="/services/copper-plate-calligraphy">More about copper plate calligraphy</a>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="copperplate"><span data-c="services.book">Book this</span><span class="visually-hidden"> – Copper Plate Calligraphy</span></a><a class="service__more" href="/services/copper-plate-calligraphy">More about copper plate calligraphy</a>
           </div>
         </div>
       </article>
@@ -626,7 +629,7 @@
           <h3 class="service__title" id="svc-calligraphy" data-service-title>Live Calligraphy</h3>
           <div class="service__bubble" data-service-bubble>
             <p>Names and wishes written in beautiful script on the spot.</p>
-            <a class="btn btn--primary btn--sm" href="#book" data-book-service="calligraphy">Book this<span class="visually-hidden"> – Live Calligraphy</span></a><a class="service__more" href="/services/live-calligraphy">More about calligraphy</a>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="calligraphy"><span data-c="services.book">Book this</span><span class="visually-hidden"> – Live Calligraphy</span></a><a class="service__more" href="/services/live-calligraphy">More about calligraphy</a>
           </div>
         </div>
       </article>
@@ -640,7 +643,7 @@
           <h3 class="service__title" id="svc-glitter" data-service-title>Live Glitter and Gem Bar</h3>
           <div class="service__bubble" data-service-bubble>
             <p>Sparkling glitter and gem art for faces, with safe, skin-friendly materials. <!-- TODO: client to confirm safety wording --></p>
-            <a class="btn btn--primary btn--sm" href="#book" data-book-service="glitter">Book this<span class="visually-hidden"> – Live Glitter and Gem Bar</span></a><a class="service__more" href="/services/glitter-and-gem-bar">More about glitter and gem bar</a>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="glitter"><span data-c="services.book">Book this</span><span class="visually-hidden"> – Live Glitter and Gem Bar</span></a><a class="service__more" href="/services/glitter-and-gem-bar">More about glitter and gem bar</a>
           </div>
         </div>
       </article>
@@ -654,21 +657,22 @@
           <h3 class="service__title" id="svc-painting" data-service-title>Live Wedding Paintings</h3>
           <div class="service__bubble" data-service-bubble>
             <p>An artist paints the ceremony or couple live, a one-of-a-kind keepsake.</p>
-            <a class="btn btn--primary btn--sm" href="#book" data-book-service="painting">Book this<span class="visually-hidden"> – Live Wedding Paintings</span></a><a class="service__more" href="/services/live-wedding-painting">More about wedding paintings</a>
+            <a class="btn btn--primary btn--sm" href="#book" data-book-service="painting"><span data-c="services.book">Book this</span><span class="visually-hidden"> – Live Wedding Paintings</span></a><a class="service__more" href="/services/live-wedding-painting">More about wedding paintings</a>
           </div>
         </div>
       </article>
       </div>
     </section>
     <!-- ============ Galleries (§7.6): one tab per service + lightbox. Content: js/gallery-data.js ============ -->
-    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <section class="gallery" data-section="gallery" id="gallery" aria-labelledby="gallery-title">
       <span class="path-anchor path-anchor--center" data-path-anchor="gallery"></span>
       <div class="gallery__head">
-        <p class="label">Our work</p>
-        <h2 class="gallery__title rise" id="gallery-title"><span class="rise__in">See it live</span></h2>
+        <p class="label" data-c="gallery.label">Our work</p>
+        <h2 class="gallery__title rise" id="gallery-title"><span class="rise__in" data-c="gallery.title">See it live</span></h2>
       </div>
       <div class="gallery__pin" data-gallery-pin>
         <div class="gallery__tabs" role="tablist" aria-label="Gallery categories" data-gallery-tabs></div>
+        <p class="gallery__strings" hidden><span data-c="gallery.soon">More coming soon</span><span data-c="gallery.soon_note">New events are added all the time.</span></p>
         <div class="wash" id="gallery-panel" role="tabpanel" tabindex="0" data-wash>
           <div class="wash__scroller" data-wash-scroller><div class="wash__track" data-wash-track></div></div>
           <div class="wash__wipe" data-wash-wipe aria-hidden="true"></div>
@@ -678,23 +682,23 @@
     </section>
 
     <!-- ============ Events and clients we've done (§7.7) ============ -->
-    <section class="clients" id="clients" aria-labelledby="clients-title">
+    <section class="clients" data-section="clients" id="clients" aria-labelledby="clients-title">
       <span class="path-anchor path-anchor--clients" data-path-anchor="clients"></span>
       <div class="clients__head">
-        <p class="label">Trusted at</p>
-        <h2 class="clients__title rise" id="clients-title"><span class="rise__in">Events and clients we've done</span></h2>
+        <p class="label" data-c="clients.label">Trusted at</p>
+        <h2 class="clients__title rise" id="clients-title"><span class="rise__in" data-c="clients.title">Events and clients we've done</span></h2>
       </div>
       <!-- TODO: names/logos come from js/gallery-data.js (CLIENTS). No stats row until the client gives real numbers. -->
       <div class="clients__strip" data-clients role="region" aria-label="Events and clients"></div>
     </section>
 
     <!-- ============ Testimonials (§7.8): hidden until real quotes exist in js/config.js (TESTIMONIALS) ============ -->
-    <section class="voices" id="voices" data-live="false" aria-labelledby="voices-title" data-voices>
+    <section class="voices" data-section="voices" id="voices" data-live="false" aria-labelledby="voices-title" data-voices>
       <div class="voices__inner">
         <div class="voices__head">
           <div>
-            <p class="label">Kind words</p>
-            <h2 class="voices__title rise" id="voices-title"><span class="rise__in">What our guests say</span></h2>
+            <p class="label" data-c="voices.label">Kind words</p>
+            <h2 class="voices__title rise" id="voices-title"><span class="rise__in" data-c="voices.title">What our guests say</span></h2>
           </div>
           <div class="voices__controls">
             <button type="button" class="voices__btn" data-voices-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
@@ -707,65 +711,65 @@
     </section>
 
     <!-- ============ How it works (added in audit v2): sets expectations before the form. No facts invented. ============ -->
-    <section class="how" id="how" aria-labelledby="how-title">
+    <section class="how" data-section="how" id="how" aria-labelledby="how-title">
       <div class="how__head">
-        <h2 class="how__title rise" id="how-title"><span class="rise__in">How it works</span></h2>
+        <h2 class="how__title rise" id="how-title"><span class="rise__in" data-c="how.title">How it works</span></h2>
       </div>
       <ol class="how__steps">
         <li class="how__step">
           <span class="how__num" aria-hidden="true">1</span>
-          <h3>Tell us your plan</h3>
-          <p>Pick your services, date, timing and venue in the short booking form.</p>
+          <h3 data-c="how.1.h">Tell us your plan</h3>
+          <p data-c="how.1.p" data-c-mode="rich">Pick your services, date, timing and venue in the short booking form.</p>
         </li>
         <li class="how__step">
           <span class="how__num" aria-hidden="true">2</span>
-          <h3>Tap Send on WhatsApp</h3>
-          <p>The form opens WhatsApp with your details already typed in. Nothing is sent until you tap Send.</p>
+          <h3 data-c="how.2.h">Tap Send on WhatsApp</h3>
+          <p data-c="how.2.p" data-c-mode="rich">The form opens WhatsApp with your details already typed in. Nothing is sent until you tap Send.</p>
         </li>
         <li class="how__step">
           <span class="how__num" aria-hidden="true">3</span>
-          <h3>We reply with a quote</h3>
-          <p>Our team confirms availability and sends a quote. Then we turn up and make your guests' day.</p>
+          <h3 data-c="how.3.h">We reply with a quote</h3>
+          <p data-c="how.3.p" data-c-mode="rich">Our team confirms availability and sends a quote. Then we turn up and make your guests' day.</p>
         </li>
       </ol>
-      <p class="how__cta"><a class="btn btn--primary" href="#book">Start your enquiry</a></p>
+      <p class="how__cta"><a class="btn btn--primary" href="#book" data-c="how.cta">Start your enquiry</a></p>
     </section>
     <!-- ============ FAQ (§7.9). Answers are drafts: TODO comments mark facts the client must confirm. ============ -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
+    <section class="faq" data-section="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__head">
-        <p class="label">Good to know</p>
-        <h2 class="faq__title rise" id="faq-title"><span class="rise__in">Questions, answered</span></h2>
+        <p class="label" data-c="faq.label">Good to know</p>
+        <h2 class="faq__title rise" id="faq-title"><span class="rise__in" data-c="faq.title">Questions, answered</span></h2>
       </div>
       <ul class="faq__list" data-faq>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="cost">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q0" aria-expanded="false" aria-controls="faq-a0"><span>How much does it cost?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a0" role="region" aria-labelledby="faq-q0"><div class="faq__inner"><p>Every event is quoted individually, because it depends on the service, how long the stall runs, how many artists you need and where the event is. Fill in the booking form and we reply with a quote. <!-- TODO client: add starting prices here if you want to show them --></p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="advance">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>How far in advance should we book?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq__inner"><p>As early as you can. Popular dates, especially in wedding season, can fill up. Send an enquiry once you have a date and we will confirm availability. <!-- TODO client: confirm ideal lead time --></p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="duration">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>How long does a stall run, and how many guests can the artists cover?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq__inner"><p>It depends on the service and the number of artists. Tell us your timings and guest count in the form and we will suggest a setup that fits. <!-- TODO client: confirm typical stall duration and guests per artist per hour --></p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="space">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What space and setup do you need at the venue?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq__inner"><p>A small table area with good light and access to a power point is usually all we need. We will confirm the details for your venue when we reply. <!-- TODO client: confirm exact space, furniture and power requirements --></p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="travel">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Do you travel outside my city or state?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq__inner"><p>Yes, we take live art stalls to events across India. Choose your state in the form and we will talk through travel details with your quote. <!-- TODO client: confirm travel terms --></p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="combine">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Can we combine more than one service at an event?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq__inner"><p>Absolutely. Pick as many services as you like in the form, for example caricatures plus a glitter and gem bar, and we will plan them together.</p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="after">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>What happens after I send my enquiry?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
-          <div class="faq__panel" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq__inner"><p>The form opens WhatsApp with your details already typed in. Tap Send there, and our team replies with availability and a quote. Nothing is sent until you tap Send in WhatsApp.</p></div></div>
+          <div class="faq__panel" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq__inner"><p>The form saves your enquiry for our team and opens WhatsApp with your details already typed in. Tap Send there, and we reply with availability and a quote. If you do not tap Send, we will still call or message you on the number you gave.</p></div></div>
         </li>
-        <li class="faq__item">
+        <li class="faq__item" data-faq-id="skin">
           <h3 class="faq__q"><button type="button" class="faq__btn" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Are the glitter and gem materials skin-safe?</span><i class="faq__icon" aria-hidden="true"></i></button></h3>
           <div class="faq__panel" id="faq-a7" role="region" aria-labelledby="faq-q7"><div class="faq__inner"><p>Skin comfort matters to us. We will share the exact materials we use when we reply to your enquiry. <!-- TODO client: confirm wording and any safety claims before stating more --></p></div></div>
         </li>
@@ -777,36 +781,36 @@
       <span class="path-anchor path-anchor--booking" data-path-anchor="booking" data-loop="over" data-r="46" data-r-m="20"></span>
       <div class="book__grid">
         <div class="book__intro">
-          <p class="label">Book your event</p>
-          <h2 class="book__title rise" id="book-title"><span class="rise__in">Let's plan something fun</span></h2>
-          <p class="book__lead">Tell us about your event and we will open WhatsApp with your details already typed in. Tap <b>Send</b> there and our team replies with availability and a quote.</p>
-          <p class="book__note">This form does not send anything by itself. It opens a pre-filled WhatsApp chat, and your enquiry only reaches us when you tap Send.</p>
-          <p class="book__alt">Prefer to just say hi? <a data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener">Chat on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <p class="label" data-c="book.label">Book your event</p>
+          <h2 class="book__title rise" id="book-title"><span class="rise__in" data-c="book.title">Let's plan something fun</span></h2>
+          <p class="book__lead" data-c="book.lead" data-c-mode="rich">Tell us about your event and we will open WhatsApp with your details already typed in. Tap <b>Send</b> there and our team replies with availability and a quote.</p>
+          <p class="book__note" data-c="book.note" data-c-mode="rich">This form saves your enquiry for our team and opens a pre-filled WhatsApp chat. Tap Send in WhatsApp for the fastest reply.</p>
+          <p class="book__alt"><span data-c="book.alt">Prefer to just say hi?</span> <a data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener"><span data-c="book.alt_link">Chat on WhatsApp</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
           <!-- Audit v2: live preview of the exact message the form will put in WhatsApp (desktop only). -->
           <div class="book__preview" aria-hidden="true">
-            <p class="book__preview-head"><span class="book__preview-dot"></span>Your message, as it will appear in WhatsApp</p>
+            <p class="book__preview-head"><span class="book__preview-dot"></span><span data-c="book.preview">Your message, as it will appear in WhatsApp</span></p>
             <div class="book__bubble"><pre data-book-preview-text></pre><span class="book__bubble-meta">Not sent yet</span></div>
           </div>
         </div>
 
         <form class="form" data-book-form novalidate autocomplete="on">
           <div class="field" data-field="name">
-            <label for="f-name">Your name</label>
+            <label for="f-name" data-c="form.name">Your name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
             <p class="field__err" id="e-name" role="alert"></p>
           </div>
 
           <!-- Shown only when the admin database is connected (js/config.js SUPABASE_URL): saved enquiries need a number to call back. -->
           <div class="field" data-field="phone" data-live-only hidden>
-            <label for="f-phone">Your WhatsApp number</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="e.g. 98765 43210" aria-describedby="e-phone">
+            <label for="f-phone" data-c="form.phone">Your WhatsApp number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" data-c="form.phone_ph" data-c-attr="placeholder" placeholder="e.g. 98765 43210" aria-describedby="e-phone">
             <p class="field__err" id="e-phone" role="alert"></p>
           </div>
           <!-- Spam trap: hidden from people, bots tend to fill it. -->
           <div class="visually-hidden" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
 
           <fieldset class="field field--chips" data-field="services" aria-describedby="e-services">
-            <legend>Which service(s) do you need?</legend>
+            <legend data-c="form.services">Which service(s) do you need?</legend>
             <div class="opts">
               <label class="opt"><input type="checkbox" name="services" value="caricature"><span>Live Caricature</span></label>
               <label class="opt"><input type="checkbox" name="services" value="doodle"><span>Live Doodle Art</span></label>
@@ -820,59 +824,59 @@
 
           <div class="field-row">
             <div class="field" data-field="date">
-              <label for="f-date">Event date</label>
+              <label for="f-date" data-c="form.date">Event date</label>
               <input id="f-date" name="date" type="date" required aria-describedby="e-date">
               <p class="field__err" id="e-date" role="alert"></p>
             </div>
             <div class="field" data-field="timing">
-              <label for="f-timing">Event timing</label>
-              <input id="f-timing" name="timing" type="text" required maxlength="60" placeholder="e.g. 7 PM – 11 PM" aria-describedby="e-timing">
+              <label for="f-timing" data-c="form.timing">Event timing</label>
+              <input id="f-timing" name="timing" type="text" required maxlength="60" data-c="form.timing_ph" data-c-attr="placeholder" placeholder="e.g. 7 PM – 11 PM" aria-describedby="e-timing">
               <p class="field__err" id="e-timing" role="alert"></p>
             </div>
           </div>
 
           <div class="field" data-field="venue">
-            <label for="f-venue">Venue details <span class="opt-tag">(name, address and city)</span></label>
-            <textarea id="f-venue" name="venue" rows="3" required maxlength="300" placeholder="e.g. The Grand Hall, Sector 18, Noida" aria-describedby="e-venue"></textarea>
+            <label for="f-venue"><span data-c="form.venue">Venue details</span> <span class="opt-tag">(name, address and city)</span></label>
+            <textarea id="f-venue" name="venue" rows="3" required maxlength="300" data-c="form.venue_ph" data-c-attr="placeholder" placeholder="e.g. The Grand Hall, Sector 18, Noida" aria-describedby="e-venue"></textarea>
             <p class="field__err" id="e-venue" role="alert"></p>
           </div>
 
           <div class="field" data-field="maps">
-            <label for="f-maps">Google Maps link <span class="opt-tag">(optional)</span></label>
-            <input id="f-maps" name="maps" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste the venue's Google Maps link" aria-describedby="e-maps h-maps">
-            <p class="field__hint" id="h-maps">In Google Maps, tap Share, then Copy link. It helps our team find the venue fast.</p>
+            <label for="f-maps"><span data-c="form.maps">Google Maps link</span> <span class="opt-tag">(optional)</span></label>
+            <input id="f-maps" name="maps" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" data-c="form.maps_ph" data-c-attr="placeholder" placeholder="Paste the venue's Google Maps link" aria-describedby="e-maps h-maps">
+            <p class="field__hint" id="h-maps" data-c="form.maps_hint">In Google Maps, tap Share, then Copy link. It helps our team find the venue fast.</p>
             <p class="field__err" id="e-maps" role="alert"></p>
           </div>
 
           <div class="field-row">
             <div class="field" data-field="state">
-              <label for="f-state">State</label>
+              <label for="f-state" data-c="form.state">State</label>
               <div class="combo">
-                <input id="f-state" name="state" type="text" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="state-list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Start typing your state" aria-describedby="e-state">
+                <input id="f-state" name="state" type="text" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="state-list" autocomplete="off" autocapitalize="words" spellcheck="false" data-c="form.state_ph" data-c-attr="placeholder" placeholder="Start typing your state" aria-describedby="e-state">
                 <ul class="combo__list" id="state-list" role="listbox" aria-label="State suggestions" hidden></ul>
               </div>
               <p class="field__err" id="e-state" role="alert"></p>
             </div>
             <div class="field" data-field="guests">
-              <label for="f-guests">Expected guests <span class="opt-tag">(optional)</span></label>
+              <label for="f-guests"><span data-c="form.guests">Expected guests</span> <span class="opt-tag">(optional)</span></label>
               <input id="f-guests" name="guests" type="number" inputmode="numeric" min="1" max="100000" aria-describedby="e-guests">
               <p class="field__err" id="e-guests" role="alert"></p>
             </div>
           </div>
 
           <div class="field" data-field="notes">
-            <label for="f-notes">Anything else? <span class="opt-tag">(optional)</span></label>
+            <label for="f-notes"><span data-c="form.notes">Anything else?</span> <span class="opt-tag">(optional)</span></label>
             <textarea id="f-notes" name="notes" rows="3" maxlength="400"></textarea>
           </div>
 
-          <button class="btn btn--primary form__submit" type="submit">Open WhatsApp with my details</button>
-          <p class="form__fine">We only use what you type to build the WhatsApp message in your browser. Nothing is stored or sent until you tap Send in WhatsApp.</p>
-          <p class="form__fine"><a href="/privacy">How we use your details</a></p>
+          <button class="btn btn--primary form__submit" type="submit" data-c="form.submit">Open WhatsApp with my details</button>
+          <p class="form__fine" data-c="form.fine" data-c-mode="rich">Sending saves your details so our team can follow up, and opens WhatsApp with them typed in. Tap Send there for the quickest reply.</p>
+          <p class="form__fine"><a href="/privacy" data-c="form.privacy">How we use your details</a></p>
 
           <div class="form__thanks" data-book-thanks hidden tabindex="-1" role="status">
-            <p class="form__thanks-title">Almost there!</p>
-            <p>WhatsApp should open with your details. Just tap <b>Send</b>! If it didn't open, <a data-book-fallback href="#" target="_blank" rel="noopener">tap here<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a>.</p>
-            <button type="button" class="form__again" data-book-again>Edit my details</button>
+            <p class="form__thanks-title" data-c="form.thanks">Almost there!</p>
+            <p><span data-c="form.thanks_text" data-c-mode="rich">WhatsApp should open with your details. Just tap <b>Send</b>!</span> If it didn't open, <a data-book-fallback href="#" target="_blank" rel="noopener">tap here<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a>.</p>
+            <button type="button" class="form__again" data-book-again data-c="form.again">Edit my details</button>
           </div>
         </form>
       </div>
@@ -890,7 +894,7 @@
       <figcaption class="lightbox__caption">
         <span class="lightbox__meta"><b data-lb-service></b> <span data-lb-count></span></span>
         <span class="lightbox__alt" data-lb-alt></span>
-        <a class="btn btn--primary btn--sm" href="#book" data-lb-book data-book-service="">Book this service</a>
+        <a class="btn btn--primary btn--sm" href="#book" data-lb-book data-book-service="" data-c="gallery.book">Book this service</a>
       </figcaption>
     </figure>
     <p class="visually-hidden" aria-live="polite" data-lb-live></p>
@@ -917,18 +921,18 @@
     <div class="site-footer__inner">
       <div class="site-footer__cols">
         <div class="site-footer__col">
-          <p class="site-footer__heading">Explore</p>
+          <p class="site-footer__heading" data-c="footer.explore">Explore</p>
           <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#book">Book Now</a></li>
+            <li><a href="#services" data-c="nav.services">Services</a></li>
+            <li><a href="#gallery" data-c="nav.gallery">Gallery</a></li>
+            <li><a href="#about" data-c="nav.about">About</a></li>
+            <li><a href="#faq" data-c="nav.faq">FAQ</a></li>
+            <li><a href="#book" data-c="nav.book">Book Now</a></li>
           </ul>
         </div>
         <div class="site-footer__col">
-          <p class="site-footer__heading">Services</p>
-          <ul>
+          <p class="site-footer__heading" data-c="footer.services">Services</p>
+          <ul data-service-links>
             <li><a href="/services/live-caricature-artist">Live Caricature Art</a></li>
             <li><a href="/services/live-doodle-art">Live Doodle Art</a></li>
             <li><a href="/services/copper-plate-calligraphy">Copper Plate Calligraphy</a></li>
@@ -938,7 +942,7 @@
           </ul>
         </div>
         <div class="site-footer__col">
-          <p class="site-footer__heading">Say hello</p>
+          <p class="site-footer__heading" data-c="footer.hello">Say hello</p>
           <ul data-social>
             <li><a data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener">WhatsApp · <span data-wa-display>+91 88601 36503</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a data-tel-link href="tel:+918860136503">Call · <span data-wa-display>+91 88601 36503</span></a></li>
@@ -946,9 +950,9 @@
           </ul>
         </div>
         <div class="site-footer__col site-footer__col--note">
-          <p class="site-footer__heading">Where</p>
-          <p>Live art stalls at weddings, birthdays, corporate events and kids' parties – anywhere in India.</p>
-          <p class="site-footer__hand">Handmade by humans ✎</p>
+          <p class="site-footer__heading" data-c="footer.where">Where</p>
+          <p data-c="footer.where_text" data-c-mode="rich">Live art stalls at weddings, birthdays, corporate events and kids' parties – anywhere in India.</p>
+          <p class="site-footer__hand" data-c="footer.hand">Handmade by humans ✎</p>
         </div>
       </div>
 
@@ -967,15 +971,15 @@
       </div>
 
       <div class="site-footer__base">
-        <p>© 2026 Funfolio Events · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
-        <a href="#top" class="site-footer__top">Back to top ↑</a>
+        <p><span data-c="footer.copy">© 2026 Funfolio Events</span> · <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a></p>
+        <a href="#top" class="site-footer__top" data-c="footer.top">Back to top ↑</a>
       </div>
     </div>
   </footer>
   </div><!-- /.page -->
 
   <!-- Audit v2: phone-only booking dock, sits beside the WhatsApp button once the hero is scrolled past. -->
-  <a class="dock-book" href="#book" data-dock>Book your event <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="dock-book" href="#book" data-dock><span data-c="dock.book">Book your event</span> <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <!-- ============ Floating WhatsApp button (§7.12) ============ -->
   <a class="wa-float" data-wa-link href="https://wa.me/918860136503" target="_blank" rel="noopener" aria-label="Chat with Funfolio on WhatsApp (opens in a new tab)">
     <svg viewBox="0 0 32 32" aria-hidden="true">
